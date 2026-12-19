@@ -16,6 +16,8 @@
   · 상담 신청 CTA 는 모두 아래 FORM_URL 로 연결됩니다. (HTML 의 href + JS 상단 CONFIG)
   · 구글 폼: "오늘도 준비. | 소비하며 모으다. 맞춤 상품 상담"
     https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform
+  · 카카오톡 1:1 익명 상담 보조 CTA 는 모두 KAKAO_URL 로 연결됩니다. (data-kakao + JS 상단 CONFIG)
+    https://open.kakao.com/o/sBqN6JWi
   · 공개 전 확인: 가격·환급·기간 등 숫자를 최신 공식 약관/상품 자료와 한 번 더 대조해 주세요.
   · 게시(호스팅) 후에는 스레드 글의 {LANDING_URL} 자리에 이 페이지 주소를 넣어 주세요.
 -->
@@ -107,6 +109,9 @@ button{font:inherit;color:inherit}
 .btn-cream:hover{background:#fff}
 .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 .btn .arr{font-size:1.05em;line-height:1}
+.btn-kakao{background:#FEE500;color:#191919;box-shadow:0 14px 28px -16px rgba(199,162,80,.75)}
+.btn-kakao:hover{background:#F6DD00}
+.kakao-line{margin-top:12px;font-size:.86rem;color:var(--muted);line-height:1.55}
 
 /* ── Hero ───────────────────────────── */
 .hero{position:relative;padding:52px 0 40px;overflow:hidden}
@@ -388,6 +393,8 @@ details.faq .faq-a strong{color:var(--ink)}
 .apply-steps li::before{counter-increment:step;content:counter(step);flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(199,162,80,.18);border:1px solid rgba(199,162,80,.4);color:var(--gold);font-size:.76rem;font-weight:800;margin-top:2px}
 .apply-card .btn{margin-top:28px}
 @media(max-width:520px){.apply-card .btn{width:100%}}
+.apply-card .btn-kakao{margin-top:14px}
+.apply-card .kakao-line{color:#C9D1C4}
 .apply-fine{margin-top:20px;font-size:.78rem;color:#A9B3A6;line-height:1.65}
 .apply-fine strong{color:#D8D4C4}
 
@@ -399,6 +406,9 @@ details.faq .faq-a strong{color:var(--ink)}
 .foot-info{margin-top:16px;font-size:.8rem;color:var(--muted);line-height:1.7}
 .foot-info p + p{margin-top:4px}
 .foot-top-link{display:inline-block;margin-top:16px;font-size:.8rem;color:var(--ink-2);font-weight:700}
+.foot-kakao-wrap{margin-top:16px}
+.foot-kakao{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#FEE500;color:#191919;font-size:.84rem;font-weight:800;letter-spacing:-.01em;padding:10px 18px;border-radius:999px;box-shadow:0 12px 24px -16px rgba(22,38,31,.5);transition:transform .15s ease,background .15s ease}
+.foot-kakao:hover{background:#F6DD00;transform:translateY(-1px)}
 
 /* ── Sticky mobile CTA ───────────────────────────── */
 .sticky-cta{
@@ -452,6 +462,7 @@ details.faq .faq-a strong{color:var(--ink)}
         <div class="hero-actions">
           <a class="btn btn-primary" href="#quiz">1분 진단 시작하기 <span class="arr" aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost" href="#apply">상담 신청 안내</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
         </div>
         <ul class="hero-facts">
           <li>4문항 · 약 1분</li>
@@ -649,6 +660,7 @@ details.faq .faq-a strong{color:var(--ink)}
               <a class="btn btn-primary" id="resultCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">내 조건에 맞는 제품·월 납입액 1분 확인하기 <span class="arr" aria-hidden="true">↗</span></a>
               <button type="button" class="copy-btn" id="copyBtn">진단 결과 복사하기</button>
             </div>
+            <a class="btn btn-kakao" id="resultKakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
             <small id="resultHint">상담 신청 시 ‘관심 있는 제품 종류 또는 문의사항’란에 진단 결과를 붙여넣어 주시면 더 빠릅니다.</small>
             <button type="button" class="result-restart" id="restartBtn">↺ 다시 진단하기</button>
           </div>
@@ -877,6 +889,8 @@ details.faq .faq-a strong{color:var(--ink)}
             <li>조건을 비교해 드리고, 맞지 않으면 솔직하게 말씀드립니다. 상담만으로 가입·계약되지 않습니다.</li>
           </ol>
           <a class="btn btn-cream" id="applyCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">내 조건에 맞는 제품·월 납입액 1분 확인하기 <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-kakao" id="applyKakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
+          <p class="kakao-line">전화번호 없이 카카오톡으로 질문만 먼저 해보셔도 됩니다. 구글 폼 상담 신청은 1분이면 됩니다.</p>
           <p class="apply-fine">
             <strong>개인정보 안내</strong> · 수집·이용 주체: 오늘도 준비 운영자 정동수 · 수집 목적: 상품 추천, 상담 및 문의사항 답변 · 수집 항목: 성함, 휴대전화 번호, 상담 신청 응답 내용 · 보유 기간: 상담 종료 후 30일까지, 이후 파기 · 동의를 거부할 수 있으며, 거부 시 상담 신청이 제한됩니다.<br>
             <strong>상담 담당</strong>: 보람상조피플 본사 팀장 정동수 · 상품 계약에 따른 판매수당을 지급받습니다. · 상조·가전 결합상품으로 예·적금 상품이 아니며, 만기 환급은 계약조건 충족 시 적용됩니다. 상담 신청만으로 가입이나 계약이 이루어지지 않습니다.
@@ -896,6 +910,7 @@ details.faq .faq-a strong{color:var(--ink)}
       <p>본 페이지는 상품 안내와 상담 접수를 위한 자료입니다. 계약 조건·금액·환급·수수료 등 모든 내용은 보람상조피플(주) 공식 약관과 계약서가 우선합니다. 예·적금 상품이 아닙니다.</p>
       <p>© 2026 오늘도 준비. (TODAY PREPARE)</p>
     </div>
+    <p class="foot-kakao-wrap"><a class="foot-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span aria-hidden="true">↗</span></a></p>
     <a class="foot-top-link" href="#top">↑ 맨 위로</a>
   </div>
 </footer>
@@ -915,13 +930,19 @@ details.faq .faq-a strong{color:var(--ink)}
   /* ── 설정 ──────────────────────────────────────────────
      상담 신청 구글 폼 주소 (여기만 바꾸면 페이지 전체 CTA가 함께 바뀝니다) */
   var CONFIG = {
-    FORM_URL: 'https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform'
+    FORM_URL: 'https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform',
+    KAKAO_URL: 'https://open.kakao.com/o/sBqN6JWi'
   };
 
   // 모든 상담 CTA 링크에 폼 주소 적용
   ['resultCta', 'applyCta'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.href = CONFIG.FORM_URL;
+  });
+
+  // 카카오톡 1:1 익명 상담 보조 CTA 링크 적용
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-kakao]'), function (el) {
+    el.href = CONFIG.KAKAO_URL;
   });
 
   /* ── 결과 정의 ────────────────────────────── */
