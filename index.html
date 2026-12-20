@@ -76,10 +76,11 @@ button{font:inherit;color:inherit}
 .brand strong{font-size:1.12rem;font-weight:800;letter-spacing:-.03em}
 .brand strong i{font-style:normal;color:var(--accent)}
 .brand span{font-size:.6rem;letter-spacing:.22em;color:var(--muted);font-weight:700}
-.head-nav{display:none;gap:26px;align-items:center}
-.head-nav a{font-size:.9rem;text-decoration:none;color:var(--ink-2);font-weight:600}
+.head-nav{display:none;gap:22px;align-items:center}
+.head-nav a{font-size:.9rem;text-decoration:none;color:var(--ink-2);font-weight:600;white-space:nowrap}
 .head-nav a:hover{color:var(--ink)}
 @media(min-width:880px){.head-nav{display:flex}}
+@media(min-width:880px) and (max-width:1040px){.head-nav{gap:14px}.head-nav a{font-size:.84rem}}
 .head-cta{
   display:inline-flex;align-items:center;gap:6px;text-decoration:none;
   background:var(--ink);color:#fff;font-size:.86rem;font-weight:700;
@@ -354,6 +355,75 @@ table.compare-table{border-collapse:collapse;width:100%;min-width:720px;font-siz
 .track.life li::before{background:var(--accent)}
 .track .foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line-strong);font-size:.82rem;color:var(--muted)}
 
+/* ── Product intro & insurance difference ───────────────────────────── */
+.intro-grid{display:grid;gap:16px}
+@media(min-width:820px){.intro-grid{grid-template-columns:1fr 1fr}}
+.intro-card{
+  position:relative;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:30px 24px 26px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;overflow:hidden;
+}
+@media(min-width:640px){.intro-card{padding:32px 28px 28px}}
+.intro-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+}
+.intro-card.appliance::before{background:linear-gradient(90deg,var(--green),var(--gold))}
+.intro-card .tag{
+  align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.1em;
+  padding:6px 11px;border-radius:999px;background:rgba(180,83,42,.1);color:var(--accent-dark);
+}
+.intro-card.appliance .tag{background:rgba(45,106,81,.12);color:var(--green-dark)}
+.intro-card h3{font-size:clamp(1.18rem,2.5vw,1.42rem);line-height:1.46;letter-spacing:-.035em;font-weight:800}
+.intro-card h3 span{color:var(--accent-dark)}
+.intro-card.appliance h3 span{color:var(--green-dark)}
+.intro-card .plain{
+  margin-top:2px;font-size:.93rem;color:var(--ink-2);line-height:1.68;
+  background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:14px;padding:14px 16px;
+}
+.intro-card .plain b{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--accent-dark);margin-bottom:4px}
+.intro-card.appliance .plain b{color:var(--green-dark)}
+.intro-card .plain strong{color:var(--ink)}
+.intro-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.intro-card li{position:relative;padding-left:16px;font-size:.9rem;color:var(--ink-2);line-height:1.58}
+.intro-card li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.intro-card.appliance li::before{background:var(--green)}
+.intro-card li strong{color:var(--ink)}
+.intro-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line-strong);font-size:.78rem;color:var(--muted);line-height:1.55}
+
+.vs{
+  position:relative;overflow:hidden;margin-top:24px;border-radius:var(--radius-lg);
+  padding:30px 24px 26px;color:#F2EEE2;
+  background:linear-gradient(150deg,#1E3B2E 0%,#12241C 70%);
+  box-shadow:0 30px 60px -30px rgba(18,36,28,.65);
+}
+@media(min-width:720px){.vs{padding:38px 36px 32px}}
+.vs::before{
+  content:"";position:absolute;right:-100px;top:-100px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(199,162,80,.25),rgba(199,162,80,0) 66%);pointer-events:none;
+}
+.vs-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;position:relative;z-index:1}
+.vs-kicker::before{content:"";width:22px;height:2px;background:var(--gold);display:inline-block;border-radius:2px}
+.vs h3{margin-top:10px;font-size:clamp(1.5rem,3.8vw,2.05rem);line-height:1.26;letter-spacing:-.04em;font-weight:800;color:#fff;position:relative;z-index:1}
+.vs-lead{margin-top:10px;font-size:.95rem;color:#D5D0BF;max-width:680px;position:relative;z-index:1}
+.vs-grid{display:grid;gap:12px;margin-top:22px;position:relative;z-index:1}
+@media(min-width:760px){.vs-grid{grid-template-columns:1fr 1.15fr}}
+.vs-col{border-radius:18px;padding:18px 18px 16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.vs-col.hi{border-color:rgba(199,162,80,.55);background:rgba(199,162,80,.12)}
+.vs-col .badge{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#E7E2D3}
+.vs-col.hi .badge{background:rgba(199,162,80,.22);border:1px solid rgba(199,162,80,.45);color:var(--gold)}
+.vs-col h4{margin-top:10px;font-size:1.06rem;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.42}
+.vs-col ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.vs-col li{position:relative;padding-left:16px;font-size:.9rem;color:#E3DFD1;line-height:1.55}
+.vs-col li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}
+.vs-col.hi li::before{background:var(--gold)}
+.vs-col li strong{color:#fff}
+.vs-note{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#C7C2B1;line-height:1.65;position:relative;z-index:1}
+.vs-note strong{color:#F0D9A8}
+.products-cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.products-cta p{font-size:.96rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+
 /* ── FAQ ───────────────────────────── */
 .faq-list{display:grid;gap:10px;max-width:820px}
 details.faq{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden}
@@ -439,6 +509,7 @@ details.faq .faq-a strong{color:var(--ink)}
       <strong>오늘도 준비<i>.</i></strong><span>TODAY PREPARE</span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="#products">상품 소개</a>
       <a href="#quiz">1분 진단</a>
       <a href="#compare">구매 방식 비교</a>
       <a href="#cautions">꼭 알아둘 점</a>
@@ -458,9 +529,9 @@ details.faq .faq-a strong{color:var(--ink)}
           <span class="h1-brand">「오늘도 준비.」</span>
           <span class="h1-main">1분 우리 집<br><span>가전·준비 방식</span> 진단</span>
         </h1>
-        <p class="hero-lead">가전을 바꾸는 방법은 하나가 아닙니다. 일시불, 렌탈, 그리고 상조와 함께하는 만기환급형 가전결합. 4가지 질문에 답하면 우리 집에 맞는 방식과 <strong>‘지금은 안 맞는 방식’</strong>을 솔직하게 알려드립니다.</p>
+        <p class="hero-lead">가전을 바꾸는 방법은 하나가 아닙니다. 일시불, 렌탈, 그리고 상조와 함께하는 만기환급형 가전결합. 상품이 낯설어도 괜찮습니다 — <strong>두 갈래 상품을 쉬운 말로 먼저 보여드리고</strong>, 4가지 질문으로 우리 집에 맞는 방식과 ‘지금은 안 맞는 방식’을 솔직하게 알려드립니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#quiz">1분 진단 시작하기 <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="#products">1분 진단 시작하기 <span class="arr" aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost" href="#apply">상담 신청 안내</a>
           <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
         </div>
@@ -489,6 +560,77 @@ details.faq .faq-a strong{color:var(--ink)}
     </div>
   </section>
 
+  <!-- ═════════════ PRODUCT INTRO ═════════════ -->
+  <section class="section products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">먼저, 이런 상품입니다</p>
+        <h2 id="products-title">어떤 상품인지 모르셔도 괜찮습니다.<br>두 가지만 쉬운 말로 먼저 보세요.</h2>
+        <p>『오늘도 준비.』에서 다루는 상품은 크게 두 갈래입니다. 이름이 낯설어도 됩니다. <strong>“이런 게 있구나”</strong> 정도로 먼저 보고, 바로 아래 1분 진단에서 더 끌리는 쪽을 골라 주세요.</p>
+      </div>
+
+      <div class="intro-grid">
+        <article class="intro-card life reveal">
+          <span class="tag">라이프 상품 · 마이스터</span>
+          <h3>가족의 웨딩 경사, 마지막 배웅(장례), 그리고 꿈의 크루즈 가족여행을 <span>오늘 가격 그대로</span> 미리 준비하는 상품</h3>
+          <p class="plain"><b>쉽게 말하면</b>꼭 한 번 있을 가족의 큰 행사를 <strong>오늘 가격으로 미리 예약해 두는 것</strong>입니다. 물가가 올라도 가입할 때 정한 가격 기준으로 의전을 이용합니다.</p>
+          <ul>
+            <li><strong>장례 의전 · 웨딩 · 크루즈 가족여행</strong> 중 골라 미리 준비</li>
+            <li><strong>가입 시점 가격 고정</strong> — 물가가 올라도 가입한 가격 기준(약관 기준)</li>
+            <li><strong>가족·지인도 활용 가능</strong>한 구조(약관 기준)</li>
+            <li>150개월 완납 후 사용하지 않으면 <strong>양도·증여 가능</strong>(공식 약관 기준)</li>
+          </ul>
+          <p class="intro-foot">※ 의전 내용·시점에 따라 달라질 수 있으며, 모든 조건은 보람상조피플 공식 약관 기준입니다.</p>
+        </article>
+
+        <article class="intro-card appliance reveal">
+          <span class="tag">가전결합 · S580</span>
+          <h3>삶의 현명한 소비문화를 상조회사와 함께 — 필요한 가전·헬스케어 제품은 <span>먼저 쓰고</span>, 낸 돈은 꼭 <span>만기 채워서 돌려받는</span> 구조</h3>
+          <p class="plain"><b>쉽게 말하면</b>쓸 가전을 <strong>먼저 받아 쓰면서</strong>, 매달 정해진 금액을 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받는</strong> 방식입니다. 상조 400만 원 몫이 함께 들어 있습니다.</p>
+          <ul>
+            <li>필요한 가전·헬스케어 제품을 <strong>먼저 사용</strong> — 세탁기·냉장고·TV·에어컨, 안마의자·EMS 운동기·돌침대 등</li>
+            <li><strong>상조 400만 원 몫 포함</strong> — 장례·웨딩 등 가족 경조사 준비가 함께 들어 있음</li>
+            <li>200회(16년 8개월) 만기 완납 + 상조 미이용 등 <strong>약관 조건 충족 시 납입 총액 100% 환급</strong> 구조</li>
+          </ul>
+          <p class="intro-foot">※ 예·적금 상품이 아니며, 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</p>
+        </article>
+      </div>
+
+      <!-- 보험과의 차이 -->
+      <div class="vs reveal" id="vs-insurance" role="region" aria-labelledby="vs-title">
+        <p class="vs-kicker">보험과의 차이</p>
+        <h3 id="vs-title">보험과는 무엇이 다른가요?</h3>
+        <p class="vs-lead">보험은 ‘만약의 위험’에 대비하는 돈, 라이프·가전결합은 ‘꼭 겪는 가족 행사와 실물 가전 소비’를 미리 준비하는 상품입니다. 헷갈리지 않도록 짧게 정리했습니다.</p>
+        <div class="vs-grid">
+          <div class="vs-col">
+            <span class="badge">보험</span>
+            <h4>아플 때·사고 날 때를 대비해 내는 ‘위험 보장’ 비용</h4>
+            <ul>
+              <li>아플 때·사고 날 때를 대비해 내는 <strong>위험 보장 비용</strong></li>
+              <li>대개 <strong>안 쓰면 소멸</strong></li>
+              <li><strong>가입자 중심</strong></li>
+            </ul>
+          </div>
+          <div class="vs-col hi">
+            <span class="badge">라이프 · 가전결합(상조)</span>
+            <h4>가족이 꼭 한 번은 겪는 경조사·실물 가전 소비를 미리 준비하는 상품</h4>
+            <ul>
+              <li>가족이 꼭 한 번은 겪는 <strong>경조사(웨딩·장례·크루즈)와 실물 가전 소비</strong>를 미리 준비</li>
+              <li><strong>가입 시점 가격 고정(물가 방어)</strong> · <strong>가족·지인 활용 가능</strong></li>
+              <li>만기 완납·미이용 등 <strong>약관 조건 충족 시 납입액 환급</strong></li>
+            </ul>
+          </div>
+        </div>
+        <p class="vs-note"><strong>단, 라이프·가전결합은 예·적금 상품이나 보험 상품이 아닙니다.</strong> 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다. 모든 조건·금액·환급은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
+      </div>
+
+      <div class="products-cta reveal">
+        <p>이제 더 끌리는 쪽을 골라 보실까요?</p>
+        <a class="btn btn-primary" href="#quiz">1분 진단으로 내 쪽 찾기 <span class="arr" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ═════════════ QUIZ ═════════════ -->
   <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
     <div class="wrap quiz-shell">
@@ -514,28 +656,28 @@ details.faq .faq-a strong{color:var(--ink)}
         <form id="quizForm" novalidate>
           <!-- Q1 -->
           <fieldset class="q" data-q="0" id="q0">
-            <legend tabindex="-1">1. 지금 가장 먼저 준비하고 싶은 것은 무엇인가요?</legend>
-            <p class="q-hint">가장 가까운 것 하나를 골라 주세요.</p>
+            <legend tabindex="-1">1. 라이프 상품과 가전결합, 어느 쪽에 더 관심이 있으신가요?</legend>
+            <p class="q-hint">바로 위 ‘상품 소개’에서 두 가지를 쉬운 말로 먼저 볼 수 있어요. 더 끌리는 쪽 하나를 골라 주세요.</p>
             <div class="opts">
               <label class="opt">
-                <input type="radio" name="q0" value="a" data-score="1" data-kind="appliance" data-short="대형 가전 교체">
+                <input type="radio" name="q0" value="a" data-score="2" data-kind="appliance" data-short="가전결합 (제품 먼저·만기환급)">
                 <span class="opt-dot" aria-hidden="true"></span>
-                <span class="opt-text"><strong>우리 집 대형 가전 교체</strong><small>세탁기 · 냉장고 · TV · 에어컨 등</small></span>
+                <span class="opt-text"><strong>가전결합 — 필요한 가전·헬스케어, 먼저 쓰고 만기 채워 돌려받기</strong><small>세탁기·냉장고·TV·에어컨, 안마의자·EMS 운동기·돌침대 등</small></span>
               </label>
               <label class="opt">
-                <input type="radio" name="q0" value="b" data-score="2" data-kind="appliance" data-short="헬스케어·생활 가전">
+                <input type="radio" name="q0" value="b" data-score="0" data-kind="life" data-short="라이프 (웨딩·장례·크루즈)">
                 <span class="opt-dot" aria-hidden="true"></span>
-                <span class="opt-text"><strong>부모님 효도·건강·뷰티 홈케어</strong><small>안마의자 · EMS 운동기 · 피부 홈케어 · 돌침대 등</small></span>
+                <span class="opt-text"><strong>라이프 상품 — 웨딩·마지막 배웅(장례)·꿈의 크루즈 가족여행 준비</strong><small>가족의 큰 행사를 오늘 가격 그대로 미리 준비</small></span>
               </label>
               <label class="opt">
-                <input type="radio" name="q0" value="c" data-score="0" data-kind="life" data-short="가족 경조사 준비">
+                <input type="radio" name="q0" value="c" data-score="1" data-kind="appliance" data-short="둘 다 알아봄">
                 <span class="opt-dot" aria-hidden="true"></span>
-                <span class="opt-text"><strong>장례·웨딩·크루즈 등 가족 경조사 준비</strong><small>상조 의전이나 가족 행사를 미리 준비</small></span>
+                <span class="opt-text"><strong>둘 다 알아보고 싶어요</strong><small>가전도 챙기고 가족 경조사 준비도 함께</small></span>
               </label>
               <label class="opt">
                 <input type="radio" name="q0" value="d" data-score="0" data-kind="unsure" data-short="아직 잘 모르겠음">
                 <span class="opt-dot" aria-hidden="true"></span>
-                <span class="opt-text"><strong>아직 잘 모르겠어요</strong><small>여러 가지를 함께 보고 있어요</small></span>
+                <span class="opt-text"><strong>아직 잘 모르겠어요</strong><small>두 가지를 비교해 보고 결정하고 싶어요</small></span>
               </label>
             </div>
           </fieldset>
@@ -570,8 +712,8 @@ details.faq .faq-a strong{color:var(--ink)}
 
           <!-- Q3 -->
           <fieldset class="q" data-q="2" id="q2" hidden>
-            <legend tabindex="-1">3. 가족을 위한 장기 준비(경조사·상조)는 어떻게 생각하고 계신가요?</legend>
-            <p class="q-hint">가전결합에는 장례·웨딩 등 행사 때 쓰는 400만 원 상당의 상조 서비스가 함께 들어 있습니다.</p>
+            <legend tabindex="-1">3. 가족 경조사·상조 준비는 어떻게 생각하고 계신가요?</legend>
+            <p class="q-hint">가전결합에는 상조 400만 원 몫이 함께 들어 있어, 가전을 먼저 쓰고 만기 환급·가족 경조사 준비까지 챙기는 구조입니다.</p>
             <div class="opts">
               <label class="opt">
                 <input type="radio" name="q2" value="a" data-score="2" data-short="미리 준비해 두고 싶음">
@@ -584,9 +726,9 @@ details.faq .faq-a strong{color:var(--ink)}
                 <span class="opt-text"><strong>가족·지인도 쓸 수 있다면 좋겠어요</strong><small>가입자만이 아니라 가족이 함께 쓸 수 있는 구조라면</small></span>
               </label>
               <label class="opt">
-                <input type="radio" name="q2" value="c" data-score="-1" data-short="지금은 가전이 먼저">
+                <input type="radio" name="q2" value="c" data-score="0" data-short="지금은 가전이 먼저">
                 <span class="opt-dot" aria-hidden="true"></span>
-                <span class="opt-text"><strong>지금은 가전이 먼저예요</strong><small>경조사 준비는 나중에 생각할래요</small></span>
+                <span class="opt-text"><strong>지금은 가전이 먼저예요</strong><small>가전·헬스케어를 먼저 챙기고, 경조사·전환은 나중에 봐도 괜찮아요</small></span>
               </label>
               <label class="opt">
                 <input type="radio" name="q2" value="d" data-score="-2" data-short="이미 준비됨·생각 없음">
@@ -736,7 +878,7 @@ details.faq .faq-a strong{color:var(--ink)}
               <th scope="row">이런 분께</th>
               <td>목돈이 있고, 빨리 끝내고 싶은 분</td>
               <td>소유보다 일정 기간 사용이 목적인 분</td>
-              <td class="hl-cell">월 부담을 낮게 시작해, 상조 준비와 만기 환급 구조까지 함께 보고 싶은 분</td>
+              <td class="hl-cell">월 부담을 낮게 시작해, 가전·헬스케어를 먼저 쓰고 만기 환급·상조 준비까지 함께 챙기고 싶은 분</td>
             </tr>
           </tbody>
         </table>
@@ -818,7 +960,7 @@ details.faq .faq-a strong{color:var(--ink)}
             <li>등록 제품: LG·삼성 가전(세탁기·냉장고·TV·식기세척기·에어컨 등), 헬스케어·생활 가전(안마의자·청소기·음파운동기·돌침대 등)</li>
             <li>구좌(1구좌 = 가전 1대 기준): 1구좌(580만) · 2구좌(1,160만) · 3구좌(1,740만) … 1인 최대 5구좌</li>
             <li>가입 경로: S580(일반) · B580(신한카드 48개월 할부) · BS-ON(LG헬로비전 협업) — 조건은 경로·시점에 따라 다름</li>
-            <li>이런 분께: 가전·헬스케어 교체와 가족 상조 준비를 함께 해두고 싶은 분</li>
+            <li>이런 분께: 가전·헬스케어를 먼저 쓰면서 만기 환급과 가족 상조·전환 준비까지 챙기고 싶은 분</li>
           </ul>
           <p class="foot">※ 중도해지 시 상조 공제 + 가전 잔여 할부금 청구 손실. 신용 심사 있음 · 카드 할인 없음 · 예·적금 아님. 공식 약관 기준.</p>
         </article>
@@ -847,6 +989,10 @@ details.faq .faq-a strong{color:var(--ink)}
         <h2 id="faq-title">상담 전에 많이 묻는 것들</h2>
       </div>
       <div class="faq-list reveal">
+        <details class="faq">
+          <summary>보험·적금과 어떻게 다른가요?</summary>
+          <div class="faq-a">보험은 아플 때·사고 날 때를 대비하는 <strong>위험 보장 비용</strong>이고, 라이프·가전결합은 가족이 꼭 한 번은 겪는 <strong>경조사와 실물 가전 소비를 미리 준비하는 상품</strong>입니다. <strong>예·적금이나 보험 상품이 아니며</strong>, 만기 환급은 상조 미이용·만기 완납 등 약관 조건을 충족한 경우에만 적용됩니다. 중도해지 시에는 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</div>
+        </details>
         <details class="faq">
           <summary>정말 낸 돈을 100% 돌려받나요?</summary>
           <div class="faq-a">상조 서비스를 이용하지 않고 만기까지 완납하는 등 <strong>계약조건을 충족한 경우</strong>, 만기축하금을 포함해 납입한 총액 100%를 환급하는 구조입니다. 조건과 지급 시점·방식 등 세부 내용은 보람상조피플 공식 약관과 계약서를 기준으로 안내드립니다. <strong>예·적금 상품이 아닙니다.</strong></div>
@@ -920,7 +1066,7 @@ details.faq .faq-a strong{color:var(--ink)}
     <small id="stickySmall">4문항 · 약 1분</small>
     <strong id="stickyTitle">1분 우리 집 가전·준비 진단</strong>
   </div>
-  <a id="stickyBtn" href="#quiz">진단 시작</a>
+  <a id="stickyBtn" href="#products">진단 시작</a>
 </div>
 
 <script>
@@ -955,8 +1101,8 @@ details.faq .faq-a strong{color:var(--ink)}
       fitTitle: '이런 점이 맞아요',
       fitList: [
         '월 3만~17만 원대 납입을 감당할 수 있고, 16년 8개월의 긴 호흡을 받아들일 수 있어요.',
-        '가족 경조사·상조 준비를 “나중 문제”가 아니라 미리 해 두고 싶은 쪽이에요.',
-        '지금 쓰는 가전·헬스케어 제품을 먼저 받고, 만기 환급 구조까지 함께 보는 방식이 맞습니다.',
+        '가전·헬스케어는 먼저 쓰고, 만기환급·상조·전환 활용까지 함께 챙기려는 분께 맞아요.',
+        '가족 경조사(웨딩·장례·크루즈)를 미리 준비해 두고 싶다면, 그 용도로도 함께 활용할 수 있어요.',
         '안마의자·청소기·음파운동기·돌침대 같은 비가전은 온라인과의 가격 격차가 상대적으로 작아요(20~23%).'
       ],
       checkTitle: '꼭 따져볼 점',
@@ -982,7 +1128,7 @@ details.faq .faq-a strong{color:var(--ink)}
       fitTitle: '지금 단계에서 맞는 것',
       fitList: [
         '준비할 의향은 있지만 조건이 아직 뚜렷하지 않은 상태예요. 그래서 “비교”가 먼저 필요합니다.',
-        '월 부담과 가족 준비 필요성을 저울에 올려놓고 따져볼 수 있는 단계예요.',
+        '월 부담과 가전·헬스케어 필요성, 가족 경조사 준비를 저울에 올려놓고 따져볼 수 있는 단계예요.',
         '일시불·렌탈·가전결합의 총비용을 나란히 놓고 보면 선택이 쉬워집니다.'
       ],
       checkTitle: '먼저 확인할 두 가지',
@@ -1008,7 +1154,7 @@ details.faq .faq-a strong{color:var(--ink)}
       fitList: [
         '월 고정 지출에 여유가 적거나, 목돈·단기 납입이 더 편한 쪽이에요.',
         '16년 8개월의 긴 납입 기간이 앞으로의 삶의 계획과 맞지 않을 수 있어요.',
-        '가족 경조사 준비 필요가 크지 않거나, 이미 다른 방법으로 준비되어 있어요.'
+        '가족 경조사 준비를 이미 다른 방법으로 해 두셨거나, 가전·헬스케어를 지금 꼭 바꿀 필요는 없어요.'
       ],
       checkTitle: '그래도 기억할 것',
       checkList: [
@@ -1051,7 +1197,7 @@ details.faq .faq-a strong{color:var(--ink)}
     }
   };
 
-  var Q_LABELS = ['준비 목적', '월 고정 지출', '가족 장기 준비', '납입 기간'];
+  var Q_LABELS = ['관심 방향', '월 고정 지출', '가족 장기 준비', '납입 기간'];
 
   /* ── 상태 ────────────────────────────── */
   var current = 0;
@@ -1297,7 +1443,7 @@ details.faq .faq-a strong{color:var(--ink)}
       stickySmall.textContent = '4문항 · 약 1분 · 저장 없음';
       stickyTitle.textContent = '1분 우리 집 가전·준비 진단';
       stickyBtn.textContent = '진단 시작';
-      stickyBtn.setAttribute('href', '#quiz');
+      stickyBtn.setAttribute('href', '#products');
       stickyBtn.removeAttribute('target');
       stickyBtn.removeAttribute('rel');
     }
