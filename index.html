@@ -289,6 +289,8 @@ section[id],#top,#result,.quiz-card{scroll-margin-top:78px}
 .stat{background:var(--ink);color:#fff;border-radius:14px;padding:14px 14px 13px}
 .stat small{display:block;font-size:.72rem;color:#B9C4BC;font-weight:600;letter-spacing:.02em}
 .stat strong{display:block;margin-top:4px;font-size:.93rem;line-height:1.45;letter-spacing:-.02em}
+.stats-note{margin-top:8px;font-size:.78rem;color:var(--muted);line-height:1.55}
+.stats-note[hidden]{display:none}
 .result-cta{margin-top:24px;padding-top:22px;border-top:1px dashed var(--line-strong);display:grid;gap:12px}
 .result-cta .btn{width:100%}
 @media(min-width:640px){.result-cta .btn{width:auto;justify-self:start}}
@@ -391,6 +393,20 @@ table.compare-table{border-collapse:collapse;width:100%;min-width:720px;font-siz
 .intro-card.appliance li::before{background:var(--green)}
 .intro-card li strong{color:var(--ink)}
 .intro-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line-strong);font-size:.78rem;color:var(--muted);line-height:1.55}
+/* 가전결합 싱글·더블·트리플 구성 */
+.tiers{margin-top:2px;display:grid;gap:8px}
+.tier{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:10px 14px 10px}
+.tier.is-double{border-left-color:var(--gold)}
+.tier.is-triple{border-left-color:var(--accent)}
+.tier-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tier-name{font-size:.8rem;font-weight:800;color:var(--green-dark);background:rgba(45,106,81,.1);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tier.is-double .tier-name{color:#7A5E14;background:rgba(199,162,80,.18)}
+.tier.is-triple .tier-name{color:var(--accent-dark);background:rgba(180,83,42,.1)}
+.tier-name small{font-size:.72em;font-weight:700;margin-left:2px}
+.tier-top strong{font-size:1.04rem;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.tier-calc{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2);line-height:1.5}
+.tier-month{font-weight:800;color:var(--accent-dark);white-space:nowrap}
+.tier-hint{margin-top:-4px;font-size:.78rem;color:var(--muted);line-height:1.5}
 
 .vs{
   position:relative;overflow:hidden;margin-top:24px;border-radius:var(--radius-lg);
@@ -584,12 +600,36 @@ details.faq .faq-a strong{color:var(--ink)}
         </article>
 
         <article class="intro-card appliance reveal">
-          <span class="tag">가전결합 · S580</span>
+          <span class="tag">가전결합 · 싱글 / 더블 / 트리플</span>
           <h3>삶의 현명한 소비문화를 상조회사와 함께 — 필요한 가전·헬스케어 제품은 <span>먼저 쓰고</span>, 낸 돈은 꼭 <span>만기 채워서 돌려받는</span> 구조</h3>
-          <p class="plain"><b>쉽게 말하면</b>쓸 가전을 <strong>먼저 받아 쓰면서</strong>, 매달 정해진 금액을 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받는</strong> 방식입니다. 상조 400만 원 몫이 함께 들어 있습니다.</p>
+          <p class="plain"><b>쉽게 말하면</b>쓸 가전을 <strong>먼저 받아 쓰면서</strong>, 매달 정해진 금액을 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받는</strong> 방식입니다. 구좌 수에 따라 <strong>싱글(1구좌) · 더블(2구좌) · 트리플(3구좌)</strong>로 나뉘고, 구좌가 늘수록 가전 배정과 상조 몫이 함께 늘어납니다.</p>
+          <div class="tiers" role="list" aria-label="가전결합 싱글·더블·트리플 구성">
+            <div class="tier" role="listitem">
+              <div class="tier-top">
+                <span class="tier-name">싱글 <small>1구좌</small></span>
+                <strong>총 580만 원</strong>
+              </div>
+              <p class="tier-calc"><span>가전 180만 + 상조 1구좌(400만)</span><span class="tier-month">월 34,500원~</span></p>
+            </div>
+            <div class="tier is-double" role="listitem">
+              <div class="tier-top">
+                <span class="tier-name">더블 <small>2구좌</small></span>
+                <strong>총 1,160만 원</strong>
+              </div>
+              <p class="tier-calc"><span>가전 360만 + 상조 2구좌(800만)</span><span class="tier-month">월 69,000원~</span></p>
+            </div>
+            <div class="tier is-triple" role="listitem">
+              <div class="tier-top">
+                <span class="tier-name">트리플 <small>3구좌</small></span>
+                <strong>총 1,740만 원</strong>
+              </div>
+              <p class="tier-calc"><span>가전 540만 + 상조 3구좌(1,200만)</span><span class="tier-month">월 103,500원~</span></p>
+            </div>
+          </div>
+          <p class="tier-hint">※ 1인 최대 5구좌까지 선택 가능, 제품 구성·등급에 따라 선택</p>
           <ul>
             <li>필요한 가전·헬스케어 제품을 <strong>먼저 사용</strong> — 세탁기·냉장고·TV·에어컨, 안마의자·EMS 운동기·돌침대 등</li>
-            <li><strong>상조 400만 원 몫 포함</strong> — 장례·웨딩 등 가족 경조사 준비가 함께 들어 있음</li>
+            <li><strong>상조 몫 포함</strong> — 싱글 1구좌(400만) · 더블 2구좌(800만) · 트리플 3구좌(1,200만), 장례·웨딩 등 가족 경조사 준비가 함께 들어 있음</li>
             <li>200회(16년 8개월) 만기 완납 + 상조 미이용 등 <strong>약관 조건 충족 시 납입 총액 100% 환급</strong> 구조</li>
           </ul>
           <p class="intro-foot">※ 예·적금 상품이 아니며, 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</p>
@@ -797,6 +837,7 @@ details.faq .faq-a strong{color:var(--ink)}
             </div>
           </div>
           <div class="result-stats" id="resultStats"></div>
+          <p class="stats-note" id="resultStatsNote" hidden></p>
           <div class="result-cta">
             <div class="result-cta-row">
               <a class="btn btn-primary" id="resultCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">내 조건에 맞는 제품·월 납입액 1분 확인하기 <span class="arr" aria-hidden="true">↗</span></a>
@@ -817,7 +858,7 @@ details.faq .faq-a strong{color:var(--ink)}
       <div class="section-head reveal">
         <p class="kicker">구매 방식 비교</p>
         <h2 id="compare-title">일시불 · 일반 렌탈 · 만기환급형 결합,<br>정면으로 비교합니다</h2>
-        <p>어느 쪽이 항상 정답은 아닙니다. 내 현금 흐름과 목적에 따라 답이 달라집니다. 아래 표는 <strong>가전결합 S580 싱글(1구좌 · 가전 1대) 기준 예시</strong>입니다.</p>
+        <p>어느 쪽이 항상 정답은 아닙니다. 내 현금 흐름과 목적에 따라 답이 달라집니다. 아래 표는 <strong>가전결합 S580의 싱글(1구좌 · 가전 1대) 기준 예시</strong>입니다. 1인 최대 5구좌까지 선택할 수 있으며, 더블(2구좌)은 총 1,160만 원, 트리플(3구좌)은 총 1,740만 원입니다.</p>
       </div>
 
       <div class="table-scroll reveal" role="region" aria-label="구매 방식 비교표" tabindex="0">
@@ -828,7 +869,7 @@ details.faq .faq-a strong{color:var(--ink)}
               <th scope="col">항목</th>
               <th scope="col">일시불</th>
               <th scope="col">일반 렌탈</th>
-              <th scope="col" class="hl">만기환급형 가전결합<small>S580 싱글(1구좌 · 가전 1대) 예시</small></th>
+              <th scope="col" class="hl">만기환급형 가전결합<small>S580 싱글(1구좌) 기준 예시 · 2~5구좌 선택 가능</small></th>
             </tr>
           </thead>
           <tbody>
@@ -854,7 +895,7 @@ details.faq .faq-a strong{color:var(--ink)}
               <th scope="row">총 지출</th>
               <td>제품값 <small>(온라인 최저가 예: 54~83만 원)</small></td>
               <td>렌탈 기간 총 렌탈료</td>
-              <td class="hl-cell"><span class="em">총 580만 원</span> <small>(제품 180만 + 상조 400만)</small></td>
+              <td class="hl-cell"><span class="em">총 580만 원</span> <small>(1구좌 기준 · 제품 180만 + 상조 400만)</small></td>
             </tr>
             <tr>
               <th scope="row">끝나면</th>
@@ -883,14 +924,14 @@ details.faq .faq-a strong{color:var(--ink)}
           </tbody>
         </table>
       </div>
-      <p class="compare-note">※ 온라인 최저가·렌탈 기간은 시점과 모델에 따라 달라집니다. S580·라이프 상품의 실제 조건·금액·환급은 보람상조피플(주) 공식 약관과 계약서 기준입니다. <strong>예·적금 상품이 아닙니다.</strong> 상담 신청만으로 가입이나 계약이 이루어지지 않습니다.</p>
+      <p class="compare-note">※ 온라인 최저가·렌탈 기간은 시점과 모델에 따라 달라집니다. S580·라이프 상품의 실제 조건·금액·환급은 보람상조피플(주) 공식 약관과 계약서 기준입니다. <strong>예·적금 상품이 아닙니다.</strong> 상담 신청만으로 가입이나 계약이 이루어지지 않습니다.<br>※ 비교표의 금액은 싱글(1구좌 · 가전 1대) 기준 예시이며, 2~5구좌 선택 시 구좌 수만큼 함께 늘어납니다(더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).</p>
 
       <div class="reveal" style="margin-top:30px">
         <h3 style="font-size:1.05rem;letter-spacing:-.03em;font-weight:800">구좌별 월 납입액 한눈에 보기 <span style="font-size:.8rem;color:var(--muted);font-weight:600">(가전결합 · 1구좌 = 가전 1대 기준 · 1인 최대 5구좌)</span></h3>
         <div class="grade-cards">
-          <div class="grade"><small>1구좌 · 가전 1대</small><strong>34,500원</strong><span>160회 이후 40회 7,000원</span></div>
-          <div class="grade"><small>2구좌 · 가전 2대</small><strong>69,000원</strong><span>160회 이후 40회 14,000원</span></div>
-          <div class="grade"><small>3구좌 · 가전 3대</small><strong>103,500원</strong><span>160회 이후 40회 21,000원</span></div>
+          <div class="grade"><small>싱글 · 1구좌 (가전 1대)</small><strong>34,500원</strong><span>총 580만 원 · 160회 이후 40회 7,000원</span></div>
+          <div class="grade"><small>더블 · 2구좌 (가전 2대)</small><strong>69,000원</strong><span>총 1,160만 원 · 160회 이후 40회 14,000원</span></div>
+          <div class="grade"><small>트리플 · 3구좌 (가전 3대)</small><strong>103,500원</strong><span>총 1,740만 원 · 160회 이후 40회 21,000원</span></div>
           <div class="grade"><small>4구좌 · 가전 4대</small><strong>138,000원</strong><span>총 2,320만 원</span></div>
           <div class="grade"><small>5구좌 · 가전 5대</small><strong>172,500원</strong><span>총 2,900만 원</span></div>
         </div>
@@ -958,7 +999,7 @@ details.faq .faq-a strong{color:var(--ink)}
           <p>대표 상품 S580 싱글(1구좌)은 <strong>제품 180만 원 + 상조 400만 원 = 580만 원</strong>. 월 34,500원 × 160회 + 7,000원 × 40회, 총 200회(16년 8개월) 납입입니다. 상조 서비스를 이용하지 않고 만기까지 완납하는 등 계약조건을 충족하면 만기축하금을 포함해 납입 총액 100%를 환급하는 구조입니다.</p>
           <ul>
             <li>등록 제품: LG·삼성 가전(세탁기·냉장고·TV·식기세척기·에어컨 등), 헬스케어·생활 가전(안마의자·청소기·음파운동기·돌침대 등)</li>
-            <li>구좌(1구좌 = 가전 1대 기준): 1구좌(580만) · 2구좌(1,160만) · 3구좌(1,740만) … 1인 최대 5구좌</li>
+            <li>구좌 구분(1구좌 = 가전 1대 + 상조 1구좌): 싱글 1구좌(580만 원) · 더블 2구좌(1,160만 원) · 트리플 3구좌(1,740만 원) … 1인 최대 5구좌</li>
             <li>가입 경로: S580(일반) · B580(신한카드 48개월 할부) · BS-ON(LG헬로비전 협업) — 조건은 경로·시점에 따라 다름</li>
             <li>이런 분께: 가전·헬스케어를 먼저 쓰면서 만기 환급과 가족 상조·전환 준비까지 챙기고 싶은 분</li>
           </ul>
@@ -999,7 +1040,7 @@ details.faq .faq-a strong{color:var(--ink)}
         </details>
         <details class="faq">
           <summary>온라인 최저가보다 비싼 거 아닌가요?</summary>
-          <div class="faq-a">맞습니다. 싱글(1구좌) 등록 가전 중에는 제품 배정금액이 온라인 최저가의 2~3배인 경우가 있습니다(배정 180만 원 vs 온라인 최저가 54~83만 원 사례). 총 580만 원에는 상조 400만 원 몫과 만기 환급 구조가 함께 들어 있습니다. <strong>가전 가격만 비교하면 일시불이 더 싼 경우가 많다</strong>는 점을 먼저 말씀드립니다.</div>
+          <div class="faq-a">맞습니다. 싱글(1구좌) 등록 가전 중에는 제품 배정금액이 온라인 최저가의 2~3배인 경우가 있습니다(배정 180만 원 vs 온라인 최저가 54~83만 원 사례). 싱글(1구좌)의 총 580만 원에는 상조 400만 원 몫과 만기 환급 구조가 함께 들어 있습니다. <strong>가전 가격만 비교하면 일시불이 더 싼 경우가 많다</strong>는 점을 먼저 말씀드립니다.</div>
         </details>
         <details class="faq">
           <summary>중간에 그만두면 어떻게 되나요?</summary>
@@ -1113,10 +1154,11 @@ details.faq .faq-a strong{color:var(--ink)}
         '예·적금 상품이 아니고, 만기 환급은 상조 미이용 + 만기 완납 등 계약조건 충족 시 적용돼요.'
       ],
       stats: [
-        ['월 납입 (1구좌)', '34,500원 × 160회 + 7,000원 × 40회'],
+        ['월 납입 (싱글 1구좌 기준)', '34,500원 × 160회 + 7,000원 × 40회'],
         ['납입 기간', '200회 · 16년 8개월'],
-        ['만기 (조건 충족 시)', '납입 총액 580만 원 환급']
+        ['만기 (조건 충족 시)', '납입 총액 580만 원 환급 (1구좌 기준)']
       ],
+      statsNote: '※ 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
       hint: '상담 신청 시 ‘관심 있는 제품 종류 또는 문의사항’란에 진단 결과를 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 있는 제품 종류 또는 문의사항란에 이 내용을 붙여넣어 주세요.'
     },
@@ -1138,10 +1180,11 @@ details.faq .faq-a strong{color:var(--ink)}
         '중도해지 시 상조 공제 + 가전 잔여 할부금 청구 · 신용 심사 · 1인 최대 5구좌 · 카드 할인 없음 · 예·적금 아님.'
       ],
       stats: [
-        ['월 납입 (1구좌)', '34,500원 × 160회 + 7,000원 × 40회'],
+        ['월 납입 (싱글 1구좌 기준)', '34,500원 × 160회 + 7,000원 × 40회'],
         ['납입 기간', '200회 · 16년 8개월'],
-        ['만기 (조건 충족 시)', '납입 총액 580만 원 환급']
+        ['만기 (조건 충족 시)', '납입 총액 580만 원 환급 (1구좌 기준)']
       ],
+      statsNote: '※ 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
       hint: '상담 신청 시 ‘상품 이용 목적’과 ‘희망 월 납입금’을 선택하면 더 정확하게 안내드립니다.',
       summaryTip: '관심 있는 제품 종류 또는 문의사항란에 이 내용을 붙여넣어 주세요.'
     },
@@ -1163,10 +1206,11 @@ details.faq .faq-a strong{color:var(--ink)}
         '상담 신청 시 ‘상담 후 결정’을 선택하시면 부담 없이 비교 상담만 받으실 수 있어요.'
       ],
       stats: [
-        ['비교 기준 (1구좌)', '월 34,500원 × 160회 + 7,000원 × 40회'],
+        ['비교 기준 (싱글 1구좌 기준)', '월 34,500원 × 160회 + 7,000원 × 40회'],
         ['비교 기준 기간', '200회 · 16년 8개월'],
-        ['비교 기준 총액', '580만 원 · 조건 충족 시 100% 환급']
+        ['비교 기준 총액', '580만 원 · 조건 충족 시 100% 환급 (1구좌 기준)']
       ],
+      statsNote: '※ 비교 기준은 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
       hint: '상담 신청 시 ‘희망 월 납입금’에서 ‘상담 후 결정’을 선택해 주세요.',
       summaryTip: '희망 월 납입금에서 상담 후 결정을 선택하시면 비교 상담만 받으실 수 있어요.'
     },
@@ -1335,6 +1379,17 @@ details.faq .faq-a strong{color:var(--ink)}
       d.appendChild(st);
       stats.appendChild(d);
     });
+
+    var noteEl = document.getElementById('resultStatsNote');
+    if (noteEl) {
+      if (r.statsNote) {
+        noteEl.textContent = r.statsNote;
+        noteEl.hidden = false;
+      } else {
+        noteEl.textContent = '';
+        noteEl.hidden = true;
+      }
+    }
 
     document.getElementById('resultHint').textContent = r.hint;
     copyBtn.classList.remove('done');
