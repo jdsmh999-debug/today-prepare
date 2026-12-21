@@ -420,6 +420,47 @@ table.compare-table{border-collapse:collapse;width:100%;min-width:720px;font-siz
 .tier-month{font-weight:800;color:var(--accent-dark);white-space:nowrap}
 .tier-hint{margin-top:-4px;font-size:.78rem;color:var(--muted);line-height:1.5}
 
+/* 가전(삼성·LG) vs 비가전(헬스케어·뷰티·생활가전) 구분 */
+.cat-pair{display:grid;gap:8px;margin-top:2px}
+@media(min-width:480px){.cat-pair{grid-template-columns:1fr 1fr}}
+.cat-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px 12px}
+.cat-box .cat-label{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:3px 10px;line-height:1.4}
+.cat-box.is-home .cat-label{background:rgba(45,106,81,.12);color:var(--green-dark)}
+.cat-box.is-care .cat-label{background:rgba(180,83,42,.1);color:var(--accent-dark)}
+.cat-box p{margin-top:6px;font-size:.82rem;color:var(--ink-2);line-height:1.55}
+.cat-box p strong{color:var(--ink)}
+/* 실제 취급 품목 전체 보기 (접기/펼치기) */
+.items-acc{margin-top:4px;border:1px solid var(--line-strong);border-radius:16px;background:#fff;overflow:hidden}
+.items-toggle{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:13px 15px;cursor:pointer;text-align:left;transition:background .15s ease}
+.items-toggle:hover{background:rgba(45,106,81,.06)}
+.items-toggle .it-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.items-toggle .it-label{font-size:.93rem;font-weight:800;letter-spacing:-.02em;color:var(--green-dark)}
+.items-toggle .it-sub{font-size:.75rem;font-weight:600;color:var(--muted);line-height:1.45}
+.items-toggle .it-arrow{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(45,106,81,.1);color:var(--green-dark);font-size:.8rem;line-height:1;transition:transform .2s ease}
+.items-toggle[aria-expanded="true"] .it-arrow{transform:rotate(180deg)}
+.items-panel{border-top:1px dashed var(--line-strong);padding:14px 14px 16px;display:grid;gap:14px;background:var(--paper-2)}
+.items-panel[hidden]{display:none}
+.items-note{font-size:.77rem;color:var(--muted);line-height:1.6}
+.items-cat{display:grid;gap:9px}
+.items-cat > h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.94rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding-bottom:6px;border-bottom:2px solid var(--line)}
+.items-cat .cat-tag{font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 8px;color:#fff}
+.items-cat.is-home .cat-tag{background:var(--green)}
+.items-cat.is-care .cat-tag{background:var(--accent)}
+.items-cat > h4 small{font-size:.76rem;font-weight:700;color:var(--muted)}
+.ig{display:grid;gap:5px;border-left:3px solid var(--green);padding:1px 0 1px 10px}
+.ig.is-care{border-left-color:var(--accent)}
+.ig-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;font-size:.8rem;font-weight:800;color:var(--ink);line-height:1.5}
+.ig-tier{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 8px;line-height:1.6}
+.ig-tier.t-single{background:rgba(45,106,81,.12);color:var(--green-dark)}
+.ig-tier.t-double{background:rgba(199,162,80,.2);color:#7A5E14}
+.ig-tier.t-triple{background:rgba(180,83,42,.1);color:var(--accent-dark)}
+.sub-chip{display:inline-block;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 7px;background:var(--paper-3);color:var(--ink-2)}
+.ig ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.ig li{font-size:.8rem;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;line-height:1.5}
+.items-subnote{margin:0;font-size:.77rem;color:var(--ink-2);line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.items-subnote strong{color:var(--ink)}
+.items-foot{font-size:.74rem;color:var(--muted);line-height:1.6}
+
 .vs{
   position:relative;overflow:hidden;margin-top:24px;border-radius:var(--radius-lg);
   padding:30px 24px 26px;color:#F2EEE2;
@@ -606,8 +647,7 @@ details.faq .faq-a strong{color:var(--ink)}
             <li><strong>가입할 때 미리 고르지 않습니다</strong> — <strong>장례 의전 · 웨딩 · 크루즈 가족여행</strong> 중 <strong>행사를 쓰고 싶을 때 선택</strong></li>
             <li><strong>가입 당시 가격 고정</strong> — 물가가 올라도 <strong>가입 당시 가격만 완납</strong>하면 행사 이용 가능(약관 기준)</li>
             <li><strong>웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다</strong> (계약 전 확인)</li>
-            <li><strong>가족·지인도 활용 가능</strong>한 구조(약관 기준)</li>
-            <li>150개월 완납 후 사용하지 않으면 <strong>양도·증여 가능</strong>(공식 약관 기준)</li>
+            <li><strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도 가능</strong>(약관 기준) — 가족·지인도 함께 활용할 수 있는 구조</li>
           </ul>
           <p class="intro-foot">※ 의전 내용·시점에 따라 달라질 수 있고, 웨딩·크루즈는 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다. 모든 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
         </article>
@@ -640,8 +680,153 @@ details.faq .faq-a strong{color:var(--ink)}
             </div>
           </div>
           <p class="tier-hint">※ 1인 최대 5구좌까지 선택 가능, 제품 구성·등급에 따라 선택</p>
+
+          <!-- 가전(삼성·LG) vs 비가전(헬스케어·뷰티·생활가전) -->
+          <div class="cat-pair" aria-label="가전결합 취급 품목 구분">
+            <div class="cat-box is-home">
+              <span class="cat-label">가전 · 삼성 · LG</span>
+              <p>TV, 냉장고·김치냉장고, 세탁기·건조기, 에어컨, 공기청정기, 청소기·스타일러 등</p>
+            </div>
+            <div class="cat-box is-care">
+              <span class="cat-label">비가전 · 헬스케어 · 뷰티 · 생활가전</span>
+              <p><strong>비채온 EMS</strong>(바디체인지·에이플러스바디), <strong>안마의자</strong>(브람스·세라젬 파우제 등), 뷰티 홈케어, 로봇청소기 등 주력 인기 품목</p>
+            </div>
+          </div>
+
+          <!-- 실제 취급 품목 전체 보기 (접기/펼치기) -->
+          <div class="items-acc" id="itemsAcc">
+            <button type="button" class="items-toggle" id="itemsToggle" aria-expanded="false" aria-controls="itemsPanel">
+              <span class="it-text">
+                <span class="it-label">실제 취급 품목 전체 보기</span>
+                <span class="it-sub">현행 카탈로그 67종 · 싱글 180 / 더블 360 / 트리플 540만 원 기준</span>
+              </span>
+              <span class="it-arrow" aria-hidden="true">▾</span>
+            </button>
+            <div class="items-panel" id="itemsPanel" hidden>
+              <p class="items-note">현행 전자청약 카탈로그(2026-12 확인 · 67종) 기준 품목명입니다. 동일 모델의 색상·설치형(스탠드·벽걸이)은 한 줄로 묶어 표기했습니다. 품목·모델은 시점과 공급 상황에 따라 바뀔 수 있어 계약 전 전자청약 화면의 최신 목록으로 확인합니다. 금액은 가전 배정 기준(싱글 180만 · 더블 360만 · 트리플 540만 원)이며, 상조 몫(1구좌 400만 원)은 별도입니다.</p>
+
+              <section class="items-cat is-home" aria-label="가전 삼성 LG">
+                <h4><span class="cat-tag">가전</span> 삼성 · LG <small>TV · 냉장고·김치냉장고 · 세탁기·건조기 · 에어컨 · 공기청정기 · 청소기·스타일러</small></h4>
+                <div class="ig">
+                  <p class="ig-head"><span class="ig-tier t-single">싱글 180만 원</span> LG</p>
+                  <ul>
+                    <li>LG 코드제로 A7 Core 무선청소기</li>
+                    <li>LG 휘센 벽걸이 에어컨 6.8평</li>
+                    <li>LG 통돌이 세탁기 18kg</li>
+                    <li>LG 꼬망스 플러스 세탁기 8kg</li>
+                    <li>LG 퓨리케어 360 플러스 공기청정기 18평+무빙휠</li>
+                  </ul>
+                </div>
+                <div class="ig">
+                  <p class="ig-head"><span class="ig-tier t-double">더블 360만 원</span> LG</p>
+                  <ul>
+                    <li>LG QNED AI TV 75 (스탠드·벽걸이)</li>
+                    <li>LG 코드제로 A9 흡입+스팀 물걸레 (AI958WA)</li>
+                    <li>LG 휘센 에어컨 — 사계절 벽걸이 13평 · AI 위너 18평 · AI 쿨 18평 · 벽걸이 13평</li>
+                    <li>LG 디오스 식기세척기 빌트인 14인용</li>
+                    <li>LG 스타일러 오브제컬렉션 3벌</li>
+                    <li>LG 트롬 세탁기 24kg (네이처그린·네이처베이지·스페이스블랙)</li>
+                    <li>LG 디오스 AI 오브제 냉장고 832L</li>
+                    <li>LG 디오스 김치톡톡 327L</li>
+                    <li>LG 퓨리케어 AI M5 공기청정기 19평 (네이처그린·카밍베이지)</li>
+                    <li>LG 트롬 오브제 건조기 19kg (네이처베이지·네이처그린)</li>
+                    <li>LG 스탠바이미 2</li>
+                  </ul>
+                </div>
+                <div class="ig">
+                  <p class="ig-head"><span class="ig-tier t-triple">트리플 540만 원</span> LG</p>
+                  <ul>
+                    <li>LG QNED AI TV 85 (스탠드·벽걸이)</li>
+                    <li>LG 홈봇 AI 로니</li>
+                    <li>LG 휘센 AI 위너 2in1 18+6 + 가습기</li>
+                    <li>LG 휘센 AI 쿨 2in1 18+6 + 가습기</li>
+                    <li>LG 휘센 오브제 쿨 사계절 16평</li>
+                    <li>LG 스타일러 AI 오브제 5벌+바지</li>
+                    <li>LG 트롬 세탁기 21kg + 건조기 19kg 세트</li>
+                    <li>LG 디오스 AI 노크온 냉장고 870L</li>
+                    <li>LG 디오스 오브제 김치톡톡 505L</li>
+                    <li>LG 트롬 AI 오브제 건조기 25kg (네이처베이지·네이처그린)</li>
+                  </ul>
+                </div>
+                <p class="items-subnote"><strong>삼성 가전</strong>은 현행 S580 전자청약 목록(2026-12 확인)에는 없고, <strong>B580(신한카드 48개월 할부)</strong> 경로 목록에 포함되어 있습니다 — 삼성 Q9000 AI 스탠드에어컨 17평, 그랑데 통버블 세탁기 25kg, AI 세탁기 25kg·건조기 21kg, BESPOKE AI 냉장고 852L·902L, 김치플러스 328L, BESPOKE AI 로봇청소기 스팀 플러스, Crystal UHD TV 50인치 등. 가입 경로·시점에 따라 목록이 달라지므로 상담 시 최신 목록으로 확인해 드립니다.</p>
+              </section>
+
+              <section class="items-cat is-care" aria-label="비가전 헬스케어 뷰티 생활가전">
+                <h4><span class="cat-tag">비가전</span> 헬스케어 · 뷰티 · 생활가전 <small>비채온 EMS · 안마의자 · 뷰티 홈케어 · 로봇청소기 등</small></h4>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
+                  <ul>
+                    <li>비채온 EMS 바디체인지</li>
+                    <li>비채온 EMS 에이플러스바디</li>
+                    <li>아디다스 헬스싸이클 C-21</li>
+                  </ul>
+                </div>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-double">더블 360만 원</span></p>
+                  <ul>
+                    <li>세라젬 파우제 M6</li>
+                    <li>세라젬 웰모아 W2</li>
+                    <li>브람스 더블핏 안마의자</li>
+                    <li>비욘드릴렉스 오라클 z60</li>
+                    <li>바디프랜드 파밀레S</li>
+                    <li>스포틀러 프라임 인클라인 런닝머신</li>
+                  </ul>
+                </div>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-triple">트리플 540만 원</span></p>
+                  <ul>
+                    <li>세라젬 안마배드 V5 (마스터 V5)</li>
+                    <li>브람스 체인지 4D 안마의자</li>
+                    <li>바디프랜드 뉴팔콘</li>
+                    <li>바디프랜드 카릭스로보</li>
+                    <li>바디프랜드 아제라로봇</li>
+                  </ul>
+                </div>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
+                  <ul>
+                    <li>홈쎄라 플라닉프로+씬비</li>
+                    <li>쿼드쎄라 티탄</li>
+                    <li>쿼드쎄라 펄샷</li>
+                    <li>다이슨 슈퍼소닉 뉴럴</li>
+                    <li>다이슨 에어랩 i.d.</li>
+                    <li>듀얼소닉 맥시멈 알파</li>
+                    <li>듀얼소닉 맥시멈</li>
+                    <li>듀얼소닉 이펙트</li>
+                    <li>듀얼소닉 알토</li>
+                  </ul>
+                </div>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-double">더블 360만 원</span></p>
+                  <ul>
+                    <li>홈쎄라 10만샷</li>
+                    <li>듀얼소닉 프로페셔널</li>
+                  </ul>
+                </div>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-triple">트리플 540만 원</span></p>
+                  <ul>
+                    <li>홈쎄라 10만샷+플라닉프로+씬비</li>
+                  </ul>
+                </div>
+                <div class="ig is-care">
+                  <p class="ig-head"><span class="sub-chip">생활가전</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
+                  <ul>
+                    <li>로보락 아쿠아스팀청소기 F25 ULTRA</li>
+                    <li>다이슨 V12 디텍트 슬림</li>
+                    <li>힘펠 욕실환풍기 휴젠트3</li>
+                    <li>지엘플러스 미생물음식물처리기</li>
+                    <li>쿠쿠 식기세척기 6인용</li>
+                  </ul>
+                </div>
+              </section>
+
+              <p class="items-foot">※ 위 목록은 현행 전자청약 카탈로그(/29) 67종을 품목 성격에 따라 나눈 참고용 정리입니다. 이관 전 목록(/10)과 온라인 최저가 비교는 담지 않았습니다. 품목 구성·배정 금액·가입 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
+            </div>
+          </div>
+
           <ul>
-            <li>필요한 가전·헬스케어 제품을 <strong>먼저 사용</strong> — 세탁기·냉장고·TV·에어컨, 안마의자·EMS 운동기·돌침대 등</li>
+            <li>필요한 가전·헬스케어 제품을 <strong>먼저 사용</strong> — 가전(삼성·LG)은 TV·냉장고·세탁기·에어컨·공기청정기, 비가전은 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등</li>
             <li><strong>상조 몫 포함</strong> — 싱글 1구좌(400만) · 더블 2구좌(800만) · 트리플 3구좌(1,200만), 장례·웨딩 등 가족 경조사 준비가 함께 들어 있음</li>
             <li>200회(16년 8개월) 만기 완납 + 상조 미이용 등 <strong>약관 조건 충족 시 납입 총액 100% 환급</strong> 구조</li>
           </ul>
@@ -715,7 +900,7 @@ details.faq .faq-a strong{color:var(--ink)}
               <label class="opt">
                 <input type="radio" name="q0" value="a" data-score="2" data-kind="appliance" data-short="가전결합 (제품 먼저·만기환급)">
                 <span class="opt-dot" aria-hidden="true"></span>
-                <span class="opt-text"><strong>가전결합 — 필요한 가전·헬스케어, 먼저 쓰고 만기 채워 돌려받기</strong><small>세탁기·냉장고·TV·에어컨, 안마의자·EMS 운동기·돌침대 등</small></span>
+                <span class="opt-text"><strong>가전결합 — 필요한 가전·헬스케어, 먼저 쓰고 만기 채워 돌려받기</strong><small>세탁기·냉장고·TV·에어컨, 비채온 EMS·안마의자·뷰티 홈케어 등</small></span>
               </label>
               <label class="opt">
                 <input type="radio" name="q0" value="b" data-score="0" data-kind="life" data-short="라이프 (웨딩·장례·크루즈)">
@@ -980,7 +1165,7 @@ details.faq .faq-a strong{color:var(--ink)}
         <article class="caution reveal">
           <p class="num">03 · 제품 가격</p>
           <h3>제품 배정금액이 온라인 최저가보다 높을 수 있습니다</h3>
-          <p>싱글(1구좌) 등록 가전 배정 180만 원 vs 온라인 최저가 54~83만 원 사례가 있습니다(2~3배). 반면 안마의자·청소기·음파운동기·돌침대 같은 비가전과 다구좌는 격차가 20~23%로 상대적으로 작습니다.</p>
+          <p>싱글(1구좌) 등록 가전 배정 180만 원 vs 온라인 최저가 54~83만 원 사례가 있습니다(2~3배). 반면 안마의자·비채온 EMS·뷰티 홈케어 같은 비가전과 다구좌는 격차가 20~23%로 상대적으로 작습니다.</p>
         </article>
         <article class="caution reveal">
           <p class="num">04 · 신용 · 구좌</p>
@@ -1016,7 +1201,7 @@ details.faq .faq-a strong{color:var(--ink)}
           <p class="sub">제품 선지급 + 상조 준비 + 만기 환급 구조</p>
           <p>대표 상품 S580 싱글(1구좌)은 <strong>제품 180만 원 + 상조 400만 원 = 580만 원</strong>. 월 34,500원 × 160회 + 7,000원 × 40회, 총 200회(16년 8개월) 납입입니다. 상조 서비스를 이용하지 않고 만기까지 완납하는 등 계약조건을 충족하면 만기축하금을 포함해 납입 총액 100%를 환급하는 구조입니다.</p>
           <ul>
-            <li>등록 제품: LG·삼성 가전(세탁기·냉장고·TV·식기세척기·에어컨 등), 헬스케어·생활 가전(안마의자·청소기·음파운동기·돌침대 등)</li>
+            <li>등록 제품: 가전(삼성·LG — TV·냉장고·김치냉장고·세탁기·건조기·에어컨·공기청정기·청소기·스타일러 등), 비가전(헬스케어·뷰티·생활가전 — 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등)</li>
             <li>구좌 구분(1구좌 = 가전 1대 + 상조 1구좌): 싱글 1구좌(580만 원) · 더블 2구좌(1,160만 원) · 트리플 3구좌(1,740만 원) … 1인 최대 5구좌</li>
             <li>가입 경로: S580(일반) · B580(신한카드 48개월 할부) · BS-ON(LG헬로비전 협업) — 조건은 경로·시점에 따라 다름</li>
             <li>이런 분께: 가전·헬스케어를 먼저 쓰면서 만기 환급과 가족 상조·전환 준비까지 챙기고 싶은 분</li>
@@ -1028,12 +1213,12 @@ details.faq .faq-a strong{color:var(--ink)}
           <span class="tag">라이프 · 나의 마지막 선택</span>
           <h3>라이프 상품 마이스터</h3>
           <p class="sub">장례·의전을 실제로 이용할 목적의 사전 준비 · 종류는 행사 시점에 선택</p>
-          <p>장례·웨딩·크루즈 같은 경조사를 미리 준비하는 상품입니다. <strong>가입할 때 장례·웨딩·크루즈를 미리 고르는 게 아니라, 실제로 행사를 치르고 싶을 때 선택</strong>합니다. 상품 가격이 올라도 <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 행사를 이용합니다. <strong>마이스터 499(마이스터 35)</strong>는 월 35,000원 × 142회 + 20,000원 구조, <strong>마이스터 599(마이스터 40)</strong>, <strong>마이스터 699(마이스터 45)</strong>가 있습니다. 150개월 완납 후 사용하지 않으면 양도·증여가 가능한 구조입니다(공식 약관 기준).</p>
+          <p>장례·웨딩·크루즈 같은 경조사를 미리 준비하는 상품입니다. <strong>가입할 때 장례·웨딩·크루즈를 미리 고르는 게 아니라, 실제로 행사를 치르고 싶을 때 선택</strong>합니다. 상품 가격이 올라도 <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 행사를 이용합니다. <strong>마이스터 499(마이스터 35)</strong>는 월 35,000원 × 142회 + 20,000원 구조, <strong>마이스터 599(마이스터 40)</strong>, <strong>마이스터 699(마이스터 45)</strong>가 있습니다. 그리고 <strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도가 가능</strong>합니다(공식 약관 기준).</p>
           <ul>
             <li>장례 의전 구성, 웨딩·크루즈·여행 등 전환 서비스, 기존 상조와의 조건 비교 상담 가능</li>
             <li>가입 당시 가격 고정 — 상품 가격이 올라도 가입 당시 가격만 완납하고 행사(약관 기준)</li>
             <li><strong>단, 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다</strong></li>
-            <li>가입자 외 가족·지인도 사용 가능한 구조(공식 약관 기준)</li>
+            <li><strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도 가능</strong> — 가입자 외 가족·지인도 사용 가능한 구조(공식 약관 기준)</li>
             <li>이런 분께: 장례·웨딩·크루즈를 ‘실제로 이용할 목적’으로 미리 준비하려는 분</li>
           </ul>
           <p class="foot">※ 장례·웨딩·크루즈는 의전 내용과 시점에 따라 달라질 수 있고, 웨딩·크루즈는 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다. 모든 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
@@ -1072,7 +1257,7 @@ details.faq .faq-a strong{color:var(--ink)}
         </details>
         <details class="faq">
           <summary>어떤 제품을 고를 수 있나요?</summary>
-          <div class="faq-a">LG·삼성 가전(세탁기·냉장고·TV·식기세척기·에어컨 등)과 안마의자·청소기·음파운동기·돌침대 같은 헬스케어·생활 가전 등 등록 상품 중에서 고르실 수 있습니다. 제공 가능한 모델과 색상은 등록상품 및 공급 상황에 따라 달라집니다.</div>
+          <div class="faq-a">가전(삼성·LG: TV·냉장고·김치냉장고·세탁기·건조기·에어컨·공기청정기·청소기·스타일러 등)과 비가전(헬스케어·뷰티·생활가전: 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등) 등록 상품 중에서 고르실 수 있습니다. 실제 취급 품목 목록은 위 상품 소개의 ‘실제 취급 품목 전체 보기’에서 확인하실 수 있습니다. 제공 가능한 모델과 색상은 등록상품 및 공급 상황에 따라 달라집니다.</div>
         </details>
         <details class="faq">
           <summary>상담 신청하면 바로 가입되나요?</summary>
@@ -1152,6 +1337,17 @@ details.faq .faq-a strong{color:var(--ink)}
     el.href = CONFIG.KAKAO_URL;
   });
 
+  /* ── 실제 취급 품목 전체 보기 토글 ── */
+  var itemsToggle = document.getElementById('itemsToggle');
+  var itemsPanel = document.getElementById('itemsPanel');
+  if (itemsToggle && itemsPanel) {
+    itemsToggle.addEventListener('click', function () {
+      var open = itemsToggle.getAttribute('aria-expanded') === 'true';
+      itemsToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      itemsPanel.hidden = open;
+    });
+  }
+
   /* ── 공통 팩트 훅 (보람상조피플 기초교육자료 기준) ── */
   var FACT_INFLATION = '장례·행사 물가는 시간이 지날수록 계속 오릅니다. 상조는 **가입 당시 고른 금액을 그대로** 묶어 두고 약관상 물가보상제도로 행사 시 상승분을 방어하는 구조입니다. (예·적금 상품이 아니며, 중도해지 시 손실이 생깁니다.)';
   var FACT_INFLATION_LIFE = '장례·행사 물가는 시간이 지날수록 계속 오릅니다. 상조는 **가입 당시 고른 금액을 그대로** 묶어 두고 약관상 물가보상제도로 행사 시 상승분을 방어하는 구조입니다. 단, 웨딩·크루즈는 유류세·성수기 등 약관 외 추가요금이 붙을 수 있고, 예·적금 상품은 아닙니다.';
@@ -1170,7 +1366,7 @@ details.faq .faq-a strong{color:var(--ink)}
         '월 3만~17만 원대 납입을 감당할 수 있고, 16년 8개월의 긴 호흡을 받아들일 수 있어요.',
         '가전·헬스케어는 먼저 쓰고, 만기환급·상조·전환 활용까지 함께 챙기려는 분께 맞아요.',
         '가족 경조사(웨딩·장례·크루즈)를 미리 준비해 두고 싶다면, 그 용도로도 함께 활용할 수 있어요.',
-        '안마의자·청소기·음파운동기·돌침대 같은 비가전은 온라인과의 가격 격차가 상대적으로 작아요(20~23%).'
+        '안마의자·비채온 EMS·뷰티 홈케어 같은 비가전은 온라인과의 가격 격차가 상대적으로 작아요(20~23%).'
       ],
       checkTitle: '꼭 따져볼 점',
       checkList: [
@@ -1260,14 +1456,14 @@ details.faq .faq-a strong{color:var(--ink)}
       tone: '',
       tag: '진단 결과 · 라이프 상품 우선',
       title: '가전결합보다 라이프 상품(마이스터)을 먼저 보세요',
-      lead: '장례·웨딩·크루즈 등 경조사 준비가 목적이라면 가전결합 상품이 아니라 라이프 상품이 맞습니다. 가입할 때 종류를 정하지 않고, 행사 시점에 골라서 이용합니다.',
+      lead: '장례·웨딩·크루즈 등 경조사 준비가 목적이라면 가전결합 상품이 아니라 라이프 상품이 맞습니다. 가입할 때 종류를 정하지 않고, 행사 시점에 골라서 이용합니다. 가입 후 언제든 가족·지인에게 증여 및 양수·양도도 가능합니다.',
       fitTitle: '라이프 상품이 맞는 이유',
       fitList: [
         '가입할 때 미리 고르는 게 아니라, 실제 행사 시점에 장례·웨딩·크루즈 중 선택해요.',
         '나중에 상품 가격이 올라도 가입 당시 가격만 완납하면 이용할 수 있어요. (단, 웨딩·크루즈는 유류세·성수기 등 약관 외 현실 추가 요금이 발생할 수 있어요.)',
         '장례·의전·웨딩·크루즈 같은 경조사를 “실제로 이용할 목적”으로 미리 준비하는 상품이에요.',
         '마이스터 499(마이스터 35 · 월 35,000원 × 142회 + 20,000원) / 마이스터 599(마이스터 40) / 마이스터 699(마이스터 45) 중에서 고릅니다.',
-        '150개월 완납 후 사용하지 않으면 양도·증여가 가능한 구조예요(공식 약관 기준).'
+        '가입 후 언제든 가족·지인에게 증여 및 양수·양도가 가능해요(공식 약관 기준).'
       ],
       checkTitle: '꼭 따져볼 점',
       checkList: [
@@ -1279,7 +1475,7 @@ details.faq .faq-a strong{color:var(--ink)}
       stats: [
         ['대표 상품', '마이스터 499 · 599 · 699'],
         ['납입 예시', '마이스터 35: 월 35,000원 × 142회 + 20,000원'],
-        ['완납 후', '미사용 시 양도·증여 가능 (약관 기준)']
+        ['증여 · 양수 · 양도', '가입 후 언제든 가족·지인에게 가능 (약관 기준)']
       ],
       hook: '가입 시점 가격으로 묶어두고 행사 때 고르는 구조라, **우리 가족(양가 부모님·부부·자녀) 기준 부족한 구좌가 몇 개인지**와 웨딩·크루즈 현실 추가요금 체크표를 받아보시면 바로 정리됩니다.',
       cta: '🎁 우리 가족 구좌·제1·2영역 총비용 체크표 받아보기',
