@@ -291,6 +291,10 @@ section[id],#top,#result,.quiz-card{scroll-margin-top:78px}
 .stat strong{display:block;margin-top:4px;font-size:.93rem;line-height:1.45;letter-spacing:-.02em}
 .stats-note{margin-top:8px;font-size:.78rem;color:var(--muted);line-height:1.55}
 .stats-note[hidden]{display:none}
+.result-hook{margin-top:20px;padding:18px 18px 17px;border-radius:16px;background:linear-gradient(135deg,rgba(199,162,80,.18),rgba(45,106,81,.08));border:1px solid rgba(199,162,80,.5)}
+.hook-label{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;color:var(--accent-dark);margin-bottom:8px}
+.result-hook p{margin:0;font-size:.95rem;line-height:1.72;color:var(--ink);font-weight:500}
+.result-hook p strong{font-weight:800;color:var(--green-dark);background:linear-gradient(transparent 62%,rgba(199,162,80,.38) 62%);padding:0 1px}
 .result-cta{margin-top:24px;padding-top:22px;border-top:1px dashed var(--line-strong);display:grid;gap:12px}
 .result-cta .btn{width:100%}
 @media(min-width:640px){.result-cta .btn{width:auto;justify-self:start}}
@@ -839,13 +843,17 @@ details.faq .faq-a strong{color:var(--ink)}
           </div>
           <div class="result-stats" id="resultStats"></div>
           <p class="stats-note" id="resultStatsNote" hidden></p>
+          <div class="result-hook" id="resultHook">
+            <span class="hook-label">💡 다음 한 걸음</span>
+            <p id="resultHookText"></p>
+          </div>
           <div class="result-cta">
             <div class="result-cta-row">
-              <a class="btn btn-primary" id="resultCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">내 조건에 맞는 제품·월 납입액 1분 확인하기 <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="btn btn-primary" id="resultCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">🎁 내 조건 맞춤 [온라인 시세 vs 결합 비교표] 받아보기 <span class="arr" aria-hidden="true">↗</span></a>
               <button type="button" class="copy-btn" id="copyBtn">진단 결과 복사하기</button>
             </div>
             <a class="btn btn-kakao" id="resultKakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
-            <small id="resultHint">상담 신청 시 ‘관심 있는 제품 종류 또는 문의사항’란에 진단 결과를 붙여넣어 주시면 더 빠릅니다.</small>
+            <small id="resultHint">※ 전화 영업 먼저 안 합니다. 요청하신 비교표·체크리스트부터 보내드리고, 궁금한 점만 짧게 답해 드립니다.</small>
             <button type="button" class="result-restart" id="restartBtn">↺ 다시 진단하기</button>
           </div>
         </div>
@@ -1162,7 +1170,9 @@ details.faq .faq-a strong{color:var(--ink)}
         ['만기 (조건 충족 시)', '납입 총액 580만 원 환급 (1구좌 기준)']
       ],
       statsNote: '※ 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
-      hint: '상담 신청 시 ‘관심 있는 제품 종류 또는 문의사항’란에 진단 결과를 붙여넣어 주시면 더 빠릅니다.',
+      hook: '회원님 조건이면 **온라인 실판매가(220~246만 원대 EMS · 온라인가 이하 안마의자 3종)** 중 가장 유리한 모델이 걸립니다. 모델별 실제 시세 차이와 내 조건 기준 만기환급(조건 충족 시) 비교표가 궁금하시면 아래서 1분만 받아보세요.',
+      cta: '🎁 내 조건 맞춤 [온라인 시세 vs 결합 비교표] 받아보기',
+      hint: '※ 전화 영업 먼저 안 합니다. 요청하신 비교표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 있는 제품 종류 또는 문의사항란에 이 내용을 붙여넣어 주세요.'
     },
     conditional: {
@@ -1188,7 +1198,9 @@ details.faq .faq-a strong{color:var(--ink)}
         ['만기 (조건 충족 시)', '납입 총액 580만 원 환급 (1구좌 기준)']
       ],
       statsNote: '※ 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
-      hint: '상담 신청 시 ‘상품 이용 목적’과 ‘희망 월 납입금’을 선택하면 더 정확하게 안내드립니다.',
+      hook: '회원님 조건이면 **온라인 실판매가(220~246만 원대 EMS · 온라인가 이하 안마의자 3종)** 중 가장 유리한 모델이 걸립니다. 모델별 실제 시세 차이와 내 조건 기준 만기환급(조건 충족 시) 비교표가 궁금하시면 아래서 1분만 받아보세요.',
+      cta: '🎁 내 조건 점검용 [온라인 시세 vs 결합 비교표] 받아보기',
+      hint: '※ 전화 영업 먼저 안 합니다. 요청하신 비교표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 있는 제품 종류 또는 문의사항란에 이 내용을 붙여넣어 주세요.'
     },
     notfit: {
@@ -1214,7 +1226,9 @@ details.faq .faq-a strong{color:var(--ink)}
         ['비교 기준 총액', '580만 원 · 조건 충족 시 100% 환급 (1구좌 기준)']
       ],
       statsNote: '※ 비교 기준은 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
-      hint: '상담 신청 시 ‘희망 월 납입금’에서 ‘상담 후 결정’을 선택해 주세요.',
+      hook: '지금 조건에는 일시불·단기 렌탈이 더 맞습니다. **그래도 다른 가족 행사 대비용이나 온라인 시세 비교표만 가볍게 참고하고 싶으시다면** 아래 카톡/폼으로 받아보실 수 있습니다. 가입 권유는 없습니다.',
+      cta: '🎁 가족 행사 대비·온라인 시세 비교표 가볍게 받아보기',
+      hint: '※ 전화 영업 먼저 안 합니다. 요청하신 비교표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '희망 월 납입금에서 상담 후 결정을 선택하시면 비교 상담만 받으실 수 있어요.'
     },
     life: {
@@ -1242,7 +1256,9 @@ details.faq .faq-a strong{color:var(--ink)}
         ['납입 예시', '마이스터 35: 월 35,000원 × 142회 + 20,000원'],
         ['완납 후', '미사용 시 양도·증여 가능 (약관 기준)']
       ],
-      hint: '상담 신청 시 ‘관심 상품 분야’에서 ‘장례·웨딩·크루즈여행’을 선택해 주세요.',
+      hook: '가입 시점 가격으로 묶어두고 행사 때 고르는 구조라, **우리 가족(양가 부모님·부부·자녀) 기준 부족한 구좌가 몇 개인지**와 웨딩·크루즈 현실 추가요금 체크표를 받아보시면 바로 정리됩니다.',
+      cta: '🎁 우리 가족 구좌 체크표 + 웨딩·크루즈 추가요금표 받아보기',
+      hint: '※ 전화 영업 먼저 안 합니다. 요청하신 구좌 체크표·추가요금 체크표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 상품 분야에서 장례·웨딩·크루즈여행을 선택해 주세요.'
     }
   };
@@ -1397,9 +1413,40 @@ details.faq .faq-a strong{color:var(--ink)}
       }
     }
 
+    // 반걸음 궁금증 훅 (볼드 **...** 렌더)
+    var hookText = document.getElementById('resultHookText');
+    if (hookText) setInline(hookText, r.hook || '');
+
+    // 받을 거리가 분명히 보이는 CTA
+    var ctaEl = document.getElementById('resultCta');
+    if (ctaEl) {
+      ctaEl.textContent = '';
+      ctaEl.appendChild(document.createTextNode((r.cta || '내 조건 맞춤 비교표 받아보기') + ' '));
+      var arr = document.createElement('span');
+      arr.className = 'arr';
+      arr.setAttribute('aria-hidden', 'true');
+      arr.textContent = '↗';
+      ctaEl.appendChild(arr);
+    }
+
     document.getElementById('resultHint').textContent = r.hint;
     copyBtn.classList.remove('done');
     copyBtn.textContent = '진단 결과 복사하기';
+  }
+
+  // **볼드** 표시만 <strong>으로 바꿔 안전하게 렌더
+  function setInline(el, text) {
+    el.textContent = '';
+    String(text).split('**').forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2 === 1) {
+        var b = document.createElement('strong');
+        b.textContent = part;
+        el.appendChild(b);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
   }
 
   function fillList(ul, items) {
@@ -1495,8 +1542,8 @@ details.faq .faq-a strong{color:var(--ink)}
     var hasResult = !!lastResultKey;
     if (hasResult) {
       stickySmall.textContent = '진단 결과가 나왔어요';
-      stickyTitle.textContent = '내 조건 상담 신청하기';
-      stickyBtn.textContent = '상담 신청';
+      stickyTitle.textContent = '내 조건 맞춤 비교표 받아보기';
+      stickyBtn.textContent = '비교표 받기';
       stickyBtn.setAttribute('href', CONFIG.FORM_URL);
       stickyBtn.setAttribute('target', '_blank');
       stickyBtn.setAttribute('rel', 'noopener noreferrer');
