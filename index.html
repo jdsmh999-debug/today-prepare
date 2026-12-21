@@ -151,6 +151,53 @@ button{font:inherit;color:inherit}
 .hero-facts li{position:relative;padding-left:16px;font-size:.86rem;color:var(--muted);font-weight:600}
 .hero-facts li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green)}
 
+/* ── WHY: 왜 지금 미리 알아보나요? ───────────────────────────── */
+.why-wrap{margin-top:30px}
+.why-box{
+  position:relative;overflow:hidden;border-radius:var(--radius-lg);
+  padding:24px 22px 20px;color:#F2EEE2;
+  background:linear-gradient(150deg,#1E3B2E 0%,#12241C 72%);
+  box-shadow:0 30px 60px -34px rgba(18,36,28,.65);
+}
+@media(min-width:640px){.why-box{padding:28px 30px 22px}}
+.why-box::before{
+  content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(199,162,80,.24),rgba(199,162,80,0) 66%);pointer-events:none;
+}
+.why-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.why-kicker{
+  display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.16em;
+  color:var(--gold);border:1px solid rgba(199,162,80,.45);background:rgba(199,162,80,.14);
+  border-radius:999px;padding:4px 11px;line-height:1.4;
+}
+.why-box h2{font-size:clamp(1.12rem,2.6vw,1.32rem);font-weight:800;letter-spacing:-.035em;line-height:1.3;color:#fff}
+.why-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+@media(min-width:760px){.why-list{grid-template-columns:1fr 1fr;gap:12px}}
+.why-item{
+  border-radius:16px;padding:15px 17px 14px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);border-left:3px solid var(--gold);
+}
+.why-item.why-life{border-left-color:#D98B63}
+.why-item.why-save{border-left-color:var(--gold)}
+.why-tag{display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.35}
+.why-tag b{font-size:.82rem;font-weight:800;letter-spacing:-.01em;color:#fff}
+.why-tag small{
+  font-size:.68rem;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:2px 8px;line-height:1.4;
+  background:rgba(199,162,80,.2);border:1px solid rgba(199,162,80,.4);color:var(--gold);
+}
+.why-item.why-life .why-tag small{background:rgba(180,83,42,.3);border-color:rgba(220,140,100,.5);color:#F0BFA2}
+.why-text{margin-top:7px;font-size:.92rem;line-height:1.64;color:#E3DFD1}
+.why-text strong{
+  color:#fff;font-weight:800;
+  background:linear-gradient(transparent 68%,rgba(199,162,80,.32) 68%);padding:0 1px;
+}
+.why-sub{display:block;margin-top:5px;font-size:.8rem;color:#C9B988;line-height:1.5}
+.why-fine{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.76rem;color:#A9B3A6;line-height:1.62;position:relative;z-index:1;
+}
+.why-fine strong{color:#D8D4C4}
+
 .hero-card{
   background:linear-gradient(158deg,#1D382C 0%,#12241C 72%);
   color:#F2EEE2;border-radius:var(--radius-lg);padding:28px 26px 24px;
@@ -625,6 +672,28 @@ details.faq .faq-a strong{color:var(--ink)}
             <small>보람상조피플 성수본사 팀장 (대준팀)<br>가정용 의료기기 현장 25년 · 50대 가장</small>
           </div>
         </div>
+      </aside>
+    </div>
+
+    <!-- WHY: 왜 지금 미리 알아보나요? -->
+    <div class="wrap why-wrap">
+      <aside class="why-box" aria-labelledby="why-title">
+        <div class="why-head">
+          <span class="why-kicker" aria-hidden="true">WHY</span>
+          <h2 id="why-title">왜 지금 미리 알아보나요?</h2>
+        </div>
+        <ul class="why-list">
+          <li class="why-item why-life">
+            <p class="why-tag"><b>우리 집 큰일 대비</b><small>라이프</small></p>
+            <p class="why-text">웨딩·크루즈·마지막 배웅까지, 어차피 겪을 큰일을 <strong>미래에 오른 물가가 아니라 지금 가격으로 고정</strong>해 두기 위해서입니다.</p>
+            <span class="why-sub">(가입 후 언제든 가족·지인에게 증여·양수양도 가능)</span>
+          </li>
+          <li class="why-item why-save">
+            <p class="why-tag"><b>남는 소비 플랜</b><small>가전결합</small></p>
+            <p class="why-text">어차피 필요한 가전·헬스케어 기기를 <strong>써서 사라지는 소비 대신, 200회 완납 조건을 채우면 돌려받는 소비</strong>로 남기기 위해서입니다.</p>
+          </li>
+        </ul>
+        <p class="why-fine">※ <strong>예·적금 상품이 아닙니다.</strong> 중도해지 시 상조 공제·가전 잔여 할부금 청구로 손실이 생기며, 신용 심사가 있습니다. 만기 환급은 상조 미이용·만기 완납 등 계약조건 충족 시 적용되고, 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 추가요금이 발생할 수 있습니다. 증여·양수·양도는 공식 약관 기준입니다.</p>
       </aside>
     </div>
   </section>
