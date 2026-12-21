@@ -295,6 +295,14 @@ section[id],#top,#result,.quiz-card{scroll-margin-top:78px}
 .hook-label{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;color:var(--accent-dark);margin-bottom:8px}
 .result-hook p{margin:0;font-size:.95rem;line-height:1.72;color:var(--ink);font-weight:500}
 .result-hook p strong{font-weight:800;color:var(--green-dark);background:linear-gradient(transparent 62%,rgba(199,162,80,.38) 62%);padding:0 1px}
+.result-facts{margin-top:12px;display:grid;gap:10px}
+.result-facts[hidden]{display:none}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px}
+.fact-label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--green-dark);margin-bottom:5px}
+.fact p{margin:0;font-size:.88rem;line-height:1.66;color:var(--ink-2)}
+.fact p strong{font-weight:800;color:var(--ink)}
+.fact-cta{margin:0;font-size:.86rem;line-height:1.55}
+.fact-cta a{font-weight:800;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
 .result-cta{margin-top:24px;padding-top:22px;border-top:1px dashed var(--line-strong);display:grid;gap:12px}
 .result-cta .btn{width:100%}
 @media(min-width:640px){.result-cta .btn{width:auto;justify-self:start}}
@@ -847,6 +855,7 @@ details.faq .faq-a strong{color:var(--ink)}
             <span class="hook-label">💡 다음 한 걸음</span>
             <p id="resultHookText"></p>
           </div>
+          <div class="result-facts" id="resultFacts" hidden></div>
           <div class="result-cta">
             <div class="result-cta-row">
               <a class="btn btn-primary" id="resultCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">🎁 내 조건 맞춤 [온라인 시세 vs 결합 비교표] 받아보기 <span class="arr" aria-hidden="true">↗</span></a>
@@ -1143,6 +1152,12 @@ details.faq .faq-a strong{color:var(--ink)}
     el.href = CONFIG.KAKAO_URL;
   });
 
+  /* ── 공통 팩트 훅 (보람상조피플 기초교육자료 기준) ── */
+  var FACT_INFLATION = '장례 물가는 시간이 지날수록 오릅니다. 보람상조피플 기초교육자료는 표준 물가지수가 **5년 단위로 약 1.5배** 상승하는 흐름으로 설명하며, 상조는 **가입 당시 고른 금액을 그대로** 묶어 두고 약관상 물가보상제도로 행사 시 상승분을 보상하는 구조입니다. (예·적금 상품이 아니며, 중도해지 시 손실이 생깁니다.)';
+  var FACT_INFLATION_LIFE = '장례 물가는 시간이 지날수록 오릅니다. 보람상조피플 기초교육자료는 표준 물가지수가 **5년 단위로 약 1.5배** 상승하는 흐름으로 설명하며, 상조는 **가입 당시 가격으로 묶어 두고** 약관상 물가보상제도로 행사 시 상승분을 보상하는 구조입니다. 단, 웨딩·크루즈는 유류세·성수기 등 약관 외 추가요금이 붙을 수 있고, 예·적금 상품은 아닙니다.';
+  var FACT_AREA = '장례 비용은 **제1영역(빈소 사용료·고인 안치 비용·조문객 접객음식 — 고객 준비)**과 **제2영역(장례물품 54여 종목·전문인력 9명·리무진 2대 등 — 보람상조 서비스)**, 제3영역(매장·화장 — 고객 준비)으로 나뉩니다. **식대·대관료가 별도**인 부분부터 솔직하게 확인해 보세요.';
+  var FACT_CTA = '🎁 [우리 집 기준 제1·2영역 총비용 체크표]도 함께 받아보기';
+
   /* ── 결과 정의 ────────────────────────────── */
   var RESULTS = {
     fit: {
@@ -1172,6 +1187,11 @@ details.faq .faq-a strong{color:var(--ink)}
       statsNote: '※ 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
       hook: '회원님 조건이면 **온라인 실판매가(220~246만 원대 EMS · 온라인가 이하 안마의자 3종)** 중 가장 유리한 모델이 걸립니다. 모델별 실제 시세 차이와 내 조건 기준 만기환급(조건 충족 시) 비교표가 궁금하시면 아래서 1분만 받아보세요.',
       cta: '🎁 내 조건 맞춤 [온라인 시세 vs 결합 비교표] 받아보기',
+      facts: [
+        { label: '물가보상제도 — 미리 묶어두는 구조', text: FACT_INFLATION },
+        { label: '행사 때 가장 당황하는 부분', text: FACT_AREA }
+      ],
+      factCta: FACT_CTA,
       hint: '※ 전화 영업 먼저 안 합니다. 요청하신 비교표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 있는 제품 종류 또는 문의사항란에 이 내용을 붙여넣어 주세요.'
     },
@@ -1200,6 +1220,11 @@ details.faq .faq-a strong{color:var(--ink)}
       statsNote: '※ 싱글(1구좌 · 가전 1대) 기준 예시, 2~5구좌 선택 가능 (더블 2구좌 1,160만 원 · 트리플 3구좌 1,740만 원 · 1인 최대 5구좌).',
       hook: '회원님 조건이면 **온라인 실판매가(220~246만 원대 EMS · 온라인가 이하 안마의자 3종)** 중 가장 유리한 모델이 걸립니다. 모델별 실제 시세 차이와 내 조건 기준 만기환급(조건 충족 시) 비교표가 궁금하시면 아래서 1분만 받아보세요.',
       cta: '🎁 내 조건 점검용 [온라인 시세 vs 결합 비교표] 받아보기',
+      facts: [
+        { label: '물가보상제도 — 미리 묶어두는 구조', text: FACT_INFLATION },
+        { label: '행사 때 가장 당황하는 부분', text: FACT_AREA }
+      ],
+      factCta: FACT_CTA,
       hint: '※ 전화 영업 먼저 안 합니다. 요청하신 비교표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 있는 제품 종류 또는 문의사항란에 이 내용을 붙여넣어 주세요.'
     },
@@ -1257,7 +1282,12 @@ details.faq .faq-a strong{color:var(--ink)}
         ['완납 후', '미사용 시 양도·증여 가능 (약관 기준)']
       ],
       hook: '가입 시점 가격으로 묶어두고 행사 때 고르는 구조라, **우리 가족(양가 부모님·부부·자녀) 기준 부족한 구좌가 몇 개인지**와 웨딩·크루즈 현실 추가요금 체크표를 받아보시면 바로 정리됩니다.',
-      cta: '🎁 우리 가족 구좌 체크표 + 웨딩·크루즈 추가요금표 받아보기',
+      cta: '🎁 우리 가족 구좌·제1·2영역 총비용 체크표 받아보기',
+      facts: [
+        { label: '물가보상제도 — 미리 묶어두는 구조', text: FACT_INFLATION_LIFE },
+        { label: '행사 때 가장 당황하는 부분', text: FACT_AREA }
+      ],
+      factCta: FACT_CTA,
       hint: '※ 전화 영업 먼저 안 합니다. 요청하신 구좌 체크표·추가요금 체크표부터 보내드리고, 궁금한 점만 짧게 답해 드립니다. ‘진단 결과 복사하기’로 복사한 내용을 붙여넣어 주시면 더 빠릅니다.',
       summaryTip: '관심 상품 분야에서 장례·웨딩·크루즈여행을 선택해 주세요.'
     }
@@ -1416,6 +1446,40 @@ details.faq .faq-a strong{color:var(--ink)}
     // 반걸음 궁금증 훅 (볼드 **...** 렌더)
     var hookText = document.getElementById('resultHookText');
     if (hookText) setInline(hookText, r.hook || '');
+
+    // 실제 팩트 훅 (물가보상제도 · 제1·2영역 안내) + 체크표 연결
+    var factsEl = document.getElementById('resultFacts');
+    if (factsEl) {
+      factsEl.textContent = '';
+      if (r.facts && r.facts.length) {
+        r.facts.forEach(function (f) {
+          var box = document.createElement('div');
+          box.className = 'fact';
+          var lb = document.createElement('span');
+          lb.className = 'fact-label';
+          lb.textContent = f.label;
+          var p = document.createElement('p');
+          setInline(p, f.text);
+          box.appendChild(lb);
+          box.appendChild(p);
+          factsEl.appendChild(box);
+        });
+        if (r.factCta) {
+          var fa = document.createElement('p');
+          fa.className = 'fact-cta';
+          var a = document.createElement('a');
+          a.href = CONFIG.FORM_URL;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = r.factCta + ' ↗';
+          fa.appendChild(a);
+          factsEl.appendChild(fa);
+        }
+        factsEl.hidden = false;
+      } else {
+        factsEl.hidden = true;
+      }
+    }
 
     // 받을 거리가 분명히 보이는 CTA
     var ctaEl = document.getElementById('resultCta');
