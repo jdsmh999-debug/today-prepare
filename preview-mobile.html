@@ -6,23 +6,24 @@
 <title>모바일 미리보기 (임시 검증용)</title>
 <style>
   html,body{margin:0;background:#e9e5db;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-  .stage{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:6px 20px 0}
-  .phone{width:390px}
-  .phone .cap{font-size:14px;font-weight:800;color:#16261F;margin:0 0 6px;letter-spacing:-.02em;white-space:nowrap}
-  .phone iframe{width:390px;height:836px;border:1px solid #b9b1a0;border-radius:18px;background:#fff;display:block;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
-  .phone .meta{font-size:12px;color:#5d6b62;margin-top:6px}
+  .stage{display:flex;gap:44px;justify-content:center;align-items:flex-start;padding:8px 20px 0}
+  .phone{width:332px}
+  .phone .cap{font-size:13px;font-weight:800;color:#16261F;margin:0 0 5px;letter-spacing:-.02em;white-space:nowrap;transform:scale(.96);transform-origin:left center}
+  .fw{width:332px;height:862px;overflow:hidden;border:1px solid #b9b1a0;border-radius:18px;background:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+  .phone iframe{width:390px;height:1013px;border:0;transform:scale(.8513);transform-origin:0 0;display:block}
+  .phone .meta{font-size:11px;color:#5d6b62;margin-top:5px}
 </style>
 </head>
 <body>
 <div class="stage">
   <div class="phone">
     <p class="cap">① 첫 화면 — 모바일 390px (히어로 · 1분 진단 시작 버튼)</p>
-    <iframe id="heroFrame" src="./index.html" title="첫 화면"></iframe>
+    <div class="fw"><iframe id="heroFrame" src="./index.html" title="첫 화면"></iframe></div>
     <p class="meta">히어로 CTA 누르면 바로 #quiz(1분 진단)로 이동</p>
   </div>
   <div class="phone">
     <p class="cap">② 1분 진단 결과창 — 모바일 390px (핵심 3줄 + 큰 구글 폼 CTA)</p>
-    <iframe id="resultFrame" src="./index.html" title="결과창"></iframe>
+    <div class="fw"><iframe id="resultFrame" src="./index.html" title="결과창"></iframe></div>
     <p class="meta">같은 응답(가전결합·월 3.5~7만·미리 준비·장기 납입)으로 자동 진행</p>
   </div>
 </div>
