@@ -686,6 +686,9 @@ details.faq .faq-a strong{color:var(--ink)}
 .hero-lead{margin-top:18px;max-width:640px}
 .hero-actions{margin-top:24px}
 .hero-facts{margin-top:20px}
+/* 압축된 히어로 높이에 맞게 배경 원을 작게 조정(잘린 가장자리 방지) */
+.hero::before{width:380px;height:380px;top:-130px;right:-70px}
+.hero::after{width:300px;height:300px;left:-90px;bottom:-40px}
 @media(max-width:599px){
   .hero{padding:26px 0 8px}
   .hero h1{margin-top:12px}
@@ -806,7 +809,7 @@ details.faq .faq-a strong{color:var(--ink)}
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 보람상조피플 가전결합 · 라이프</p>
         <h1 id="hero-title">
           <span class="h1-brand">「오늘도 준비.」</span>
-          <span class="h1-main">하루 <em>1,150원</em>부터,<br>돈 모으면서<br class="br-m"><span>내 거 만들기</span></span>
+          <span class="h1-main">하루 <em>1,150원</em>부터,<br>돈 모으면서<br class="br-m"> <span>내 거 만들기</span></span>
         </h1>
         <p class="hero-lead">쓸 가전·헬스케어는 <strong>먼저 쓰고</strong>, 낸 돈은 <strong>200회 완납·약관 조건 충족 시 만기축하금으로 돌려받는</strong> 보람상조피플 가전결합. 4문항 1분 진단으로 우리 집에 맞는 방식과 ‘하루 금액’을 솔직하게 알려드립니다.</p>
         <div class="hero-actions">

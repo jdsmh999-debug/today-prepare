@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후킹 개편 미리보기 (임시 검증용)</title>
+<style>
+  html,body{margin:0;background:#e9e5db;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  .stage{position:relative;width:1920px;height:945px;overflow:hidden}
+  .mslice{position:absolute;top:0;width:390px;height:844px;overflow:hidden;background:#fff}
+  #m1{left:0}
+  #m2{left:390px}
+  #m1 iframe{display:block;width:390px;height:844px;border:0}
+  #m2 iframe{display:block;position:absolute;left:0;top:-844px;width:390px;height:1900px;border:0}
+  #dwrap{position:absolute;left:800px;top:0;overflow:hidden}
+  #dwrap iframe{display:block;width:1280px;height:1250px;border:0;transform:scale(.75);transform-origin:0 0}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="mslice" id="m1"><iframe id="f1" src="./index.html?pv=m1" title="모바일 상단"></iframe></div>
+  <div class="mslice" id="m2"><iframe id="f2" src="./index.html?pv=m2" title="모바일 3칸 카드"></iframe></div>
+  <div id="dwrap"><iframe id="f3" src="./index.html?pv=d1" title="데스크톱 상단"></iframe></div>
+</div>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    ['f1', 'f2', 'f3'].forEach(function (id) {
+      try {
+        var f = document.getElementById(id), d = f.contentDocument;
+        Array.prototype.forEach.call(d.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
+      } catch (e) {}
+    });
+  }, 500);
+});
+</script>
+</body>
+</html>
