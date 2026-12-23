@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04101f">
+<meta name="color-scheme" content="dark">
+<title>메리 크리스마스! ✨ | 크리스마스 깜짝 선물</title>
+<meta name="description" content="별을 눌러 크리스마스 깜짝 선물을 열어 보세요.">
+<meta property="og:title" content="크리스마스 깜짝 선물이 도착했어요 🎄">
+<meta property="og:description" content="별을 눌러 크리스마스 깜짝 선물을 열어 보세요.">
+<meta property="og:type" content="website">
+<!--
+  ✦ Christmas 2026 — Luxury 3D card (single page, no external deps)
+  Assets (same folder):  scene-gift.jpg · scene-card.jpg · bgm-musicbox.mp3
+  1단계 별  →  2단계 선물상자(+오르골 BGM 페이드인)  →  3단계 글래스 카드 + 별빛 폭죽
+-->
+<style>
+/* ============================================================
+   ✦ Christmas 2026 Luxury — 3D scene · music box · glass card
+   ============================================================ */
+:root {
+  --gold-100: #fff5cd;
+  --gold-300: #ffe08a;
+  --gold-500: #f4c55a;
+  --gold-700: #c9902c;
+  --ink: #f7f1e3;
+  --serif: "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", Georgia, "Times New Roman", serif;
+  --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #04101f; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #04101f;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a { -webkit-tap-highlight-color: transparent; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- background scenes (cross-fade) ---------- */
+.scenes {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 30%, #0a2440 0%, #04101f 70%, #020a14 100%);
+}
+.scene {
+  position: absolute; inset: 0; overflow: hidden;
+  opacity: 0; transition: opacity 1.25s ease;
+  will-change: opacity;
+}
+.scene img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
+  transform: scale(1.04);
+  transition: transform 1.8s cubic-bezier(.22, .7, .25, 1), filter 1.4s ease;
+  will-change: transform, filter;
+  user-select: none; -webkit-user-drag: none;
+}
+.scene--gift { opacity: 1; }
+.scene--gift img { filter: brightness(.46) saturate(.9) blur(1.4px); transform: scale(1.1); }
+.scene--card img { transform: scale(1.045); }
+
+body[data-stage="1"] .scene--gift { opacity: 1; }
+body[data-stage="1"] .scene--gift img { filter: brightness(.46) saturate(.9) blur(1.4px); transform: scale(1.1); }
+body[data-stage="1"] .scene--card { opacity: 0; }
+
+body[data-stage="2"] .scene--gift { opacity: 1; }
+body[data-stage="2"] .scene--gift img { filter: brightness(1.02) saturate(1.04) blur(0); transform: scale(1); }
+body[data-stage="2"] .scene--card { opacity: 0; }
+
+body[data-stage="3"] .scene--gift { opacity: 0; }
+body[data-stage="3"] .scene--gift img { filter: brightness(1.02) saturate(1.04) blur(0); transform: scale(1.06); }
+body[data-stage="3"] .scene--card { opacity: 1; transition: opacity 1.35s ease .05s; }
+body[data-stage="3"] .scene--card img { transform: scale(1.075); transition: transform 9s cubic-bezier(.16, .5, .3, 1), opacity 1.3s ease; }
+
+/* ---------- colour veil per stage ---------- */
+.veil {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  transition: background 1.3s ease, opacity 1.3s ease;
+}
+body[data-stage="1"] .veil {
+  background:
+    radial-gradient(70% 44% at 50% 52%, rgba(255, 196, 92, .10) 0%, rgba(255, 196, 92, 0) 72%),
+    radial-gradient(125% 92% at 50% 50%, rgba(4, 14, 30, .18) 0%, rgba(3, 10, 22, .74) 100%),
+    linear-gradient(180deg, rgba(3, 11, 24, .64) 0%, rgba(3, 12, 26, .46) 42%, rgba(2, 9, 20, .76) 100%);
+}
+body[data-stage="2"] .veil {
+  background:
+    linear-gradient(180deg, rgba(3, 11, 24, .58) 0%, rgba(3, 11, 24, 0) 27%, rgba(3, 11, 24, 0) 72%, rgba(2, 9, 20, .8) 100%),
+    radial-gradient(115% 85% at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(2, 8, 18, .55) 100%);
+}
+body[data-stage="3"] .veil {
+  background:
+    linear-gradient(180deg, rgba(3, 11, 24, .44) 0%, rgba(3, 11, 24, .1) 22%, rgba(3, 11, 24, .18) 62%, rgba(2, 8, 18, .66) 100%),
+    radial-gradient(122% 92% at 50% 46%, rgba(2, 8, 18, .14) 42%, rgba(2, 8, 18, .62) 100%);
+}
+
+/* ---------- canvases ---------- */
+.snow { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; pointer-events: none; }
+.fx { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* ---------- stage shell ---------- */
+.stage { position: relative; z-index: 3; }
+.screen { width: 100%; }
+
+/* ---------- stage 1: night sky + star ---------- */
+.screen--closed {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: calc(11vh + env(safe-area-inset-top)) 18px calc(5vh + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.eyebrow {
+  margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  font-size: clamp(.88rem, 3.7vw, 1.02rem); font-weight: 700; letter-spacing: .04em;
+  color: rgba(255, 243, 220, .94); text-shadow: 0 2px 18px rgba(0, 0, 0, .8), 0 0 26px rgba(255, 200, 100, .18);
+  animation: eyebrowIn 1s ease .1s both; word-break: keep-all;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ""; display: block; height: 1px; flex: 0 0 auto;
+  width: clamp(12px, 5vw, 26px);
+  background: linear-gradient(90deg, rgba(255, 224, 140, 0), rgba(255, 224, 140, .8));
+}
+.eyebrow::after { background: linear-gradient(270deg, rgba(255, 224, 140, 0), rgba(255, 224, 140, .8)); }
+@keyframes eyebrowIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+.star-zone {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; padding: 4vh 0;
+}
+.star-wrap { position: relative; display: inline-block; line-height: 0; }
+.star-btn {
+  position: relative; display: grid; place-items: center;
+  width: min(66vw, 252px); aspect-ratio: 1 / 1; padding: 0; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 208, 110, .16) 0%, rgba(255, 208, 110, 0) 68%);
+  cursor: pointer; animation: starPulse 2.8s ease-in-out infinite; will-change: transform;
+  -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+}
+.star-btn:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 4px; }
+.star-halo {
+  position: absolute; inset: 4%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 214, 130, .5) 0%, rgba(255, 200, 100, .17) 42%, rgba(255, 200, 100, 0) 70%);
+  filter: blur(9px); animation: halo 2.8s ease-in-out infinite;
+}
+.star-svg {
+  position: relative; display: block; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 0 22px rgba(255, 200, 90, .55)) drop-shadow(0 18px 26px rgba(0, 0, 0, .5));
+  transition: transform .18s ease;
+}
+.star-btn:active .star-svg { transform: scale(.95); }
+.star-ring { transform-origin: 100px 100px; animation: spin 44s linear infinite; }
+.star-ring-2 { transform-origin: 100px 100px; animation: spinRev 72s linear infinite; }
+.star-sheen { animation: sheenMove 3.8s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes starPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@keyframes halo { 0%, 100% { opacity: .62; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes sheenMove { 0% { transform: translateX(-70px) skewX(-18deg); } 45%, 100% { transform: translateX(340px) skewX(-18deg); } }
+.star-btn.is-bursting { animation: starBurst .5s cubic-bezier(.2, .8, .2, 1) forwards; pointer-events: none; }
+@keyframes starBurst {
+  0% { transform: scale(1); opacity: 1; }
+  42% { transform: scale(1.24); opacity: 1; }
+  100% { transform: scale(.3); opacity: 0; }
+}
+
+.sparkle {
+  position: absolute; z-index: 2; line-height: 1; color: #ffe9a8; pointer-events: none; user-select: none;
+  text-shadow: 0 0 10px rgba(255, 220, 140, .95), 0 0 22px rgba(255, 200, 100, .55);
+  animation: twinkle 2.3s ease-in-out infinite;
+}
+.sp1 { left: 2%; top: 20%; font-size: 20px; animation-delay: -.2s; }
+.sp2 { right: 0; top: 30%; font-size: 14px; animation-delay: -.9s; }
+.sp3 { left: 10%; bottom: 14%; font-size: 14px; animation-delay: -1.4s; }
+.sp4 { right: 8%; bottom: 12%; font-size: 20px; animation-delay: -.6s; }
+@keyframes twinkle {
+  0%, 100% { opacity: .22; transform: scale(.68) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(24deg); }
+}
+
+.hint {
+  margin: 0; font-size: clamp(.95rem, 4vw, 1.05rem); font-weight: 700; letter-spacing: .05em;
+  color: #ffe7ad; text-shadow: 0 2px 14px rgba(0, 0, 0, .65);
+  animation: hintBob 2.2s ease-in-out infinite;
+  transition: opacity .25s ease, transform .25s ease;
+  word-break: keep-all;
+}
+.hint.is-hidden { opacity: 0; transform: translateY(8px); animation: none; }
+@keyframes hintBob { 0%, 100% { opacity: .66; transform: translateY(0); } 50% { opacity: 1; transform: translateY(3px); } }
+.stage-foot {
+  margin: 14px 0 0; font-size: .68rem; font-weight: 600; letter-spacing: .34em; text-indent: .34em;
+  color: rgba(255, 238, 208, .46);
+}
+
+/* ---------- stage 2: 3D gift scene ---------- */
+.screen--gift {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: calc(12.5vh + env(safe-area-inset-top)) 18px calc(10.5vh + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.eyebrow--gift {
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 5vw, 1.5rem); font-weight: 800; letter-spacing: .01em;
+  color: #ffecc2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .82), 0 0 30px rgba(255, 204, 110, .38), 0 0 2px rgba(255, 240, 200, .7);
+  animation: eyebrowIn 1s ease .15s both;
+}
+.eyebrow--gift::before, .eyebrow--gift::after {
+  background: linear-gradient(90deg, rgba(255, 224, 140, 0), rgba(255, 224, 140, .9));
+}
+.eyebrow--gift::after { background: linear-gradient(270deg, rgba(255, 224, 140, 0), rgba(255, 224, 140, .9)); }
+
+.gift-zone {
+  position: absolute; left: 50%; top: 53.5%;
+  width: min(80vw, 440px); aspect-ratio: 1 / 0.94;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.screen--gift.is-open .gift-zone { animation: giftZoneIn .9s cubic-bezier(.18, 1.1, .32, 1) both; }
+@keyframes giftZoneIn {
+  0% { opacity: 0; transform: translate(-50%, -44%) scale(.82); filter: blur(6px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+.gift-btn {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%;
+  padding: 0; border: 0; border-radius: 38% / 34%;
+  background: radial-gradient(ellipse at 50% 52%, rgba(255, 208, 120, .16) 0%, rgba(255, 208, 120, 0) 68%);
+  cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+}
+.gift-btn:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 4px; }
+.gift-halo {
+  position: absolute; inset: 2% 0; border-radius: 44% / 40%; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(255, 212, 130, .32) 0%, rgba(255, 190, 100, .12) 46%, rgba(255, 190, 100, 0) 72%);
+  filter: blur(12px); animation: halo 3.1s ease-in-out infinite;
+}
+.gift-ring {
+  position: absolute; inset: 5% 4%; border-radius: 34% / 32%; pointer-events: none;
+  border: 1.5px solid rgba(255, 226, 156, .62);
+  box-shadow: 0 0 22px rgba(255, 200, 90, .35), inset 0 0 26px rgba(255, 200, 90, .18);
+  animation: ringPulse 2.6s ease-in-out infinite;
+}
+@keyframes ringPulse {
+  0%, 100% { opacity: .32; transform: scale(.955); }
+  50% { opacity: .95; transform: scale(1.015); }
+}
+.gift-btn.is-opening { pointer-events: none; }
+.gift-btn.is-opening .gift-ring { animation: ringBurst .5s ease-out forwards; }
+@keyframes ringBurst {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.gift-btn.is-opening .gift-halo { animation: haloBurst .55s ease-out forwards; }
+@keyframes haloBurst {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+.gift-zone .sparkle { z-index: 3; }
+.gsp1 { left: 2%; top: 4%; font-size: 20px; animation-delay: -.3s; }
+.gsp2 { right: 0; top: 16%; font-size: 15px; animation-delay: -1s; }
+.gsp3 { left: 7%; bottom: 8%; font-size: 15px; animation-delay: -1.5s; }
+.gsp4 { right: 5%; bottom: 2%; font-size: 20px; animation-delay: -.7s; }
+
+.hint--gift {
+  font-size: clamp(.92rem, 3.9vw, 1.02rem);
+  color: #fff0cb; text-shadow: 0 2px 16px rgba(0, 0, 0, .85);
+}
+
+/* ---------- stage 3: opened glass card ---------- */
+.screen--card {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(58px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.screen--card.is-closing { animation: cardOut .34s cubic-bezier(.4, 0, .9, .5) both; }
+@keyframes cardOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(26px) scale(.92); }
+}
+.card-col {
+  width: 100%; max-width: 430px; margin: auto 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.card-wrap { position: relative; width: 100%; }
+.card-crest {
+  position: absolute; z-index: 3; top: -27px; left: 50%; width: 56px; height: 56px; margin-left: -28px;
+  border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 34% 28%, #1d3a63 0%, #0c2142 55%, #071630 100%);
+  border: 1px solid rgba(255, 226, 150, .95);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .4), 0 0 0 4px rgba(6, 20, 40, .55), 0 0 28px rgba(255, 208, 110, .35), inset 0 0 0 3px rgba(255, 235, 180, .14);
+  opacity: 0; transform: translateY(-8px) scale(.4) rotate(-60deg);
+}
+.card-crest svg { width: 30px; height: 30px; display: block; }
+.screen--card.is-open .card-crest { animation: crestIn .8s cubic-bezier(.2, 1.4, .4, 1) .45s both; }
+@keyframes crestIn {
+  from { opacity: 0; transform: translateY(-10px) scale(.3) rotate(-80deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.card {
+  position: relative; overflow: hidden; border-radius: 30px;
+  padding: 42px 22px 30px; text-align: center; color: #fbf3e2; outline: none;
+  background:
+    radial-gradient(120% 80% at 15% 0%, rgba(255, 236, 190, .16) 0%, rgba(255, 236, 190, 0) 55%),
+    linear-gradient(158deg, rgba(12, 30, 52, .62) 0%, rgba(7, 20, 38, .5) 55%, rgba(10, 22, 36, .58) 100%);
+  border: 1px solid rgba(255, 224, 150, .38);
+  box-shadow:
+    0 34px 70px -24px rgba(0, 0, 0, .82), 0 8px 24px rgba(0, 0, 0, .3),
+    inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 70px rgba(255, 196, 96, .14);
+  -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
+  transform-origin: 50% 80%;
+}
+.card::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 23px;
+  border: 1px solid rgba(255, 224, 150, .22); pointer-events: none;
+}
+.card-sheen {
+  position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 246, 220, .32) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-160%) skewX(-16deg);
+}
+.screen--card.is-open .card-sheen { animation: cardSheen 1.7s cubic-bezier(.3, .6, .3, 1) .9s both; }
+@keyframes cardSheen {
+  0% { transform: translateX(-160%) skewX(-16deg); opacity: 0; }
+  18% { opacity: .85; }
+  100% { transform: translateX(330%) skewX(-16deg); opacity: 0; }
+}
+.screen--card.is-open .card { animation: cardIn 1s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(70px) scale(.5) rotate(-2deg); filter: blur(12px); }
+  55% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+}
+
+.card-kicker {
+  --d: .34s;
+  margin: 0 0 8px; font-size: .67rem; font-weight: 700; letter-spacing: .3em; text-indent: .3em;
+  color: #e8c47a; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+}
+.card-title {
+  --d: .44s;
+  margin: 0; font-family: var(--serif); font-size: clamp(1.78rem, 7.8vw, 2.22rem); font-weight: 800;
+  line-height: 1.28; letter-spacing: -.01em; color: #fff3d6;
+  text-shadow: 0 0 26px rgba(255, 205, 110, .38), 0 2px 12px rgba(0, 0, 0, .55);
+}
+.orn {
+  --d: .54s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 70%; max-width: 220px; margin: 14px auto 17px; color: #f0c878;
+}
+.orn span { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(240, 200, 120, 0), rgba(240, 200, 120, .7)); }
+.orn span:last-child { background: linear-gradient(270deg, rgba(240, 200, 120, 0), rgba(240, 200, 120, .7)); }
+.orn i { font-style: normal; font-size: .82rem; line-height: 1; text-shadow: 0 0 10px rgba(255, 210, 120, .7); }
+
+.msg {
+  margin: 0; font-size: clamp(.95rem, 4vw, 1.05rem); line-height: 1.95; letter-spacing: -.012em;
+  color: rgba(255, 248, 236, .95); font-weight: 500; word-break: keep-all;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+}
+.msg .line { display: block; }
+.msg .line:nth-child(4) { margin-top: .45em; }
+.msg .line:nth-child(7) { margin-top: .45em; }
+.from {
+  --d: 1.42s;
+  margin: 24px 0 0; font-family: var(--serif); font-size: clamp(.98rem, 4.2vw, 1.08rem);
+  font-weight: 700; letter-spacing: .02em; color: #ffe2a2; overflow-wrap: anywhere;
+  text-shadow: 0 0 18px rgba(255, 200, 100, .3), 0 1px 8px rgba(0, 0, 0, .5);
+}
+.from::before { content: "✦"; margin-right: .5em; color: #f0c878; font-size: .8em; }
+
+.screen--card.is-open .card-kicker,
+.screen--card.is-open .card-title,
+.screen--card.is-open .orn,
+.screen--card.is-open .line,
+.screen--card.is-open .from {
+  animation: riseIn .78s cubic-bezier(.2, .75, .25, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- share panel (frosted) ---------- */
+.share {
+  width: 100%; margin-top: 16px; padding: 15px 15px 13px; border-radius: 22px;
+  background: rgba(8, 22, 40, .46);
+  border: 1px solid rgba(255, 224, 150, .26);
+  box-shadow: 0 22px 50px -26px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%);
+}
+.screen--card.is-open .share { animation: riseIn .7s cubic-bezier(.2, .75, .25, 1) 1.05s both; }
+.share-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.share-title { margin: 0; font-size: .9rem; font-weight: 700; letter-spacing: .01em; color: #ffe9b5; }
+.name-count { font-size: .74rem; font-variant-numeric: tabular-nums; color: rgba(236, 240, 232, .58); letter-spacing: .04em; }
+.share-row { display: flex; gap: 8px; }
+.name-input {
+  flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 13px; border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08);
+  color: #fff8e8; font-size: 16px; font-weight: 600; letter-spacing: .01em; outline: none;
+  caret-color: #ffd76e; transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.name-input::placeholder { color: rgba(255, 240, 212, .45); font-weight: 500; }
+.name-input:focus { border-color: rgba(255, 214, 120, .85); background: rgba(255, 255, 255, .12); box-shadow: 0 0 0 3px rgba(246, 205, 110, .18); }
+.name-input.shake { animation: shake .38s ease; border-color: rgba(255, 160, 140, .85); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.btn {
+  border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-weight: 800; white-space: nowrap; -webkit-appearance: none; appearance: none;
+}
+.btn-gold {
+  flex: 0 0 auto; height: 46px; padding: 0 15px; border-radius: 13px; font-size: .92rem; letter-spacing: -.01em;
+  color: #2d2006; background: linear-gradient(135deg, #ffecb0 0%, #f6c95d 48%, #e0a133 100%);
+  box-shadow: 0 10px 22px -10px rgba(240, 177, 60, .9), inset 0 1px 0 rgba(255, 255, 255, .55);
+  transition: transform .12s ease, filter .2s ease;
+}
+.btn-gold:hover { filter: brightness(1.05); }
+.btn-gold:active { transform: scale(.96); }
+.btn-gold:focus-visible, .btn-ghost:focus-visible, .fold:focus-visible, .foot a:focus-visible, .sound-btn:focus-visible { outline: 2px solid #ffe08a; outline-offset: 3px; }
+.btn-ghost {
+  width: 100%; height: 44px; margin-top: 9px; border-radius: 13px; font-size: .92rem; color: #ffe9b3;
+  background: rgba(255, 214, 120, .09); border: 1px solid rgba(246, 214, 125, .48);
+  transition: background .2s ease, transform .12s ease;
+}
+.btn-ghost:hover { background: rgba(255, 214, 120, .16); }
+.btn-ghost:active { transform: scale(.98); }
+.share-help { margin: 9px 2px 0; font-size: .78rem; line-height: 1.55; color: rgba(230, 238, 234, .64); word-break: keep-all; }
+.share-help strong { color: #ffe2a4; font-weight: 700; }
+.local-hint {
+  margin: 9px 2px 0; padding: 7px 10px; border-radius: 10px;
+  font-size: .74rem; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all;
+  color: #ffd98a; background: rgba(255, 196, 92, .1); border: 1px dashed rgba(246, 214, 125, .34);
+}
+.fallback { margin-top: 9px; }
+.fallback-input {
+  width: 100%; height: 40px; padding: 0 10px; border-radius: 10px;
+  border: 1px dashed rgba(246, 214, 125, .45); background: rgba(0, 0, 0, .32);
+  color: #ffeecb; font-size: .82rem; outline: none;
+}
+.fold {
+  margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
+  border-radius: 999px; border: 1px solid transparent; background: transparent;
+  color: rgba(232, 240, 236, .78); font-size: .88rem; font-weight: 600; letter-spacing: .02em;
+  cursor: pointer; transition: color .2s, background .2s;
+}
+.screen--card.is-open .fold { animation: riseIn .7s cubic-bezier(.2, .75, .25, 1) 1.2s both; }
+.fold:hover { color: #fff3d2; background: rgba(255, 255, 255, .07); }
+.fold-icon { display: inline-block; font-size: 1rem; line-height: 1; transition: transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+.fold:hover .fold-icon { transform: rotate(-180deg); }
+.foot {
+  margin: 10px 0 0; font-size: .74rem; font-weight: 500; letter-spacing: .3em; text-indent: .3em;
+  color: rgba(226, 238, 232, .46);
+}
+.foot a {
+  color: inherit; text-decoration: none; padding-bottom: 2px;
+  border-bottom: 1px solid rgba(226, 238, 232, .2);
+  transition: color .2s ease, border-color .2s ease;
+}
+.foot a:hover { color: #ffe9b5; border-color: rgba(255, 224, 150, .55); }
+.screen--card.is-open .foot { animation: footIn .9s ease 1.32s both; }
+@keyframes footIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- sound toggle ---------- */
+.sound-btn {
+  position: fixed; z-index: 45;
+  top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(255, 224, 150, .38); background: rgba(8, 22, 40, .52); color: #ffe9b5;
+  font-size: 1.05rem; line-height: 1; cursor: pointer;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .1);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+  animation: soundIn .6s ease both;
+  -webkit-appearance: none; appearance: none;
+}
+.sound-btn:active { transform: scale(.93); }
+.sound-btn.is-muted { color: rgba(255, 233, 181, .7); border-color: rgba(255, 224, 150, .22); background: rgba(8, 22, 40, .4); }
+.sound-btn .sound-icon { display: block; pointer-events: none; }
+@keyframes soundIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; z-index: 60; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 18px; text-align: center;
+  background: rgba(8, 26, 46, .95); border: 1px solid rgba(246, 214, 125, .4); color: #ffeec4;
+  font-size: .88rem; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; word-break: keep-all;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .8), 0 0 24px rgba(255, 200, 100, .12);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.2, .9, .3, 1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- backdrop-filter fallback ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card { background: linear-gradient(158deg, rgba(9, 24, 44, .93) 0%, rgba(6, 17, 33, .9) 60%, rgba(8, 19, 33, .93) 100%); }
+  .share { background: rgba(8, 22, 40, .9); }
+  .sound-btn { background: rgba(8, 22, 40, .88); }
+}
+
+/* ---------- small / large screens ---------- */
+@media (max-width: 360px) {
+  .card { padding-left: 17px; padding-right: 17px; }
+  .btn-gold { padding: 0 12px; font-size: .88rem; }
+  .msg { line-height: 1.88; }
+}
+@media (max-height: 700px) {
+  .screen--gift { padding-top: calc(9.5vh + env(safe-area-inset-top)); padding-bottom: calc(8vh + env(safe-area-inset-bottom)); }
+  .card { padding-top: 34px; padding-bottom: 24px; }
+  .msg { line-height: 1.82; }
+}
+@media (min-width: 760px) {
+  .screen--closed { padding-top: 9vh; }
+  .card-col { max-width: 450px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body data-stage="1">
+
+<!-- ===== 배경 씬 (1~2단계: 선물 씬 / 3단계: 따뜻한 크리스마스 이브 씬) ===== -->
+<div class="scenes" aria-hidden="true">
+  <div class="scene scene--gift"><img id="imgGift" src="scene-gift.jpg" alt="" decoding="async" draggable="false"></div>
+  <div class="scene scene--card"><img id="imgCard" src="scene-card.jpg" alt="" decoding="async" draggable="false"></div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+<!-- ===== 배경 음악 (사용자가 별을 누른 순간 페이드인 재생) ===== -->
+<audio id="bgm" src="bgm-musicbox.mp3" loop preload="auto"></audio>
+
+<!-- ===== 음소거 토글 (2단계부터 표시) ===== -->
+<button id="soundBtn" class="sound-btn" type="button" aria-label="배경 음악 끄기" hidden>
+  <span id="soundIcon" class="sound-icon" aria-hidden="true">🔊</span>
+</button>
+
+<main class="stage">
+  <!-- ===== 1단계: 고급 밤하늘 + 반짝이는 별 ===== -->
+  <section id="closedScreen" class="screen screen--closed" aria-label="닫힌 크리스마스 선물">
+    <p class="eyebrow">크리스마스 깜짝 선물이 도착했어요 🎄</p>
+
+    <div class="star-zone">
+      <div class="star-wrap">
+        <span class="sparkle sp1" aria-hidden="true">✦</span>
+        <span class="sparkle sp2" aria-hidden="true">✦</span>
+        <span class="sparkle sp3" aria-hidden="true">✦</span>
+        <span class="sparkle sp4" aria-hidden="true">✦</span>
+
+        <button id="starBtn" class="star-btn" type="button" aria-label="별을 눌러 크리스마스 선물 열기">
+          <span class="star-halo" aria-hidden="true"></span>
+          <svg class="star-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ffdb7a" stop-opacity=".7"/>
+                <stop offset=".5" stop-color="#ffbe4a" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#ffbe4a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gGold" x1="0.12" y1="0.05" x2="0.82" y2="0.98">
+                <stop offset="0" stop-color="#fff6c4"/>
+                <stop offset=".3" stop-color="#ffdd66"/>
+                <stop offset=".62" stop-color="#f4ae33"/>
+                <stop offset="1" stop-color="#c97d18"/>
+              </linearGradient>
+              <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#ffffff" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="starClip">
+                <path d="M100 14 L122.3 69.3 L181.8 73.4 L136.1 111.7 L150.5 169.6 L100 138 L49.5 169.6 L63.9 111.7 L18.2 73.4 L77.7 69.3 Z"/>
+              </clipPath>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="url(#gGlow)"/>
+            <circle class="star-ring" cx="100" cy="100" r="92" fill="none" stroke="#ffe2a0" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="1.5 9" stroke-linecap="round"/>
+            <circle class="star-ring-2" cx="100" cy="100" r="84" fill="none" stroke="#ffd27a" stroke-opacity=".2" stroke-width="1" stroke-dasharray="28 16"/>
+            <path d="M100 14 L122.3 69.3 L181.8 73.4 L136.1 111.7 L150.5 169.6 L100 138 L49.5 169.6 L63.9 111.7 L18.2 73.4 L77.7 69.3 Z" fill="url(#gGold)" stroke="#ffe49a" stroke-width="5" stroke-linejoin="round"/>
+            <g clip-path="url(#starClip)">
+              <path d="M100 14 L77.7 69.3 L18.2 73.4 L63.9 111.7 L100 100 Z" fill="#ffffff" opacity=".16"/>
+              <rect class="star-sheen" x="-80" y="-30" width="60" height="260" fill="url(#gShine)"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <p id="hint" class="hint" style="margin-top:16px">별을 눌러 보세요 👇</p>
+    </div>
+
+    <p class="stage-foot" aria-hidden="true">CHRISTMAS · 2026</p>
+  </section>
+
+  <!-- ===== 2단계: 고급 3D 선물상자 씬 ===== -->
+  <section id="giftScreen" class="screen screen--gift" hidden aria-label="크리스마스 선물 상자">
+    <p class="eyebrow eyebrow--gift">선물을 열어 보세요 🎁</p>
+
+    <div class="gift-zone">
+      <span class="sparkle gsp1" aria-hidden="true">✦</span>
+      <span class="sparkle gsp2" aria-hidden="true">✦</span>
+      <span class="sparkle gsp3" aria-hidden="true">✦</span>
+      <span class="sparkle gsp4" aria-hidden="true">✦</span>
+
+      <button id="giftBtn" class="gift-btn" type="button" aria-label="선물 상자를 눌러 크리스마스 카드 열기">
+        <span class="gift-halo" aria-hidden="true"></span>
+        <span class="gift-ring" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <p id="giftHint" class="hint hint--gift">황금 선물상자를 톡 눌러 주세요 ✨</p>
+  </section>
+
+  <!-- ===== 3단계: 글래스모피즘 카드 ===== -->
+  <section id="cardScreen" class="screen screen--card" hidden aria-label="크리스마스 카드">
+    <div class="card-col">
+      <div class="card-wrap">
+        <div class="card-crest" aria-hidden="true">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <path d="M100 14 L122.3 69.3 L181.8 73.4 L136.1 111.7 L150.5 169.6 L100 138 L49.5 169.6 L63.9 111.7 L18.2 73.4 L77.7 69.3 Z" fill="#ffd968" stroke="#fff3c4" stroke-width="8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <article id="card" class="card" tabindex="-1" aria-labelledby="cardTitle">
+          <div class="card-sheen" aria-hidden="true"></div>
+          <p class="card-kicker">Christmas Eve · 2026</p>
+          <h1 class="card-title" id="cardTitle">메리 크리스마스! ✨</h1>
+          <div class="orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+          <p class="msg">
+            <span class="line" style="--d:.55s">올 한 해 정말 수고 많으셨어요.</span>
+            <span class="line" style="--d:.65s">아무 일 없이 지나가는 평범한 하루가</span>
+            <span class="line" style="--d:.75s">사실 가장 큰 선물이라고 하더라고요.</span>
+            <span class="line" style="--d:.89s">그런 하루를 지나온 당신에게 꼭 전하고 싶어요.</span>
+            <span class="line" style="--d:.99s">당신은 누군가에게 감탄받기 위해 태어난 사람이에요.</span>
+            <span class="line" style="--d:1.09s">올 한 해도 정말 충분히 빛났습니다.</span>
+            <span class="line" style="--d:1.23s">오늘 밤과 다가오는 새해에도</span>
+            <span class="line" style="--d:1.33s">빛과 평화, 따뜻한 웃음이 가득하시길 바랍니다.</span>
+          </p>
+
+          <p class="from" id="fromName">From. 정동수</p>
+        </article>
+      </div>
+
+      <div class="share">
+        <div class="share-head">
+          <p class="share-title" id="shareTitle">내 이름으로 보내기</p>
+          <span class="name-count" id="nameCount" aria-hidden="true">0/16</span>
+        </div>
+        <div class="share-row">
+          <label class="sr-only" for="nameInput">내 이름 (최대 16자)</label>
+          <input class="name-input" id="nameInput" type="text" maxlength="16" placeholder="이름을 입력하세요" autocomplete="name" enterkeyhint="done" aria-describedby="shareHelp">
+          <button class="btn btn-gold" id="copyBtn" type="button">링크 복사</button>
+        </div>
+        <p class="local-hint" id="localHint" hidden>공개 링크에 올린 뒤부터 이름별 공유 링크가 작동해요</p>
+        <p class="share-help" id="shareHelp">이름을 넣고 링크를 복사하면, 받는 분 화면에 <strong>From. 이름</strong>으로 보여요.</p>
+        <button class="btn btn-ghost" id="shareBtn" type="button" hidden>바로 공유하기 <span aria-hidden="true">↗</span></button>
+        <div class="fallback" id="fallback" hidden>
+          <label class="sr-only" for="fallbackInput">복사할 링크</label>
+          <input class="fallback-input" id="fallbackInput" type="text" readonly aria-label="복사할 링크">
+        </div>
+      </div>
+
+      <button class="fold" id="resetBtn" type="button"><span class="fold-icon" aria-hidden="true">↺</span>다시 처음부터 보기</button>
+
+      <p class="foot"><a href="https://jdsmh999-debug.github.io/today-prepare/" target="_blank" rel="noopener noreferrer">오늘도 준비.</a></p>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<p id="srStatus" class="sr-only" aria-live="polite"></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULT_NAME = '정동수';
+  var MAX_NAME = 16;
+  var TAU = Math.PI * 2;
+  var TARGET_VOL = 0.66;
+  var reduceMotion = false;
+  try {
+    reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch (err) {}
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function $(id) { return document.getElementById(id); }
+
+  /* =========================================================
+     DOM handles
+     ========================================================= */
+  var closedScreen = $('closedScreen');
+  var giftScreen = $('giftScreen');
+  var cardScreen = $('cardScreen');
+  var starBtn = $('starBtn');
+  var hintEl = $('hint');
+  var giftBtn = $('giftBtn');
+  var giftHintEl = $('giftHint');
+  var cardEl = $('card');
+  var fromEl = $('fromName');
+  var nameInput = $('nameInput');
+  var nameCount = $('nameCount');
+  var copyBtn = $('copyBtn');
+  var shareBtn = $('shareBtn');
+  var fallbackBox = $('fallback');
+  var fallbackInput = $('fallbackInput');
+  var localHint = $('localHint');
+  var resetBtn = $('resetBtn');
+  var toastEl = $('toast');
+  var srStatus = $('srStatus');
+  var snowCanvas = $('snow');
+  var fxCanvas = $('fx');
+  var soundBtn = $('soundBtn');
+  var soundIcon = $('soundIcon');
+  var bgm = $('bgm');
+
+  /* =========================================================
+     Sender name:  ?from=이름  →  "From. 이름"
+     (user text is only ever written with textContent)
+     ========================================================= */
+  function clipName(s) {
+    var chars = Array.from(String(s));
+    if (chars.length > MAX_NAME) chars = chars.slice(0, MAX_NAME);
+    return chars.join('');
+  }
+  function cleanName(raw) {
+    var s = String(raw == null ? '' : raw);
+    s = s.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e<>]/g, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    return clipName(s).trim();
+  }
+
+  var initialFrom = '';
+  try {
+    initialFrom = cleanName(new URLSearchParams(window.location.search).get('from'));
+  } catch (err) { initialFrom = ''; }
+  fromEl.textContent = 'From. ' + (initialFrom || DEFAULT_NAME);
+
+  /* When the file is opened locally (file://), a copied "?from=" link
+     cannot be opened by anyone else — show the one-line hint. */
+  try {
+    var proto = window.location.protocol;
+    if (localHint && proto !== 'http:' && proto !== 'https:') localHint.hidden = false;
+  } catch (err) {}
+
+  function currentUrl() {
+    try {
+      var u = new URL(window.location.href);
+      u.hash = '';
+      return u.toString();
+    } catch (err) {
+      return window.location.href.split('#')[0];
+    }
+  }
+  function urlWithFrom(name) {
+    try {
+      var u = new URL(window.location.href);
+      u.hash = '';
+      u.searchParams.set('from', name);
+      return u.toString();
+    } catch (err) {
+      return currentUrl().split('?')[0] + '?from=' + encodeURIComponent(name);
+    }
+  }
+
+  /* =========================================================
+     Toast / screen-reader status
+     ========================================================= */
+  var toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('is-show');
+      toastTimer = 0;
+    }, 3400);
+  }
+  function announce(msg) {
+    if (!srStatus) return;
+    srStatus.textContent = '';
+    setTimeout(function () { srStatus.textContent = msg; }, 60);
+  }
+
+  /* =========================================================
+     Background music: gentle music-box BGM with fade in/out
+     ========================================================= */
+  var soundOn = true;
+  var volTimer = 0;
+  var bgmAvailable = !!bgm;
+
+  function updateSoundUI() {
+    if (!soundBtn) return;
+    soundBtn.classList.toggle('is-muted', !soundOn);
+    soundIcon.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.setAttribute('aria-label', soundOn ? '배경 음악 끄기' : '배경 음악 켜기');
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'false' : 'true');
+  }
+  function fadeVolume(to, ms, done) {
+    if (!bgmAvailable) return;
+    if (volTimer) { clearInterval(volTimer); volTimer = 0; }
+    var from = 0;
+    try { from = bgm.volume; } catch (err) { from = 0; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+    volTimer = setInterval(function () {
+      var t = Math.min(1, (now() - t0) / ms);
+      var e = t * t * (3 - 2 * t);
+      var v = from + (to - from) * e;
+      try { bgm.volume = Math.max(0.0001, Math.min(1, v)); } catch (err) {}
+      if (t >= 1) {
+        clearInterval(volTimer);
+        volTimer = 0;
+        if (done) done();
+      }
+    }, 50);
+  }
+  function startBgm() {
+    if (!bgmAvailable) return;
+    try {
+      bgm.pause();
+      bgm.currentTime = 0;
+      bgm.volume = 0.0001;
+      bgm.muted = !soundOn;
+    } catch (err) {}
+    var p = null;
+    try { p = bgm.play(); } catch (err) { p = null; }
+    fadeVolume(TARGET_VOL, 1700);
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        if (!soundOn) { try { bgm.muted = true; } catch (err) {} }
+      }, function () {
+        /* Autoplay blocked or audio unavailable — the card still works silently. */
+      });
+    }
+  }
+  function stopBgm() {
+    if (!bgmAvailable) return;
+    fadeVolume(0.0001, 520, function () {
+      try { bgm.pause(); bgm.currentTime = 0; } catch (err) {}
+    });
+  }
+  if (bgm) {
+    bgm.addEventListener('error', function () {
+      bgmAvailable = false;
+      if (soundBtn) soundBtn.hidden = true;
+    });
+  }
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      soundOn = !soundOn;
+      if (bgmAvailable) {
+        try { bgm.muted = !soundOn; } catch (err) {}
+        if (soundOn && bgm.paused) {
+          try { bgm.play(); } catch (err) {}
+        }
+      }
+      updateSoundUI();
+      toast(soundOn ? '오르골 소리를 켰어요 🎵' : '소리를 껐어요 🔇');
+    });
+  }
+  updateSoundUI();
+
+  /* =========================================================
+     Share panel: name input, copy link, Web Share
+     ========================================================= */
+  function updateCount() {
+    var n = Array.from(nameInput.value).length;
+    nameCount.textContent = Math.min(n, MAX_NAME) + '/' + MAX_NAME;
+  }
+  nameInput.addEventListener('input', updateCount);
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  var copying = false;
+  function handleCopy() {
+    if (copying) return;
+    var name = cleanName(nameInput.value);
+    if (!name) {
+      nameInput.classList.remove('shake');
+      void nameInput.offsetWidth;
+      nameInput.classList.add('shake');
+      try { nameInput.focus(); } catch (err) {}
+      toast('이름을 먼저 적어 주세요 ✍️');
+      return;
+    }
+    var url = urlWithFrom(name);
+    copying = true;
+    copyText(url).then(function (ok) {
+      copying = false;
+      if (ok) {
+        fallbackBox.hidden = true;
+        toast('복사했어요! 카톡·단톡방에 붙여넣기 해 보세요');
+      } else {
+        fallbackBox.hidden = false;
+        fallbackInput.value = url;
+        try { fallbackInput.focus(); fallbackInput.select(); } catch (err) {}
+        toast('자동 복사가 안 됐어요. 아래 링크를 길게 눌러 복사해 주세요');
+      }
+    });
+  }
+  copyBtn.addEventListener('click', handleCopy);
+  nameInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      handleCopy();
+    }
+  });
+  nameInput.addEventListener('animationend', function () {
+    nameInput.classList.remove('shake');
+  });
+  fallbackInput.addEventListener('focus', function () {
+    try { fallbackInput.select(); } catch (err) {}
+  });
+
+  if (navigator.share) shareBtn.hidden = false;
+  shareBtn.addEventListener('click', function () {
+    if (!navigator.share) return;
+    var name = cleanName(nameInput.value);
+    var shareUrl = name ? urlWithFrom(name) : currentUrl();
+    var data = {
+      title: '메리 크리스마스! ✨',
+      text: '크리스마스 깜짝 선물이 도착했어요 🎄',
+      url: shareUrl
+    };
+    var p;
+    try { p = navigator.share(data); }
+    catch (err) { toast('공유 창을 열지 못했어요. ‘링크 복사’를 이용해 주세요'); return; }
+    if (p && typeof p.catch === 'function') {
+      p.catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        toast('공유 창을 열지 못했어요. ‘링크 복사’를 이용해 주세요');
+      });
+    }
+  });
+
+  /* =========================================================
+     Optional chime — small, clear bell (Web Audio)
+     Any failure is ignored: the card never depends on sound.
+     ========================================================= */
+  var audioCtx = null;
+  function playChime(kind) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) {
+        var res = audioCtx.resume();
+        if (res && res.catch) res.catch(function () {});
+      }
+      var soft = (kind === 'soft');
+      var master = audioCtx.createGain();
+      master.gain.value = soft ? 0.22 : 0.36;
+      master.connect(audioCtx.destination);
+      var t0 = audioCtx.currentTime + 0.04;
+      var freqs = soft ? [783.99, 1046.5] : [523.25, 659.25, 783.99, 1046.5];
+      var vols = soft ? [0.2, 0.12] : [0.26, 0.21, 0.18, 0.1];
+      for (var i = 0; i < freqs.length; i++) {
+        var t = t0 + i * 0.088;
+        var osc = audioCtx.createOscillator();
+        var harm = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        var hg = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freqs[i];
+        harm.type = 'triangle';
+        harm.frequency.value = freqs[i] * 2.005;
+        hg.gain.value = 0.14;
+        harm.connect(hg);
+        hg.connect(g);
+        osc.connect(g);
+        g.connect(master);
+        var peak = vols[i];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+        osc.start(t);
+        harm.start(t);
+        osc.stop(t + 1.7);
+        harm.stop(t + 1.7);
+      }
+    } catch (err) { /* sound is optional */ }
+  }
+
+  /* =========================================================
+     Canvas sizing helper
+     ========================================================= */
+  function fitCanvas(canvas, ctx) {
+    var w = window.innerWidth || document.documentElement.clientWidth || 360;
+    var h = window.innerHeight || document.documentElement.clientHeight || 640;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h, dpr: dpr };
+  }
+
+  /* =========================================================
+     Ambient night sky: twinkling stars + gentle snowfall
+     ========================================================= */
+  var snowCtx = snowCanvas && snowCanvas.getContext ? snowCanvas.getContext('2d') : null;
+  var flakes = [];
+  var starDust = [];
+  var snowW = 360, snowH = 640;
+  var snowLast = 0, snowTime = 0;
+
+  function buildSnowField() {
+    var sz = fitCanvas(snowCanvas, snowCtx);
+    snowW = sz.w; snowH = sz.h;
+    var area = snowW * snowH;
+
+    var fCount = Math.round(area / 5600);
+    var fCap = reduceMotion ? 40 : 110;
+    fCount = Math.max(30, Math.min(fCap, fCount));
+    flakes = [];
+    for (var i = 0; i < fCount; i++) {
+      var r = Math.pow(Math.random(), 1.7) * 2.4 + 0.7;
+      var depth = r / 3.1;
+      flakes.push({
+        x: rnd(0, snowW),
+        y: rnd(-20, snowH),
+        r: r,
+        vy: rnd(0.32, 0.9) * (0.55 + depth * 0.85),
+        sway: rnd(5, 22) * (0.5 + depth),
+        sw: rnd(0.0005, 0.0014),
+        ph: rnd(0, TAU),
+        a: rnd(0.26, 0.8) * (0.55 + depth * 0.45),
+        tw: rnd(0.001, 0.0024)
+      });
+    }
+
+    var sCount = Math.round(area / 8200);
+    sCount = Math.max(24, Math.min(reduceMotion ? 38 : 88, sCount));
+    starDust = [];
+    for (var j = 0; j < sCount; j++) {
+      var rr = rnd(0.4, 1.2);
+      starDust.push({
+        x: rnd(0, snowW),
+        y: rnd(0, snowH * 0.94),
+        r: rr,
+        big: rr > 1.02 && Math.random() < 0.55,
+        a: rnd(0.3, 0.9),
+        ph: rnd(0, TAU),
+        sp: rnd(0.0008, 0.0026),
+        warm: Math.random() < 0.28
+      });
+    }
+  }
+
+  function drawSnow(now) {
+    if (!snowLast) snowLast = now;
+    var dt = Math.min(48, now - snowLast);
+    snowLast = now;
+    snowTime += dt;
+    var k = dt / 16.667;
+    var ctx = snowCtx;
+    ctx.clearRect(0, 0, snowW, snowH);
+
+    /* stars */
+    for (var i = 0; i < starDust.length; i++) {
+      var s = starDust[i];
+      var tw = 0.5 + 0.5 * Math.sin(s.ph + snowTime * s.sp);
+      var a = s.a * (0.32 + 0.68 * tw);
+      if (a < 0.03) continue;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = s.warm ? '#ffe8b8' : '#dbe9ff';
+      if (s.big) {
+        var len = s.r * 4.2;
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(s.x - len, s.y);
+        ctx.lineTo(s.x + len, s.y);
+        ctx.moveTo(s.x, s.y - len);
+        ctx.lineTo(s.x, s.y + len);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, TAU);
+      ctx.fill();
+    }
+
+    /* snow */
+    ctx.fillStyle = '#ffffff';
+    for (var j = 0; j < flakes.length; j++) {
+      var f = flakes[j];
+      f.y += f.vy * k;
+      if (f.y > snowH + f.r + 6) {
+        f.y = -f.r - 6;
+        f.x = rnd(0, snowW);
+      }
+      var x = f.x + Math.sin(f.ph + snowTime * f.sw) * f.sway;
+      var al = f.a * (0.78 + 0.22 * Math.sin(snowTime * f.tw + f.ph));
+      ctx.globalAlpha = Math.max(0.05, al);
+      ctx.beginPath();
+      ctx.arc(x, f.y, f.r, 0, TAU);
+      ctx.fill();
+      if (f.r > 2.1) {
+        ctx.globalAlpha = Math.max(0.02, al * 0.22);
+        ctx.beginPath();
+        ctx.arc(x, f.y, f.r * 2.4, 0, TAU);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    window.requestAnimationFrame(drawSnow);
+  }
+
+  /* =========================================================
+     Burst particles: gold star sparks + snowflakes + rings
+     ========================================================= */
+  var fxCtx = fxCanvas && fxCanvas.getContext ? fxCanvas.getContext('2d') : null;
+  var fxW = 360, fxH = 640;
+  var fxParts = [], fxRings = [];
+  var fxLast = 0, fxRaf = 0;
+
+  function resizeFx() {
+    var sz = fitCanvas(fxCanvas, fxCtx);
+    fxW = sz.w; fxH = sz.h;
+  }
+
+  function addBurst(x, y, opts) {
+    if (!fxCtx) return;
+    opts = opts || {};
+    var count = Math.round((opts.count || 60) * (reduceMotion ? 0.4 : 1));
+    var power = opts.power || 8;
+    var palette = ['#ffe9a0', '#ffd15c', '#fff6d8', '#bfe9ff', '#ffc45a', '#ffffff'];
+    for (var i = 0; i < count; i++) {
+      var ang = rnd(0, TAU);
+      var sp = Math.pow(Math.random(), 0.62) * power + 0.6;
+      var roll = Math.random();
+      var type = opts.starOnly
+        ? (roll < 0.7 ? 'star' : 'dot')
+        : (roll < 0.46 ? 'star' : (roll < 0.76 ? 'flake' : 'dot'));
+      fxParts.push({
+        x: x + rnd(-6, 6),
+        y: y + rnd(-6, 6),
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - power * 0.22,
+        g: rnd(0.045, 0.12),
+        drag: rnd(0.966, 0.985),
+        size: type === 'star' ? rnd(6, 14) : (type === 'flake' ? rnd(3.2, 6.6) : rnd(1.6, 4.2)),
+        rot: rnd(0, TAU),
+        vr: rnd(-0.13, 0.13),
+        life: 0,
+        ttl: rnd(0.9, 2.0) * 1000 * (type === 'flake' ? 1.15 : 1),
+        type: type,
+        color: type === 'star' ? (Math.random() < 0.6 ? '#ffe08a' : '#fff1c0') : palette[(Math.random() * palette.length) | 0],
+        tw: rnd(0.018, 0.04),
+        alpha: 1
+      });
+    }
+    fxRings.push({ x: x, y: y, r: 10, vr: 4.6, life: 0, ttl: 640, a: 0.8 });
+    fxRings.push({ x: x, y: y, r: 4, vr: 8.5, life: 0, ttl: 480, a: 0.5 });
+    if (!fxRaf) {
+      fxLast = 0;
+      fxRaf = window.requestAnimationFrame(drawFx);
+    }
+  }
+
+  function drawSpark(p) {
+    var ctx = fxCtx;
+    var s = p.size;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha * 0.22;
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 1.7, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = p.alpha;
+    ctx.beginPath();
+    ctx.moveTo(0, -s);
+    ctx.quadraticCurveTo(s * 0.17, -s * 0.17, s, 0);
+    ctx.quadraticCurveTo(s * 0.17, s * 0.17, 0, s);
+    ctx.quadraticCurveTo(-s * 0.17, s * 0.17, -s, 0);
+    ctx.quadraticCurveTo(-s * 0.17, -s * 0.17, 0, -s);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  function drawFlake(p) {
+    var ctx = fxCtx;
+    var s = p.size * 1.35;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.alpha;
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = 1.25;
+    ctx.lineCap = 'round';
+    for (var i = 0; i < 3; i++) {
+      var a = i * Math.PI / 3;
+      var cx = Math.cos(a);
+      var sy = Math.sin(a);
+      ctx.beginPath();
+      ctx.moveTo(-cx * s, -sy * s);
+      ctx.lineTo(cx * s, sy * s);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawDot(p) {
+    var ctx = fxCtx;
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, TAU);
+    ctx.fill();
+  }
+
+  function drawFx(now) {
+    if (!fxLast) fxLast = now;
+    var dt = Math.min(40, now - fxLast);
+    fxLast = now;
+    var k = dt / 16.667;
+    var ctx = fxCtx;
+    ctx.clearRect(0, 0, fxW, fxH);
+
+    for (var r = fxRings.length - 1; r >= 0; r--) {
+      var ring = fxRings[r];
+      ring.life += dt;
+      if (ring.life >= ring.ttl) { fxRings.splice(r, 1); continue; }
+      var rt = ring.life / ring.ttl;
+      ring.r += ring.vr * k * (1 - rt * 0.55);
+      ctx.globalAlpha = ring.a * (1 - rt) * (1 - rt);
+      ctx.strokeStyle = '#ffe3a0';
+      ctx.lineWidth = 2.4 * (1 - rt) + 0.6;
+      ctx.beginPath();
+      ctx.arc(ring.x, ring.y, ring.r, 0, TAU);
+      ctx.stroke();
+    }
+
+    for (var i = fxParts.length - 1; i >= 0; i--) {
+      var p = fxParts[i];
+      p.life += dt;
+      if (p.life >= p.ttl) { fxParts.splice(i, 1); continue; }
+      p.vx *= Math.pow(p.drag, k);
+      p.vy = p.vy * Math.pow(p.drag, k) + p.g * k;
+      p.x += p.vx * k;
+      p.y += p.vy * k;
+      p.rot += p.vr * k;
+      var t = p.life / p.ttl;
+      var a = t < 0.1 ? t / 0.1 : Math.pow(1 - t, 1.35);
+      if (p.type === 'star') a *= 0.72 + 0.28 * Math.sin(p.life * p.tw + p.rot);
+      p.alpha = Math.max(0, Math.min(1, a));
+      if (p.type === 'star') drawSpark(p);
+      else if (p.type === 'flake') drawFlake(p);
+      else drawDot(p);
+    }
+    ctx.globalAlpha = 1;
+
+    if (fxParts.length || fxRings.length) {
+      fxRaf = window.requestAnimationFrame(drawFx);
+    } else {
+      fxRaf = 0;
+      ctx.clearRect(0, 0, fxW, fxH);
+    }
+  }
+
+  /* =========================================================
+     Three-stage unboxing:  star → gift box → glass card
+     ========================================================= */
+  var stage = 1;        /* 1 = star, 2 = gift box, 3 = card */
+  var busy = false;
+  var timers = [];
+
+  function after(ms, fn) {
+    var id = setTimeout(function () {
+      var idx = timers.indexOf(id);
+      if (idx > -1) timers.splice(idx, 1);
+      fn();
+    }, ms);
+    timers.push(id);
+  }
+  function cancelTimers() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  function focusEl(el) {
+    try { el.focus({ preventScroll: true }); }
+    catch (err) { try { el.focus(); } catch (err2) {} }
+  }
+  function setStageAttr(n) {
+    document.body.setAttribute('data-stage', String(n));
+  }
+
+  /* Stage 1 → 2 : tap the star → BGM fades in → 3D gift scene lights up */
+  function goToGift() {
+    if (stage !== 1 || busy) return;
+    busy = true;
+
+    playChime('soft');
+    startBgm();
+
+    var rect = starBtn.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var side = Math.max(44, Math.min(window.innerWidth * 0.22, 96));
+    var power = Math.min(8.4, Math.max(5.6, window.innerWidth / 50));
+
+    addBurst(cx, cy, { count: 44, power: power, starOnly: true });
+    starBtn.classList.add('is-bursting');
+    hintEl.classList.add('is-hidden');
+
+    after(110, function () { addBurst(cx - side, cy + 24, { count: 12, power: power * 0.72, starOnly: true }); });
+    after(220, function () { addBurst(cx + side, cy + 14, { count: 12, power: power * 0.72, starOnly: true }); });
+
+    after(140, function () {
+      setStageAttr(2);
+      if (bgmAvailable) soundBtn.hidden = false;
+    });
+
+    after(480, function () {
+      closedScreen.hidden = true;
+      giftScreen.hidden = false;
+      try { window.scrollTo(0, 0); } catch (err) {}
+      void giftScreen.offsetWidth;   /* let the entrance animation play from the start */
+      giftScreen.classList.add('is-open');
+      stage = 2;
+      busy = false;
+      focusEl(giftBtn);
+      announce('선물 상자가 나타났습니다. 선물 상자를 눌러 크리스마스 카드를 열어 보세요.');
+    });
+  }
+
+  /* Stage 2 → 3 : tap the gift → gold starlight fireworks → glass card opens on the warm scene */
+  function openCard() {
+    if (stage !== 2 || busy) return;
+    busy = true;
+
+    playChime('full');
+
+    var rect = giftBtn.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var side = Math.max(60, Math.min(window.innerWidth * 0.3, 130));
+    var power = Math.min(12, Math.max(7.5, window.innerWidth / 40));
+
+    addBurst(cx, cy - rect.height * 8, { count: 96, power: power });
+    giftBtn.classList.add('is-opening');
+    giftHintEl.classList.add('is-hidden');
+
+    after(170, function () { addBurst(cx - side, cy + 40, { count: 30, power: 6.8 }); });
+    after(320, function () { addBurst(cx + side, cy + 24, { count: 30, power: 6.8 }); });
+    after(450, function () { addBurst(cx, cy - 90, { count: 24, power: 5.8 }); });
+
+    after(240, function () { setStageAttr(3); });
+
+    after(660, function () {
+      giftScreen.hidden = true;
+      cardScreen.hidden = false;
+      try { window.scrollTo(0, 0); } catch (err) {}
+      void cardScreen.offsetWidth;   /* let the entrance animation play from the start */
+      cardScreen.classList.add('is-open');
+      stage = 3;
+      busy = false;
+      focusEl(cardEl);
+      announce('크리스마스 카드가 열렸습니다. 메리 크리스마스!');
+
+      /* a couple of soft side bursts for the card reveal */
+      after(760, function () { addBurst(window.innerWidth * 0.12, window.innerHeight * 0.2, { count: 26, power: 6.2, starOnly: true }); });
+      after(980, function () { addBurst(window.innerWidth * 0.88, window.innerHeight * 0.26, { count: 26, power: 6.2, starOnly: true }); });
+    });
+  }
+
+  /* Stage 3 → 1 : "다시 처음부터 보기" resets the whole unboxing */
+  function resetAll() {
+    if (stage !== 3 || busy) return;
+    busy = true;
+    cancelTimers();
+    stopBgm();
+    cardScreen.classList.add('is-closing');
+    after(340, function () {
+      cardScreen.hidden = true;
+      cardScreen.classList.remove('is-closing');
+      cardScreen.classList.remove('is-open');
+      giftScreen.classList.remove('is-open');
+      giftBtn.classList.remove('is-opening');
+      giftHintEl.classList.remove('is-hidden');
+      starBtn.classList.remove('is-bursting');
+      hintEl.classList.remove('is-hidden');
+      closedScreen.hidden = false;
+      setStageAttr(1);
+      soundBtn.hidden = true;
+      try { window.scrollTo(0, 0); } catch (err) {}
+      stage = 1;
+      busy = false;
+      focusEl(starBtn);
+      announce('처음 화면으로 돌아왔습니다.');
+    });
+  }
+
+  starBtn.addEventListener('click', goToGift);
+  giftBtn.addEventListener('click', openCard);
+  resetBtn.addEventListener('click', resetAll);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && stage === 3) resetAll();
+  });
+
+  /* =========================================================
+     Resize (rebuild the snow field on width change only,
+     so mobile URL-bar height changes do not make snow jump)
+     ========================================================= */
+  var resizeTimer = 0;
+  var lastWidth = window.innerWidth || 360;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var w = window.innerWidth || 360;
+      if (Math.abs(w - lastWidth) > 2) {
+        lastWidth = w;
+        if (snowCtx) buildSnowField();
+      } else if (snowCtx) {
+        var sz = fitCanvas(snowCanvas, snowCtx);
+        snowW = sz.w; snowH = sz.h;
+      }
+      if (fxCtx) resizeFx();
+      snowLast = 0;
+    }, 180);
+  });
+  window.addEventListener('orientationchange', function () {
+    lastWidth = -1;
+  });
+
+  /* =========================================================
+     Init
+     ========================================================= */
+  updateCount();
+  setStageAttr(1);
+
+  if (snowCtx) {
+    buildSnowField();
+    window.requestAnimationFrame(drawSnow);
+  }
+  if (fxCtx) resizeFx();
+})();
+</script>
+</body>
+</html>
