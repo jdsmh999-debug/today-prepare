@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>오늘도 준비. | 하루 1,150원부터, 돈 모으면서 내 거 만들기</title>
-<meta name="description" content="하루 1,150원부터 — 비채온 EMS·안마의자·LG 가전을 먼저 쓰고, 200회 완납·약관 조건 충족 시 만기축하금으로 돌려받는 보람상조피플 가전결합. 4문항 1분 진단으로 우리 집에 맞는 방식을 확인하세요. 솔직한 기준 안내(보람상조피플 팀장 정동수).">
+<title>오늘도 준비. | 오늘의 선택이 내일의 준비가 되도록</title>
+<meta name="description" content="오늘의 선택이 내일의 준비가 되도록. 생활에 필요한 정보부터 가족을 위한 준비까지 — 가전·생활(소비하며 모으다), 가족·미래(나의 마지막 선택), 건강·생활·경제·문화 인사이트, 비즈니스 파트너까지 한 곳에서. 1분 선택 가이드로 나에게 맞는 선택을 찾아보세요.">
 <meta name="theme-color" content="#16261F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="오늘도 준비. | 하루 1,150원부터, 돈 모으면서 내 거 만들기">
-<meta property="og:description" content="비채온 EMS·안마의자·LG 가전까지 — 먼저 쓰고 200회 완납·약관 조건 충족 시 만기축하금으로 돌려받는 가전결합. 하루 1,150원부터 내 거로 만들 수 있는 품목과 1분 진단을 확인하세요.">
+<meta property="og:title" content="오늘도 준비. | 오늘의 선택이 내일의 준비가 되도록">
+<meta property="og:description" content="생활에 필요한 정보부터 가족을 위한 준비까지, 나에게 맞는 선택을 찾아보세요. 가전·생활 · 가족·미래 · 오늘의 인사이트 · 비즈니스 파트너 · 상담하기.">
 <meta property="og:locale" content="ko_KR">
 <!--
   오늘도 준비. 랜딩페이지 (단일 파일 · 외부 의존성 없음)
@@ -786,43 +786,333 @@ details.faq .faq-a strong{color:var(--ink)}
   .apply-card{padding:30px 20px 28px}
   .why-box{padding:18px 16px 16px}
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   V3.0 1단계 프리뷰 (2026-12-23) — 6개 메뉴 · 모바일 햄버거 · 인사이트 허브
+   기존 변수(--paper, --ink, --green, --accent, --gold, --radius)를 그대로 이어받습니다.
+   ════════════════════════════════════════════════════════════════════ */
+:root{ --head-h:60px; }
+.site-head{z-index:80}
+.site-head .wrap{position:relative}
+.head-nav{display:none;gap:16px;align-items:center}
+.head-nav a{font-size:.87rem;font-weight:700;position:relative;padding:4px 0}
+.head-nav a.is-active{color:var(--ink)}
+.head-nav a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--accent)}
+@media(min-width:980px){ .head-nav{display:flex} .nav-toggle{display:none !important} .mobile-nav{display:none !important} }
+@media(min-width:980px) and (max-width:1140px){ .head-nav{gap:12px} .head-nav a{font-size:.8rem} }
+.nav-toggle{
+  display:inline-flex;flex-direction:column;justify-content:center;align-items:center;
+  width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line-strong);
+  background:var(--paper-2);cursor:pointer;padding:0;flex:0 0 auto;
+}
+.nav-toggle-bars{display:grid;gap:4px;width:18px}
+.nav-toggle-bars i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .18s ease,opacity .18s ease}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars i:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:520px){ .head-cta{display:none} }
+.mobile-nav{
+  position:absolute;left:0;right:0;top:100%;z-index:70;
+  background:var(--paper-2);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line-strong);
+  box-shadow:0 26px 44px -22px rgba(22,38,31,.4);
+  max-height:calc(100vh - var(--head-h));overflow-y:auto;
+  padding:10px 16px 16px;
+}
+.mobile-nav[hidden]{display:none}
+.mnav-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mnav-list > li > a{
+  display:flex;flex-direction:column;gap:1px;text-decoration:none;
+  padding:12px 8px;border-radius:12px;font-size:1rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.mnav-list > li > a small{font-size:.76rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.mnav-list > li > a:hover,.mnav-list > li > a:focus-visible{background:rgba(45,106,81,.07)}
+.mnav-sub{list-style:none;margin:6px 0 8px;padding:0 0 0 16px;display:flex;gap:8px}
+.mnav-sub a{display:inline-block;text-decoration:none;font-size:.82rem;font-weight:700;color:var(--green-dark);padding:5px 11px;border-radius:999px;background:rgba(45,106,81,.09);border:1px solid rgba(45,106,81,.2)}
+body.nav-open{overflow:hidden}
+
+/* ── 앵커 오프셋 ── */
+#home,#save,#last,#insights,#partner,#consult,#save-catalog,#faq-60,#insight-health,#insight-series,#insight-sangol,#insight-economy,#consult-customer,#consult-partner,#home-insights,#life-product,#compare-15,#last-story,#partner-info,#insights-hub,#consult-partner-wrap{scroll-margin-top:76px}
+.anchor-target{display:block;position:relative;top:-76px;visibility:hidden}
+
+/* ── 존 헤더 (6개 메뉴 구분 배너) ── */
+.zone-head{position:relative;overflow:hidden;color:#F2EEE2;background:linear-gradient(150deg,#1E3B2E 0%,#12241C 72%);border-top:1px solid rgba(199,162,80,.28);border-bottom:1px solid rgba(199,162,80,.28)}
+.zone-head::before{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(199,162,80,.26),rgba(199,162,80,0) 66%);pointer-events:none}
+.zone-head-in{display:flex;gap:16px;align-items:flex-start;padding-top:26px;padding-bottom:24px;position:relative;z-index:1}
+.zone-num{flex:0 0 auto;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:.82rem;font-weight:800;letter-spacing:.04em;color:var(--gold);background:rgba(199,162,80,.14);border:1px solid rgba(199,162,80,.4)}
+.zone-kicker{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.18em;color:var(--gold)}
+.zone-title{margin:4px 0 0;font-size:clamp(1.5rem,4vw,2.05rem);font-weight:800;letter-spacing:-.04em;line-height:1.22;color:#fff}
+.zone-sub{margin:8px 0 0;font-size:.92rem;line-height:1.62;color:#CFD6CB;max-width:640px}
+
+/* ── 홈 히어로: 관심사 선택 4버튼 ── */
+.interest-block{margin-top:26px}
+.interest-label{margin:0 0 8px;font-size:.8rem;font-weight:800;letter-spacing:.02em;color:var(--ink-2)}
+.interest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:680px}
+@media(max-width:560px){ .interest-grid{grid-template-columns:1fr 1fr} }
+.interest-btn{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--paper-2);border:1.5px solid var(--line-strong);border-radius:16px;padding:12px 12px 11px;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.interest-btn:hover{transform:translateY(-2px);border-color:var(--green);background:#fff}
+.interest-btn b{font-size:.98rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.interest-btn small{font-size:.72rem;font-weight:600;color:var(--muted);line-height:1.4}
+.interest-btn:nth-child(1){border-top:3px solid var(--green)}
+.interest-btn:nth-child(2){border-top:3px solid var(--accent)}
+.interest-btn:nth-child(3){border-top:3px solid var(--gold)}
+.interest-btn:nth-child(4){border-top:3px solid var(--ink)}
+.hero-partner-link{margin-top:18px;font-size:.86rem;line-height:1.55}
+.hero-partner-link a{text-decoration:none;color:var(--ink-2);font-weight:600}
+.hero-partner-link a strong{color:var(--green-dark);font-weight:800;border-bottom:1px solid rgba(45,106,81,.4)}
+.hero-partner-link a:hover strong{color:var(--accent-dark);border-bottom-color:var(--accent)}
+
+/* ── 홈 하단 최신 인사이트 요약 카드 ── */
+.home-insights{background:linear-gradient(180deg,var(--paper) 0%,#EFE8DA 100%)}
+.hi-grid{display:grid;gap:12px}
+@media(min-width:820px){ .hi-grid{grid-template-columns:repeat(3,1fr);gap:14px} }
+.hi-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--paper-2);border:1px solid var(--line);border-radius:20px;padding:20px 18px 18px;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+.hi-card:hover{transform:translateY(-2px);border-color:var(--green)}
+.hi-tag{display:inline-flex;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--accent-dark);background:rgba(180,83,42,.1);border-radius:999px;padding:3px 10px}
+.hi-card strong{font-size:1.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.4;color:var(--ink)}
+.hi-card p{font-size:.88rem;line-height:1.62;color:var(--ink-2)}
+.hi-more{margin-top:auto;padding-top:6px;font-size:.82rem;font-weight:800;color:var(--green-dark)}
+.hi-all{margin-top:20px}
+
+/* ── 소비하며 모으다: 대표 15종 비교관 · 60개월 안내 · 67종 확장 자리 ── */
+.rep-grid{display:grid;gap:12px}
+@media(min-width:860px){ .rep-grid{grid-template-columns:repeat(3,1fr);gap:14px} }
+.rep-col{background:var(--paper-2);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:18px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.rep-col.is-double{border-left-color:var(--gold)}
+.rep-col.is-triple{border-left-color:var(--accent)}
+.rep-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:8px;border-bottom:1px dashed var(--line-strong)}
+.rep-head span{font-size:.78rem;font-weight:800;color:var(--green-dark)}
+.rep-col.is-double .rep-head span{color:#7A5E14}
+.rep-col.is-triple .rep-head span{color:var(--accent-dark)}
+.rep-head strong{font-size:.78rem;font-weight:700;color:var(--muted)}
+.rep-col ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.rep-col li{position:relative;padding-left:18px;font-size:.88rem;font-weight:600;line-height:1.5;color:var(--ink)}
+.rep-col li::before{content:"✓";position:absolute;left:0;top:0;font-size:.76rem;font-weight:800;color:var(--green);line-height:1.8}
+.rep-col.is-double li::before{color:#8A6A1F}
+.rep-col.is-triple li::before{color:var(--accent)}
+.rep-sec .picks-fine{margin-top:12px}
+.callout-60{margin:0 0 18px;max-width:820px;background:var(--paper-2);border:1px solid rgba(199,162,80,.55);border-left:5px solid var(--gold);border-radius:18px;padding:20px 20px 18px}
+.c60-tag{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#8A6A1F}
+.callout-60 h3{margin-top:6px;font-size:1.15rem;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.callout-60 p{margin-top:8px;font-size:.93rem;line-height:1.68;color:var(--ink-2)}
+.callout-60 p strong{color:var(--ink)}
+.callout-60 .c60-fine{font-size:.78rem;color:var(--muted)}
+.catalog{padding-top:8px}
+.catalog .items-acc{margin-top:4px}
+.expand-slot{margin-top:16px;border:1.5px dashed var(--line-strong);border-radius:18px;background:rgba(255,253,248,.6);padding:20px 18px 18px}
+.slot-tag{display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--green-dark);background:rgba(45,106,81,.1);border-radius:999px;padding:3px 10px}
+.expand-slot h3{margin-top:8px;font-size:1.08rem;font-weight:800;letter-spacing:-.03em}
+.expand-slot p{margin-top:6px;font-size:.9rem;line-height:1.64;color:var(--ink-2)}
+
+/* ── 나의 마지막 선택 ── */
+.last-sec{background:linear-gradient(180deg,#F7F3EA 0%,var(--paper) 100%)}
+.last-grid{display:grid;gap:14px}
+@media(min-width:820px){ .last-grid{grid-template-columns:1fr 1fr;gap:16px} }
+.last-card{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:22px;padding:24px 20px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.last-num{position:absolute;top:16px;right:18px;font-size:1.7rem;font-weight:800;letter-spacing:-.04em;color:rgba(22,38,31,.1);line-height:1}
+.last-tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--accent-dark);background:rgba(180,83,42,.1);border-radius:999px;padding:3px 10px}
+.last-card h3{font-size:1.16rem;font-weight:800;letter-spacing:-.035em;line-height:1.38;color:var(--ink);padding-right:34px}
+.last-card p{font-size:.92rem;line-height:1.7;color:var(--ink-2)}
+.last-card p strong{color:var(--ink)}
+.last-mini{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.last-mini li{position:relative;padding-left:16px;font-size:.88rem;line-height:1.55;color:var(--ink-2)}
+.last-mini li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.last-link a{font-size:.86rem;font-weight:800;color:var(--green-dark);text-decoration:underline;text-underline-offset:3px}
+.last-insurance-line{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(22,38,31,.05);border:1px solid var(--line);font-size:.88rem;line-height:1.62;color:var(--ink-2)}
+.last-insurance-line strong{color:var(--ink)}
+.last-insurance-line p{margin:0}
+.last-life-track{margin-top:16px}
+.last-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:520px){ .last-cta .btn{width:100%} }
+
+/* ── 오늘의 인사이트 ── */
+.ins-cats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 18px;padding:0}
+.ins-cats li{font-size:.8rem;font-weight:800;letter-spacing:.02em;padding:5px 13px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line-strong);color:var(--ink-2)}
+.ins-grid{display:grid;gap:14px}
+@media(min-width:820px){ .ins-grid{grid-template-columns:1fr 1fr;gap:16px} }
+.ins-card{background:var(--paper-2);border:1px solid var(--line);border-radius:22px;padding:24px 20px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.ins-card.is-full{grid-column:1 / -1}
+.ins-tag{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.ins-cat{display:inline-flex;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--accent)}
+.ins-cat.is-family{background:var(--green)}
+.ins-cat.is-culture{background:var(--ink)}
+.ins-cat.is-econ{background:#8A6A1F}
+.ins-card.is-full{margin-top:14px}
+.ins-caution{font-size:.8rem !important;line-height:1.6 !important;color:var(--muted) !important;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ins-caution strong{color:var(--ink-2) !important}
+.ins-link{display:flex;flex-wrap:wrap;gap:8px}
+.ins-link-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.88rem;font-weight:800;color:#fff;background:var(--green-dark);padding:11px 16px;border-radius:12px}
+.ins-link-btn.is-ghost{background:transparent;color:var(--green-dark);border:1.5px solid var(--green-dark);padding:9px 14px}
+.ins-link-btn.is-ghost:hover{background:rgba(45,106,81,.08);color:var(--green-dark)}
+.ins-card h3{font-size:1.2rem;font-weight:800;letter-spacing:-.035em;line-height:1.36}
+.ins-card p{font-size:.92rem;line-height:1.68;color:var(--ink-2)}
+.ins-card p strong{color:var(--ink)}
+.ins-series-next{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 14px}
+.ins-series-next .next-chip{display:inline-block;font-size:.7rem;font-weight:800;color:var(--accent-dark);background:rgba(180,83,42,.1);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.ins-series-next p{font-size:.86rem;line-height:1.6;margin:0}
+.ins-series-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ins-series-list li{font-size:.88rem;line-height:1.55;color:var(--ink-2)}
+.ins-series-list b{display:inline-block;margin-right:6px;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--green-dark);background:rgba(45,106,81,.1);border-radius:6px;padding:1px 7px}
+.ins-soon{font-size:.82rem;font-weight:700;color:var(--muted)}
+.ins-link{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:8px}
+.ins-link-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.88rem;font-weight:800;color:#fff;background:var(--green-dark);padding:11px 16px;border-radius:12px}
+.ins-link-btn:hover{background:var(--green)}
+.ins-article{display:grid;gap:10px;border-top:1px dashed var(--line-strong);padding-top:14px}
+.ins-article p{font-size:.94rem;line-height:1.72}
+.ins-card .ins-article .ins-quote{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;color:var(--green-dark);background:rgba(45,106,81,.07);border-left:4px solid var(--green);border-radius:10px;padding:10px 14px}
+
+/* ── 비즈니스 파트너 ── */
+.partner-grid{display:grid;gap:14px}
+@media(min-width:860px){ .partner-grid{grid-template-columns:repeat(3,1fr);gap:14px} }
+.partner-card{background:var(--paper-2);border:1px solid var(--line);border-radius:20px;padding:22px 18px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.p-tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--accent-dark)}
+.partner-card h3{font-size:1.08rem;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.partner-card p{font-size:.9rem;line-height:1.66;color:var(--ink-2)}
+.partner-card p strong{color:var(--ink)}
+.partner-card .p-fine{font-size:.78rem;color:var(--muted)}
+.partner-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:520px){ .partner-cta .btn{width:100%} }
+
+/* ── 비즈니스 파트너 (2026-12-23 보강): 대상 4가지 · 하위 4칸 · LC 팀원/독립 협력 사업자 구분 ── */
+.partner-who{margin-bottom:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.partner-who h3{font-size:.95rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.who-grid{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+@media(min-width:720px){ .who-grid{grid-template-columns:repeat(4,1fr)} }
+.who-grid li{display:flex;gap:8px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:.85rem;font-weight:700;line-height:1.45;color:var(--ink)}
+.who-grid li b{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;font-size:.66rem;font-weight:800}
+.partner-tiles{display:grid;gap:8px;margin:0 0 16px}
+@media(min-width:720px){ .partner-tiles{grid-template-columns:repeat(4,1fr)} }
+.ptile{display:flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:16px;padding:14px 14px 12px;background:var(--paper-2);border:1.5px solid var(--line-strong);transition:transform .15s ease,border-color .15s ease}
+.ptile:hover{transform:translateY(-2px);border-color:var(--green)}
+.ptile .pt-num{font-size:.68rem;font-weight:800;letter-spacing:.08em;color:var(--accent-dark)}
+.ptile b{font-size:.95rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ptile small{font-size:.74rem;color:var(--muted);font-weight:600;line-height:1.4}
+.ptile.is-cta{border-color:var(--green);background:linear-gradient(135deg,rgba(45,106,81,.08),rgba(199,162,80,.12))}
+.partner-detail-grid{display:grid;gap:14px}
+@media(min-width:860px){ .partner-detail-grid{grid-template-columns:1fr 1fr;gap:14px} }
+.way-compare{display:grid;gap:8px}
+.way-col{border-radius:14px;padding:12px 13px;border:1px solid var(--line);background:var(--paper)}
+.way-col.is-lc{border-left:4px solid var(--green)}
+.way-col.is-ind{border-left:4px solid var(--gold)}
+.way-badge{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:4px;background:rgba(45,106,81,.12);color:var(--green-dark)}
+.way-col.is-ind .way-badge{background:rgba(199,162,80,.22);color:#6E5410}
+.way-col p{font-size:.86rem;line-height:1.6;margin:0}
+.partner-card.is-bson{border-color:rgba(22,38,31,.2);background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+
+/* ── 상담하기: 고객 상담 / 파트너 상담 분리 ── */
+.consult-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:26px}
+.consult-tab{display:flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:16px;padding:14px 16px;border:1.5px solid var(--line-strong);background:var(--paper-2)}
+.consult-tab:hover{border-color:var(--green);background:#fff}
+.consult-tab b{font-size:1rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.consult-tab small{font-size:.76rem;color:var(--muted);font-weight:600}
+.consult-tab.is-customer{border-left:5px solid var(--accent)}
+.consult-tab.is-partner{border-left:5px solid var(--green)}
+.apply-badges{margin-bottom:2px}
+.consult-badge{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 12px;background:rgba(199,162,80,.2);color:var(--gold);border:1px solid rgba(199,162,80,.5)}
+.consult-badge.is-partner{background:rgba(45,106,81,.1);color:var(--green-dark);border-color:rgba(45,106,81,.3)}
+.apply-bson{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(199,162,80,.14);border:1px solid rgba(199,162,80,.45);font-size:.86rem;line-height:1.6;color:#EDE7D6;font-weight:600}
+.consult-partner{padding-top:8px;padding-bottom:84px}
+.partner-consult-card{position:relative;overflow:hidden;border-radius:var(--radius-lg);padding:30px 22px 26px;background:var(--paper-2);border:1px solid var(--line);box-shadow:var(--shadow);border-top:5px solid var(--green)}
+@media(min-width:720px){ .partner-consult-card{padding:40px 40px 34px} }
+.partner-consult-card h2{margin-top:12px;font-size:clamp(1.45rem,3.8vw,2rem);font-weight:800;letter-spacing:-.04em;line-height:1.26}
+.pc-lead{margin-top:12px;font-size:.96rem;line-height:1.68;color:var(--ink-2)}
+.pc-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.pc-list li{position:relative;padding-left:18px;font-size:.9rem;line-height:1.62;color:var(--ink-2)}
+.pc-list li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.pc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:520px){ .pc-actions .btn{width:100%} }
+.pc-fine{margin-top:14px;font-size:.78rem;line-height:1.62;color:var(--muted)}
+
+/* ── 바닥글 메뉴 ── */
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.foot-nav a{font-size:.8rem;font-weight:700;color:var(--ink-2);text-decoration:none}
+.foot-nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ── 모바일 보정 ── */
+@media(max-width:640px){
+  .zone-head-in{padding-top:20px;padding-bottom:18px;gap:12px}
+  .zone-num{width:40px;height:40px;border-radius:12px;font-size:.76rem}
+  .hi-card,.last-card,.ins-card,.partner-card{padding:18px 16px 16px}
+  .callout-60{padding:16px 15px 15px}
+  .consult-split{grid-template-columns:1fr}
+  .last-cta,.partner-cta{margin-top:16px}
+  .interest-block{margin-top:20px}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-<header class="site-head">
+<header class="site-head" id="siteHead">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="오늘도 준비. 맨 위로">
+    <a class="brand" href="#home" aria-label="오늘도 준비. 홈으로">
       <strong>오늘도 준비<i>.</i></strong><span>TODAY PREPARE</span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
-      <a href="#products">상품 소개</a>
-      <a href="#quiz">1분 진단</a>
-      <a href="#compare">구매 방식 비교</a>
-      <a href="#cautions">꼭 알아둘 점</a>
-      <a href="#faq">자주 묻는 질문</a>
+      <a href="#home" data-nav="home">홈</a>
+      <a href="#save" data-nav="save">소비하며 모으다</a>
+      <a href="#last" data-nav="last">나의 마지막 선택</a>
+      <a href="#insights" data-nav="insights">오늘의 인사이트</a>
+      <a href="#partner" data-nav="partner">비즈니스 파트너</a>
+      <a href="#consult" data-nav="consult">상담하기</a>
     </nav>
-    <a class="head-cta" href="#apply">상담 신청 <span aria-hidden="true">→</span></a>
+    <a class="head-cta" href="#consult">상담하기 <span aria-hidden="true">→</span></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
+    <ul class="mnav-list">
+      <li><a href="#home">홈 <small>오늘의 선택이 내일의 준비가 되도록</small></a></li>
+      <li><a href="#save">소비하며 모으다 <small>가전·생활 · 대표 15종 비교</small></a></li>
+      <li><a href="#last">나의 마지막 선택 <small>가족·미래 · 상조의 본질과 예절</small></a></li>
+      <li><a href="#insights">오늘의 인사이트 <small>건강·생활·경제·문화</small></a></li>
+      <li><a href="#partner">비즈니스 파트너 <small>LC 팀원 · 독립 협력 사업자 안내</small></a></li>
+      <li><a href="#consult">상담하기 <small>고객 상담 · 파트너 상담</small></a>
+        <ul class="mnav-sub">
+          <li><a href="#consult-customer">고객 상담</a></li>
+          <li><a href="#consult-partner">파트너 상담</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
 </header>
 
 <main id="main">
-  <!-- ═════════════ HERO (후킹 개편: 하루 1,150원부터 · 돈 모으면서 내 거 만들기) ═════════════ -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
+<!-- ═══════════════════════════════════════════════════════════════════
+     『오늘도 준비.』 V3.0 1단계 로컬 프리뷰 (2026-12-23) — 단일 파일 · 외부 의존성 없음
+     확정 6개 메뉴: 01 홈 · 02 소비하며 모으다 · 03 나의 마지막 선택 ·
+                     04 오늘의 인사이트 · 05 비즈니스 파트너 · 06 상담하기
+     ⚠️ 라이브(origin main) 미배포 프리뷰입니다.
+     ═══════════════════════════════════════════════════════════════════ -->
+  <!-- ═════════════ V3.0 메뉴 01 · 홈 — 히어로 (판매보다 고객 관심 먼저) ═════════════ -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 보람상조피플 가전결합 · 라이프</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 오늘도 준비. <span aria-hidden="true">·</span> 오늘을 살고, 내일을 준비하다.</p>
         <h1 id="hero-title">
-          <span class="h1-brand">「오늘도 준비.」</span>
-          <span class="h1-main">하루 <em>1,150원</em>부터,<br>돈 모으면서<br class="br-m"> <span>내 거 만들기</span></span>
+          <span class="h1-brand">오늘도 준비.</span>
+          <span class="h1-main">오늘의 선택이<br>내일의 <span>준비</span>가 되도록.</span>
         </h1>
-        <p class="hero-lead">쓸 가전·헬스케어는 <strong>먼저 쓰고</strong>, 낸 돈은 <strong>200회 완납·약관 조건 충족 시 만기축하금으로 돌려받는</strong> 보람상조피플 가전결합. 4문항 1분 진단으로 우리 집에 맞는 방식과 ‘하루 금액’을 솔직하게 알려드립니다.</p>
+        <p class="hero-lead">생활에 필요한 정보부터 가족을 위한 준비까지, <strong>나에게 맞는 선택</strong>을 찾아보세요.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#quiz">1분 진단 시작하기 <span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost" href="#apply">상담 신청 안내</a>
-          <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 카톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="#quiz">1분 선택 가이드 <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 카톡 1:1 문의 <span class="arr" aria-hidden="true">↗</span></a>
         </div>
+
+        <div class="interest-block" aria-label="관심사 선택">
+          <p class="interest-label">지금 궁금한 것은?</p>
+          <div class="interest-grid">
+            <a class="interest-btn" href="#save"><b>가전·생활</b><small>소비하며 모으다</small></a>
+            <a class="interest-btn" href="#insight-health"><b>건강관리</b><small>[당뇨편의점] · MUSCLE STORY</small></a>
+            <a class="interest-btn" href="#last"><b>가족·미래</b><small>나의 마지막 선택</small></a>
+            <a class="interest-btn" href="#insights"><b>정보·이야기</b><small>오늘의 인사이트</small></a>
+          </div>
+        </div>
+
+        <p class="hero-partner-link"><a href="#partner">새로운 사업의 가능성을 찾고 계신가요? <strong>비즈니스 파트너 프로그램 알아보기 →</strong></a></p>
+
         <ul class="hero-facts">
           <li>4문항 · 약 1분</li>
           <li>저장 없음 · 이 브라우저에서만 계산</li>
@@ -831,7 +1121,6 @@ details.faq .faq-a strong{color:var(--ink)}
       </div>
     </div>
   </section>
-
   <!-- ═════════════ 하루 금액별 내 거 만들기 (3칸 카드 · 항상 펼침) ═════════════ -->
   <section class="section picks" id="picks" aria-labelledby="picks-title">
     <div class="wrap">
@@ -900,323 +1189,13 @@ details.faq .faq-a strong{color:var(--ink)}
 
       <p class="picks-note"><span class="note-star" aria-hidden="true">*</span> ※ 200회 완납(16년 8개월) · 행사 미이용 등 약관 조건 충족 시 만기축하금 지급 · 중도해지 시 원금 손실 발생 (보람상조피플 S580 기준)</p>
       <p class="picks-fine">※ ‘하루 금액’은 첫 160회 월 납입액을 30일로 나눈 환산입니다(월 34,500원 → 하루 1,150원 · 69,000원 → 2,300원 · 103,500원 → 3,450원). 161~200회는 각 7,000원 · 14,000원 · 21,000원입니다. 표시 품목은 해당 구좌의 가전 배정 금액 기준 대표 품목이며, 색상·모델·공급 상황에 따라 달라질 수 있습니다. 1인 최대 5구좌까지 선택할 수 있습니다.</p>
-
-              <!-- 실제 취급 품목 전체 보기 (접기/펼치기) -->
-              <div class="items-acc" id="itemsAcc">
-              <button type="button" class="items-toggle" id="itemsToggle" aria-expanded="false" aria-controls="itemsPanel">
-              <span class="it-text">
-              <span class="it-label">전체 67종 품목 펼쳐보기</span>
-              <span class="it-sub">현행 카탈로그 67종 · 싱글 180 / 더블 360 / 트리플 540만 원 기준</span>
-              </span>
-              <span class="it-arrow" aria-hidden="true">▾</span>
-              </button>
-              <div class="items-panel" id="itemsPanel" hidden>
-              <p class="items-note">현행 전자청약 카탈로그(2026-12 확인 · 67종) 기준 품목명입니다. 동일 모델의 색상·설치형(스탠드·벽걸이)은 한 줄로 묶어 표기했습니다. 품목·모델은 시점과 공급 상황에 따라 바뀔 수 있어 계약 전 전자청약 화면의 최신 목록으로 확인합니다. 금액은 가전 배정 기준(싱글 180만 · 더블 360만 · 트리플 540만 원)이며, 상조 몫(1구좌 400만 원)은 별도입니다.</p>
-
-              <section class="items-cat is-home" aria-label="가전 삼성 LG">
-              <h4><span class="cat-tag">가전</span> 삼성 · LG <small>TV · 냉장고·김치냉장고 · 세탁기·건조기 · 에어컨 · 공기청정기 · 청소기·스타일러</small></h4>
-              <div class="ig">
-              <p class="ig-head"><span class="ig-tier t-single">싱글 180만 원</span> LG</p>
-              <ul>
-              <li>LG 코드제로 A7 Core 무선청소기</li>
-              <li>LG 휘센 벽걸이 에어컨 6.8평</li>
-              <li>LG 통돌이 세탁기 18kg</li>
-              <li>LG 꼬망스 플러스 세탁기 8kg</li>
-              <li>LG 퓨리케어 360 플러스 공기청정기 18평+무빙휠</li>
-              </ul>
-              </div>
-              <div class="ig">
-              <p class="ig-head"><span class="ig-tier t-double">더블 360만 원</span> LG</p>
-              <ul>
-              <li>LG QNED AI TV 75 (스탠드·벽걸이)</li>
-              <li>LG 코드제로 A9 흡입+스팀 물걸레 (AI958WA)</li>
-              <li>LG 휘센 에어컨 — 사계절 벽걸이 13평 · AI 위너 18평 · AI 쿨 18평 · 벽걸이 13평</li>
-              <li>LG 디오스 식기세척기 빌트인 14인용</li>
-              <li>LG 스타일러 오브제컬렉션 3벌</li>
-              <li>LG 트롬 세탁기 24kg (네이처그린·네이처베이지·스페이스블랙)</li>
-              <li>LG 디오스 AI 오브제 냉장고 832L</li>
-              <li>LG 디오스 김치톡톡 327L</li>
-              <li>LG 퓨리케어 AI M5 공기청정기 19평 (네이처그린·카밍베이지)</li>
-              <li>LG 트롬 오브제 건조기 19kg (네이처베이지·네이처그린)</li>
-              <li>LG 스탠바이미 2</li>
-              </ul>
-              </div>
-              <div class="ig">
-              <p class="ig-head"><span class="ig-tier t-triple">트리플 540만 원</span> LG</p>
-              <ul>
-              <li>LG QNED AI TV 85 (스탠드·벽걸이)</li>
-              <li>LG 홈봇 AI 로니</li>
-              <li>LG 휘센 AI 위너 2in1 18+6 + 가습기</li>
-              <li>LG 휘센 AI 쿨 2in1 18+6 + 가습기</li>
-              <li>LG 휘센 오브제 쿨 사계절 16평</li>
-              <li>LG 스타일러 AI 오브제 5벌+바지</li>
-              <li>LG 트롬 세탁기 21kg + 건조기 19kg 세트</li>
-              <li>LG 디오스 AI 노크온 냉장고 870L</li>
-              <li>LG 디오스 오브제 김치톡톡 505L</li>
-              <li>LG 트롬 AI 오브제 건조기 25kg (네이처베이지·네이처그린)</li>
-              </ul>
-              </div>
-              <p class="items-subnote"><strong>삼성 가전</strong>은 현행 S580 전자청약 목록(2026-12 확인)에는 없고, <strong>B580(신한카드 48개월 할부)</strong> 경로 목록에 포함되어 있습니다 — 삼성 Q9000 AI 스탠드에어컨 17평, 그랑데 통버블 세탁기 25kg, AI 세탁기 25kg·건조기 21kg, BESPOKE AI 냉장고 852L·902L, 김치플러스 328L, BESPOKE AI 로봇청소기 스팀 플러스, Crystal UHD TV 50인치 등. 가입 경로·시점에 따라 목록이 달라지므로 상담 시 최신 목록으로 확인해 드립니다.</p>
-              </section>
-
-              <section class="items-cat is-care" aria-label="비가전 헬스케어 뷰티 생활가전">
-              <h4><span class="cat-tag">비가전</span> 헬스케어 · 뷰티 · 생활가전 <small>비채온 EMS · 안마의자 · 뷰티 홈케어 · 로봇청소기 등</small></h4>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
-              <ul>
-              <li>비채온 EMS 바디체인지</li>
-              <li>비채온 EMS 에이플러스바디</li>
-              <li>아디다스 헬스싸이클 C-21</li>
-              </ul>
-              </div>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-double">더블 360만 원</span></p>
-              <ul>
-              <li>세라젬 파우제 M6</li>
-              <li>세라젬 웰모아 W2</li>
-              <li>브람스 더블핏 안마의자</li>
-              <li>비욘드릴렉스 오라클 z60</li>
-              <li>바디프랜드 파밀레S</li>
-              <li>스포틀러 프라임 인클라인 런닝머신</li>
-              </ul>
-              </div>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-triple">트리플 540만 원</span></p>
-              <ul>
-              <li>세라젬 안마배드 V5 (마스터 V5)</li>
-              <li>브람스 체인지 4D 안마의자</li>
-              <li>바디프랜드 뉴팔콘</li>
-              <li>바디프랜드 카릭스로보</li>
-              <li>바디프랜드 아제라로봇</li>
-              </ul>
-              </div>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
-              <ul>
-              <li>홈쎄라 플라닉프로+씬비</li>
-              <li>쿼드쎄라 티탄</li>
-              <li>쿼드쎄라 펄샷</li>
-              <li>다이슨 슈퍼소닉 뉴럴</li>
-              <li>다이슨 에어랩 i.d.</li>
-              <li>듀얼소닉 맥시멈 알파</li>
-              <li>듀얼소닉 맥시멈</li>
-              <li>듀얼소닉 이펙트</li>
-              <li>듀얼소닉 알토</li>
-              </ul>
-              </div>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-double">더블 360만 원</span></p>
-              <ul>
-              <li>홈쎄라 10만샷</li>
-              <li>듀얼소닉 프로페셔널</li>
-              </ul>
-              </div>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-triple">트리플 540만 원</span></p>
-              <ul>
-              <li>홈쎄라 10만샷+플라닉프로+씬비</li>
-              </ul>
-              </div>
-              <div class="ig is-care">
-              <p class="ig-head"><span class="sub-chip">생활가전</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
-              <ul>
-              <li>로보락 아쿠아스팀청소기 F25 ULTRA</li>
-              <li>다이슨 V12 디텍트 슬림</li>
-              <li>힘펠 욕실환풍기 휴젠트3</li>
-              <li>지엘플러스 미생물음식물처리기</li>
-              <li>쿠쿠 식기세척기 6인용</li>
-              </ul>
-              </div>
-              </section>
-
-              <p class="items-foot">※ 위 목록은 현행 전자청약 카탈로그(/29) 67종을 품목 성격에 따라 나눈 참고용 정리입니다. 이관 전 목록(/10)과 온라인 최저가 비교는 담지 않았습니다. 품목 구성·배정 금액·가입 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
-              </div>
-              </div>
     </div>
   </section>
-
-  <!-- ═════════════ 솔직한 안내 3원칙 + WHY (히어로에서 이동·압축) ═════════════ -->
-  <section class="trust-sec" id="trust" aria-labelledby="trust-title">
-    <div class="wrap">
-      <aside class="trust-band reveal" aria-labelledby="trust-title">
-        <div class="trust-head">
-          <span class="why-kicker" aria-hidden="true">먼저 말씀드립니다</span>
-          <h2 id="trust-title">솔직한 안내 3원칙</h2>
-        </div>
-        <ol class="trust-list">
-          <li><b>01</b><p><strong>가전 가격만 보면 일시불이 더 쌀 수 있습니다.</strong> 싱글 등록 가전은 온라인 최저가의 2~3배 사례가 있어요.</p></li>
-          <li><b>02</b><p><strong>200회(16년 8개월) 납입과 중도해지 손실</strong>을 먼저 말씀드립니다.</p></li>
-          <li><b>03</b><p>상담 신청만으로 가입·계약이 되지 않습니다. <strong>예·적금 상품이 아닙니다.</strong></p></li>
-        </ol>
-        <div class="maker">
-          <div class="avatar" aria-hidden="true">정</div>
-          <div>
-            <strong>만든 사람 · 정동수</strong>
-            <small>보람상조피플 성수본사 팀장 (대준팀)<br>가정용 의료기기 현장 25년 · 50대 가장</small>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- WHY: 왜 지금 미리 알아보나요? -->
-    <div class="wrap why-wrap">
-      <aside class="why-box" aria-labelledby="why-title">
-        <div class="why-head">
-          <span class="why-kicker" aria-hidden="true">WHY</span>
-          <h2 id="why-title">왜 지금 미리 알아보나요?</h2>
-        </div>
-        <ul class="why-list">
-          <li class="why-item why-life">
-            <p class="why-tag"><b>우리 집 큰일 대비</b><small>라이프</small></p>
-            <p class="why-text">웨딩·크루즈·마지막 배웅까지, 어차피 겪을 큰일을 <strong>미래에 오른 물가가 아니라 지금 가격으로 고정</strong>해 두기 위해서입니다.</p>
-            <span class="why-sub">(가입 후 언제든 가족·지인에게 증여·양수양도 가능)</span>
-          </li>
-          <li class="why-item why-save">
-            <p class="why-tag"><b>남는 소비 플랜</b><small>가전결합</small></p>
-            <p class="why-text">필요한 가전·헬스케어를 <strong>써서 사라지는 소비 대신, 200회 완납 조건을 채우면 돌려받는 소비</strong>로 남기기 위해서입니다.</p>
-          </li>
-        </ul>
-        <p class="why-fine">※ <strong>예·적금 상품이 아닙니다.</strong> 중도해지 시 상조 공제·가전 잔여 할부금 청구로 손실이 생기며, 신용 심사가 있습니다. 만기 환급은 상조 미이용·만기 완납 등 계약조건 충족 시 적용되고, 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 추가요금이 발생할 수 있습니다. 증여·양수·양도는 공식 약관 기준입니다.</p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ═════════════ PRODUCT INTRO (모바일 다이어트) ═════════════ -->
-  <section class="section products" id="products" aria-labelledby="products-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">먼저, 이런 상품입니다</p>
-        <h2 id="products-title">두 갈래 상품, 핵심만 먼저 보세요.</h2>
-        <p>이름이 낯설어도 됩니다. <strong>“이런 게 있구나”</strong> 정도로만 보고, 바로 아래 1분 진단에서 더 끌리는 쪽을 골라 주세요.</p>
-      </div>
-
-      <div class="intro-grid">
-        <article class="intro-card life reveal">
-          <span class="tag">라이프 상품 · 마이스터</span>
-          <h3>웨딩·마지막 배웅·크루즈를 <span>가입 당시 가격 그대로</span> 준비하는 상품</h3>
-          <p class="card-summary">실제로 행사를 치를 때 <strong>장례·웨딩·크루즈 중 골라 이용</strong>하고, <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 이용합니다(약관 기준).</p>
-          <p class="card-fine">※ 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 추가요금이 발생할 수 있습니다.</p>
-          <details class="fold">
-            <summary>자세히 보기 — 이용 방식·증여·추가 요금</summary>
-            <div class="fold-body">
-              <p class="plain"><b>쉽게 말하면</b>가입할 때 무엇을 쓸지 미리 정하는 게 아니라, <strong>실제로 행사를 치르고 싶을 때 장례·웨딩·크루즈 가운데 골라 이용하는 것</strong>입니다. 상품 가격이 올라도 <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 행사를 치를 수 있습니다.</p>
-              <ul>
-              <li><strong>가입할 때 미리 고르지 않습니다</strong> — <strong>장례 의전 · 웨딩 · 크루즈 가족여행</strong> 중 <strong>행사를 쓰고 싶을 때 선택</strong></li>
-              <li><strong>가입 당시 가격 고정</strong> — 물가가 올라도 <strong>가입 당시 가격만 완납</strong>하면 행사 이용 가능(약관 기준)</li>
-              <li><strong>웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다</strong> (계약 전 확인)</li>
-              <li><strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도 가능</strong>(약관 기준) — 가족·지인도 함께 활용할 수 있는 구조</li>
-              </ul>
-              <p class="intro-foot">※ 의전 내용·시점에 따라 달라질 수 있고, 웨딩·크루즈는 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다. 모든 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="intro-card appliance reveal">
-          <span class="tag">가전결합 · 싱글 / 더블 / 트리플</span>
-          <h3>필요한 가전·헬스케어는 <span>먼저 쓰고</span>, 낸 돈은 만기 채워 <span>돌려받는</span> 구조</h3>
-          <p class="card-summary">쓸 가전을 <strong>먼저 받아 쓰면서</strong> 매달 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받습니다</strong>. 구좌에 따라 싱글·더블·트리플로 나뉩니다.</p>
-          <ul class="tier-strip" aria-label="가전결합 싱글·더블·트리플 요약">
-            <li><b>싱글</b><span>총 580만 · 월 34,500원~</span></li>
-            <li><b>더블</b><span>총 1,160만 · 월 69,000원~</span></li>
-            <li><b>트리플</b><span>총 1,740만 · 월 103,500원~</span></li>
-          </ul>
-          <p class="card-fine">※ 예·적금 상품이 아니며, 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</p>
-          <details class="fold">
-            <summary>자세히 보기 — 싱글·더블·트리플 구성·유의사항</summary>
-            <div class="fold-body">
-              <p class="plain"><b>쉽게 말하면</b>쓸 가전을 <strong>먼저 받아 쓰면서</strong>, 매달 정해진 금액을 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받는</strong> 방식입니다. 구좌 수에 따라 <strong>싱글(1구좌) · 더블(2구좌) · 트리플(3구좌)</strong>로 나뉘고, 구좌가 늘수록 가전 배정과 상조 몫이 함께 늘어납니다.</p>
-              <div class="tiers" role="list" aria-label="가전결합 싱글·더블·트리플 구성">
-              <div class="tier" role="listitem">
-              <div class="tier-top">
-              <span class="tier-name">싱글 <small>1구좌</small></span>
-              <strong>총 580만 원</strong>
-              </div>
-              <p class="tier-calc"><span>가전 180만 + 상조 1구좌(400만)</span><span class="tier-month">월 34,500원~</span></p>
-              </div>
-              <div class="tier is-double" role="listitem">
-              <div class="tier-top">
-              <span class="tier-name">더블 <small>2구좌</small></span>
-              <strong>총 1,160만 원</strong>
-              </div>
-              <p class="tier-calc"><span>가전 360만 + 상조 2구좌(800만)</span><span class="tier-month">월 69,000원~</span></p>
-              </div>
-              <div class="tier is-triple" role="listitem">
-              <div class="tier-top">
-              <span class="tier-name">트리플 <small>3구좌</small></span>
-              <strong>총 1,740만 원</strong>
-              </div>
-              <p class="tier-calc"><span>가전 540만 + 상조 3구좌(1,200만)</span><span class="tier-month">월 103,500원~</span></p>
-              </div>
-              </div>
-              <p class="tier-hint">※ 1인 최대 5구좌까지 선택 가능, 제품 구성·등급에 따라 선택</p>
-              <!-- 가전(삼성·LG) vs 비가전(헬스케어·뷰티·생활가전) -->
-              <div class="cat-pair" aria-label="가전결합 취급 품목 구분">
-              <div class="cat-box is-home">
-              <span class="cat-label">가전 · 삼성 · LG</span>
-              <p>TV, 냉장고·김치냉장고, 세탁기·건조기, 에어컨, 공기청정기, 청소기·스타일러 등</p>
-              </div>
-              <div class="cat-box is-care">
-              <span class="cat-label">비가전 · 헬스케어 · 뷰티 · 생활가전</span>
-              <p><strong>비채온 EMS</strong>(바디체인지·에이플러스바디), <strong>안마의자</strong>(브람스·세라젬 파우제 등), 뷰티 홈케어, 로봇청소기 등 주력 인기 품목</p>
-              </div>
-              </div>
-              <p class="items-note">전체 67종 취급 품목은 위 ‘하루 금액별 내 거 만들기’ 아래 <a href="#picks">전체 67종 품목 펼쳐보기</a>에서 확인하실 수 있습니다.</p>
-              <ul>
-              <li>필요한 가전·헬스케어 제품을 <strong>먼저 사용</strong> — 가전(삼성·LG)은 TV·냉장고·세탁기·에어컨·공기청정기, 비가전은 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등</li>
-              <li><strong>상조 몫 포함</strong> — 싱글 1구좌(400만) · 더블 2구좌(800만) · 트리플 3구좌(1,200만), 장례·웨딩 등 가족 경조사 준비가 함께 들어 있음</li>
-              <li>200회(16년 8개월) 만기 완납 + 상조 미이용 등 <strong>약관 조건 충족 시 납입 총액 100% 환급</strong> 구조</li>
-              </ul>
-              <p class="intro-foot">※ 예·적금 상품이 아니며, 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</p>
-            </div>
-          </details>
-        </article>
-      </div>
-
-      <!-- 보험과의 차이 (핵심 요약만 노출, 항목별 비교는 접힘) -->
-      <div class="vs reveal" id="vs-insurance" role="region" aria-labelledby="vs-title">
-        <p class="vs-kicker">보험과의 차이</p>
-        <h3 id="vs-title">보험은 ‘만약의 위험’, 라이프·가전결합은 ‘꼭 겪는 큰일과 가전’을 준비합니다</h3>
-        <p class="vs-lead">보험은 아플 때·사고 날 때를 대비하는 <strong>위험 보장 비용</strong>, 라이프·가전결합은 가족이 꼭 겪는 <strong>경조사와 실물 가전 소비</strong>를 미리 준비하는 상품입니다.</p>
-        <details class="fold fold-dark">
-          <summary>자세히 보기 — 보험과 항목별 비교</summary>
-          <div class="fold-body">
-            <div class="vs-grid">
-            <div class="vs-col">
-            <span class="badge">보험</span>
-            <h4>아플 때·사고 날 때를 대비해 내는 ‘위험 보장’ 비용</h4>
-            <ul>
-            <li>아플 때·사고 날 때를 대비해 내는 <strong>위험 보장 비용</strong></li>
-            <li>대개 <strong>안 쓰면 소멸</strong></li>
-            <li><strong>가입자 중심</strong></li>
-            </ul>
-            </div>
-            <div class="vs-col hi">
-            <span class="badge">라이프 · 가전결합(상조)</span>
-            <h4>가족이 꼭 한 번은 겪는 경조사·실물 가전 소비를 미리 준비하는 상품</h4>
-            <ul>
-            <li>가족이 꼭 한 번은 겪는 <strong>경조사(웨딩·장례·크루즈)와 실물 가전 소비</strong>를 미리 준비</li>
-            <li><strong>가입 시점 가격 고정(물가 방어)</strong> · <strong>가족·지인 활용 가능</strong></li>
-            <li>만기 완납·미이용 등 <strong>약관 조건 충족 시 납입액 환급</strong></li>
-            </ul>
-            </div>
-            </div>
-          </div>
-        </details>
-        <p class="vs-note"><strong>단, 라이프·가전결합은 예·적금 상품이나 보험 상품이 아닙니다.</strong> 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다. 모든 조건·금액·환급은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
-      </div>
-
-      <div class="products-cta reveal">
-        <p>이제 더 끌리는 쪽을 골라 보실까요?</p>
-        <a class="btn btn-primary" href="#quiz">1분 진단으로 내 쪽 찾기 <span class="arr" aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ═════════════ QUIZ ═════════════ -->
   <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
     <div class="wrap quiz-shell">
       <div class="section-head reveal">
-        <p class="kicker">1분 진단</p>
+        <p class="kicker">1분 선택 가이드</p>
         <h2 id="quiz-title">우리 집 가전·준비 방식,<br>무엇이 맞을까요?</h2>
         <p>네 가지 질문에 답하면 아래 네 가지 중 하나로 결과를 알려드립니다. 점수가 높다고 무조건 가입이 아니라, <strong>맞지 않는 분께는 “지금은 일시불이 낫다”고 말씀드리기 위한 진단</strong>입니다.</p>
         <ul class="type-chips" aria-label="진단 결과 유형">
@@ -1238,7 +1217,7 @@ details.faq .faq-a strong{color:var(--ink)}
           <!-- Q1 -->
           <fieldset class="q" data-q="0" id="q0">
             <legend tabindex="-1">1. 라이프 상품과 가전결합, 어느 쪽에 더 관심이 있으신가요?</legend>
-            <p class="q-hint">바로 위 ‘상품 소개’에서 두 가지를 쉬운 말로 먼저 볼 수 있어요. 더 끌리는 쪽 하나를 골라 주세요.</p>
+            <p class="q-hint">‘소비하며 모으다’의 ‘두 갈래 상품’에서 두 가지를 쉬운 말로 먼저 볼 수 있어요. 더 끌리는 쪽 하나를 골라 주세요.</p>
             <div class="opts">
               <label class="opt">
                 <input type="radio" name="q0" value="a" data-score="2" data-kind="appliance" data-short="가전결합 (제품 먼저·만기환급)">
@@ -1406,6 +1385,272 @@ details.faq .faq-a strong{color:var(--ink)}
     </div>
   </section>
 
+
+  <!-- ═════════════ 홈 하단 · 최신 인사이트 요약 카드 (오늘의 인사이트로 연결) ═════════════ -->
+  <section class="section home-insights" id="home-insights" aria-labelledby="home-insights-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">오늘의 인사이트 · 최신</p>
+        <h2 id="home-insights-title">오늘 읽어 둘 이야기</h2>
+        <p>건강·생활·경제·문화 — 새로 올라온 이야기 세 가지를 먼저 짚어 드립니다.</p>
+      </div>
+      <div class="hi-grid">
+        <a class="hi-card reveal" href="#insight-sangol">
+          <span class="hi-tag">장례문화와 웰다잉 · 2026-12-23</span>
+          <strong>화장 후 ‘산골’ 한 마디 차이</strong>
+          <p>“산골해 주세요”만 말하면 시설 공동 산골장으로 처리될 수 있습니다. 직접 모실 땐 “봉안함(유골함)으로 수령하겠습니다.”</p>
+          <span class="hi-more">전문 보기 →</span>
+        </a>
+        <a class="hi-card reveal" href="#insight-health">
+          <span class="hi-tag">건강과 생활 · 시리즈 준비 중</span>
+          <strong>[당뇨편의점] 25년 현장 경험자의 혈당 이야기</strong>
+          <p>한국당뇨협회·대한당뇨병학회 공개 자료를 출처 삼아, 생활 속 혈당 관리 팁을 쉬운 말로 정리합니다.</p>
+          <span class="hi-more">시리즈 보기 →</span>
+        </a>
+        <a class="hi-card reveal" href="#insight-family">
+          <span class="hi-tag">가족과 삶 · 시리즈 준비 중</span>
+          <strong>K-LIFE 가족극 &amp; MUSCLE STORY</strong>
+          <p>가족 사이의 작은 장면들을 이야기로 풀어 내는 K-LIFE 가족극, 우리 몸의 근육·회복을 다루는 MUSCLE STORY를 연재할 자리입니다.</p>
+          <span class="hi-more">자리 보기 →</span>
+        </a>
+      </div>
+      <p class="hi-all"><a class="btn btn-ghost" href="#insights">오늘의 인사이트 전체 보기 <span class="arr" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="v3-zone" id="save" data-menu="save">
+  <!-- ═════════════ V3.0 메뉴 02 · 소비하며 모으다 ═════════════ -->
+  <header class="zone-head">
+    <div class="wrap zone-head-in">
+      <span class="zone-num" aria-hidden="true">02</span>
+      <div>
+        <p class="zone-kicker">MENU 02</p>
+        <h2 class="zone-title">소비하며 모으다</h2>
+        <p class="zone-sub">가전·헬스케어를 먼저 쓰고, 200회 완납·약관 조건 충족 시 만기축하금으로 돌려받는 구조. 대표 15종 비교와 계약 전 꼭 볼 점을 담았습니다.</p>
+      </div>
+    </div>
+  </header>
+  <!-- ═════════════ PRODUCT INTRO (모바일 다이어트) ═════════════ -->
+  <section class="section products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">먼저, 이런 상품입니다</p>
+        <h2 id="products-title">두 갈래 상품, 핵심만 먼저 보세요.</h2>
+        <p>이름이 낯설어도 됩니다. <strong>“이런 게 있구나”</strong> 정도로만 보고, ‘1분 선택 가이드’에서 더 끌리는 쪽을 골라 주세요.</p>
+      </div>
+
+      <div class="intro-grid">
+        <article class="intro-card life reveal">
+          <span class="tag">라이프 상품 (상조)</span>
+          <h3>웨딩·마지막 배웅·크루즈를 <span>가입 당시 가격 그대로</span> 준비하는 상품</h3>
+          <p class="card-summary">실제로 행사를 치를 때 <strong>장례·웨딩·크루즈 중 골라 이용</strong>하고, <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 이용합니다(약관 기준).</p>
+          <p class="card-fine">※ 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 추가요금이 발생할 수 있습니다.</p>
+          <details class="fold">
+            <summary>자세히 보기 — 이용 방식·증여·추가 요금</summary>
+            <div class="fold-body">
+              <p class="plain"><b>쉽게 말하면</b>가입할 때 무엇을 쓸지 미리 정하는 게 아니라, <strong>실제로 행사를 치르고 싶을 때 장례·웨딩·크루즈 가운데 골라 이용하는 것</strong>입니다. 상품 가격이 올라도 <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 행사를 치를 수 있습니다.</p>
+              <ul>
+              <li><strong>가입할 때 미리 고르지 않습니다</strong> — <strong>장례 의전 · 웨딩 · 크루즈 가족여행</strong> 중 <strong>행사를 쓰고 싶을 때 선택</strong></li>
+              <li><strong>가입 당시 가격 고정</strong> — 물가가 올라도 <strong>가입 당시 가격만 완납</strong>하면 행사 이용 가능(약관 기준)</li>
+              <li><strong>웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다</strong> (계약 전 확인)</li>
+              <li><strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도 가능</strong>(약관 기준) — 가족·지인도 함께 활용할 수 있는 구조</li>
+              </ul>
+              <p class="intro-foot">※ 의전 내용·시점에 따라 달라질 수 있고, 웨딩·크루즈는 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다. 모든 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="intro-card appliance reveal">
+          <span class="tag">가전결합 · 싱글 / 더블 / 트리플</span>
+          <h3>필요한 가전·헬스케어는 <span>먼저 쓰고</span>, 낸 돈은 만기 채워 <span>돌려받는</span> 구조</h3>
+          <p class="card-summary">쓸 가전을 <strong>먼저 받아 쓰면서</strong> 매달 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받습니다</strong>. 구좌에 따라 싱글·더블·트리플로 나뉩니다.</p>
+          <ul class="tier-strip" aria-label="가전결합 싱글·더블·트리플 요약">
+            <li><b>싱글</b><span>총 580만 · 월 34,500원~</span></li>
+            <li><b>더블</b><span>총 1,160만 · 월 69,000원~</span></li>
+            <li><b>트리플</b><span>총 1,740만 · 월 103,500원~</span></li>
+          </ul>
+          <p class="card-fine">※ 예·적금 상품이 아니며, 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</p>
+          <details class="fold">
+            <summary>자세히 보기 — 싱글·더블·트리플 구성·유의사항</summary>
+            <div class="fold-body">
+              <p class="plain"><b>쉽게 말하면</b>쓸 가전을 <strong>먼저 받아 쓰면서</strong>, 매달 정해진 금액을 납입해 <strong>만기 조건을 채우면 납입한 돈을 돌려받는</strong> 방식입니다. 구좌 수에 따라 <strong>싱글(1구좌) · 더블(2구좌) · 트리플(3구좌)</strong>로 나뉘고, 구좌가 늘수록 가전 배정과 상조 몫이 함께 늘어납니다.</p>
+              <div class="tiers" role="list" aria-label="가전결합 싱글·더블·트리플 구성">
+              <div class="tier" role="listitem">
+              <div class="tier-top">
+              <span class="tier-name">싱글 <small>1구좌</small></span>
+              <strong>총 580만 원</strong>
+              </div>
+              <p class="tier-calc"><span>가전 180만 + 상조 1구좌(400만)</span><span class="tier-month">월 34,500원~</span></p>
+              </div>
+              <div class="tier is-double" role="listitem">
+              <div class="tier-top">
+              <span class="tier-name">더블 <small>2구좌</small></span>
+              <strong>총 1,160만 원</strong>
+              </div>
+              <p class="tier-calc"><span>가전 360만 + 상조 2구좌(800만)</span><span class="tier-month">월 69,000원~</span></p>
+              </div>
+              <div class="tier is-triple" role="listitem">
+              <div class="tier-top">
+              <span class="tier-name">트리플 <small>3구좌</small></span>
+              <strong>총 1,740만 원</strong>
+              </div>
+              <p class="tier-calc"><span>가전 540만 + 상조 3구좌(1,200만)</span><span class="tier-month">월 103,500원~</span></p>
+              </div>
+              </div>
+              <p class="tier-hint">※ 1인 최대 5구좌까지 선택 가능, 제품 구성·등급에 따라 선택</p>
+              <!-- 가전(삼성·LG) vs 비가전(헬스케어·뷰티·생활가전) -->
+              <div class="cat-pair" aria-label="가전결합 취급 품목 구분">
+              <div class="cat-box is-home">
+              <span class="cat-label">가전 · 삼성 · LG</span>
+              <p>TV, 냉장고·김치냉장고, 세탁기·건조기, 에어컨, 공기청정기, 청소기·스타일러 등</p>
+              </div>
+              <div class="cat-box is-care">
+              <span class="cat-label">비가전 · 헬스케어 · 뷰티 · 생활가전</span>
+              <p><strong>비채온 EMS</strong>(바디체인지·에이플러스바디), <strong>안마의자</strong>(브람스·세라젬 파우제 등), 뷰티 홈케어, 로봇청소기 등 주력 인기 품목</p>
+              </div>
+              </div>
+              <p class="items-note">전체 67종 취급 품목은 아래 <a href="#save-catalog">‘전체 67종 품목과, 앞으로의 확장 자리’</a>에서 확인하실 수 있습니다.</p>
+              <ul>
+              <li>필요한 가전·헬스케어 제품을 <strong>먼저 사용</strong> — 가전(삼성·LG)은 TV·냉장고·세탁기·에어컨·공기청정기, 비가전은 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등</li>
+              <li><strong>상조 몫 포함</strong> — 싱글 1구좌(400만) · 더블 2구좌(800만) · 트리플 3구좌(1,200만), 장례·웨딩 등 가족 경조사 준비가 함께 들어 있음</li>
+              <li>200회(16년 8개월) 만기 완납 + 상조 미이용 등 <strong>약관 조건 충족 시 납입 총액 100% 환급</strong> 구조</li>
+              </ul>
+              <p class="intro-foot">※ 예·적금 상품이 아니며, 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <!-- 보험과의 차이 (핵심 요약만 노출, 항목별 비교는 접힘) -->
+      <div class="vs reveal" id="vs-insurance" role="region" aria-labelledby="vs-title">
+        <p class="vs-kicker">보험과의 차이</p>
+        <h3 id="vs-title">보험은 ‘만약의 위험’, 라이프·가전결합은 ‘꼭 겪는 큰일과 가전’을 준비합니다</h3>
+        <p class="vs-lead">보험은 아플 때·사고 날 때를 대비하는 <strong>위험 보장 비용</strong>, 라이프·가전결합은 가족이 꼭 겪는 <strong>경조사와 실물 가전 소비</strong>를 미리 준비하는 상품입니다.</p>
+        <details class="fold fold-dark">
+          <summary>자세히 보기 — 보험과 항목별 비교</summary>
+          <div class="fold-body">
+            <div class="vs-grid">
+            <div class="vs-col">
+            <span class="badge">보험</span>
+            <h4>아플 때·사고 날 때를 대비해 내는 ‘위험 보장’ 비용</h4>
+            <ul>
+            <li>아플 때·사고 날 때를 대비해 내는 <strong>위험 보장 비용</strong></li>
+            <li>대개 <strong>안 쓰면 소멸</strong></li>
+            <li><strong>가입자 중심</strong></li>
+            </ul>
+            </div>
+            <div class="vs-col hi">
+            <span class="badge">라이프 · 가전결합(상조)</span>
+            <h4>가족이 꼭 한 번은 겪는 경조사·실물 가전 소비를 미리 준비하는 상품</h4>
+            <ul>
+            <li>가족이 꼭 한 번은 겪는 <strong>경조사(웨딩·장례·크루즈)와 실물 가전 소비</strong>를 미리 준비</li>
+            <li><strong>가입 시점 가격 고정(물가 방어)</strong> · <strong>가족·지인 활용 가능</strong></li>
+            <li>만기 완납·미이용 등 <strong>약관 조건 충족 시 납입액 환급</strong></li>
+            </ul>
+            </div>
+            </div>
+          </div>
+        </details>
+        <p class="vs-note"><strong>단, 라이프·가전결합은 예·적금 상품이나 보험 상품이 아닙니다.</strong> 중도해지 시 상조 공제 + 가전 잔여 할부금 청구로 손실이 발생합니다. 모든 조건·금액·환급은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
+      </div>
+
+      <div class="products-cta reveal">
+        <p>이제 더 끌리는 쪽을 골라 보실까요?</p>
+        <a class="btn btn-primary" href="#quiz">1분 선택 가이드로 내 쪽 찾기 <span class="arr" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═════════════ 대표 15종 비교관 (기존 3카드의 대표 품목 15종 · 텍스트 카드형) ═════════════ -->
+  <section class="section rep-sec" id="compare-15" aria-labelledby="rep15-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">대표 15종 비교관</p>
+        <h2 id="rep15-title">구좌별 대표 15종,<br>한눈에 나란히</h2>
+        <p>각 구좌의 가전 배정 금액 기준 대표 품목 5종씩, 모두 15종입니다. 제품 사진은 본사 사용 허가 확인 전이라 텍스트 카드로만 정리했습니다.</p>
+      </div>
+      <div class="rep-grid reveal">
+        <div class="rep-col is-single">
+          <p class="rep-head"><span>싱글 · 1구좌</span><strong>가전 180만 원 기준</strong></p>
+          <ul>
+          <li>비채온 EMS 바디체인지</li>
+          <li>듀얼소닉 맥시멈</li>
+          <li>홈쎄라 플라닉프로+씬비</li>
+          <li>LG 코드제로 A7 Core 무선청소기</li>
+          <li>LG 통돌이 세탁기 18kg</li>
+          </ul>
+        </div>
+        <div class="rep-col is-double">
+          <p class="rep-head"><span>더블 · 2구좌</span><strong>가전 360만 원 기준</strong></p>
+          <ul>
+          <li>세라젬 파우제 M6</li>
+          <li>브람스 더블핏 안마의자</li>
+          <li>LG QNED AI TV 75</li>
+          <li>LG 스타일러 오브제컬렉션 3벌</li>
+          <li>LG 스탠바이미 2</li>
+          </ul>
+        </div>
+        <div class="rep-col is-triple">
+          <p class="rep-head"><span>트리플 · 3구좌</span><strong>가전 540만 원 기준</strong></p>
+          <ul>
+          <li>세라젬 안마배드 V5 (마스터 V5)</li>
+          <li>LG 트롬 세탁기 21kg+건조기 19kg 세트</li>
+          <li>LG 디오스 AI 노크온 냉장고 870L</li>
+          <li>LG 휘센 AI 2in1 18+6 (위너·쿨)</li>
+          <li>LG QNED AI TV 85</li>
+          </ul>
+        </div>
+      </div>
+      <p class="picks-fine">※ 표시 품목은 해당 구좌의 가전 배정 금액 기준 대표 품목이며, 색상·모델·공급 상황에 따라 달라질 수 있습니다. 1인 최대 5구좌까지 선택할 수 있습니다. 전체 67종 품목은 아래 ‘전체 67종 품목과, 앞으로의 확장 자리’에서 펼쳐 볼 수 있습니다.</p>
+    </div>
+  </section>
+  <!-- ═════════════ 솔직한 안내 3원칙 + WHY (히어로에서 이동·압축) ═════════════ -->
+  <section class="trust-sec" id="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <aside class="trust-band reveal" aria-labelledby="trust-title">
+        <div class="trust-head">
+          <span class="why-kicker" aria-hidden="true">먼저 말씀드립니다</span>
+          <h2 id="trust-title">솔직한 안내 3원칙</h2>
+        </div>
+        <ol class="trust-list">
+          <li><b>01</b><p><strong>가전 가격만 보면 일시불이 더 쌀 수 있습니다.</strong> 싱글 등록 가전은 온라인 최저가의 2~3배 사례가 있어요.</p></li>
+          <li><b>02</b><p><strong>200회(16년 8개월) 납입과 중도해지 손실</strong>을 먼저 말씀드립니다.</p></li>
+          <li><b>03</b><p>상담 신청만으로 가입·계약이 되지 않습니다. <strong>예·적금 상품이 아닙니다.</strong></p></li>
+        </ol>
+        <div class="maker">
+          <div class="avatar" aria-hidden="true">정</div>
+          <div>
+            <strong>만든 사람 · 정동수</strong>
+            <small>보람상조피플 성수본사 팀장 (대준팀)<br>가정용 의료기기 현장 25년 · 50대 가장</small>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- WHY: 왜 지금 미리 알아보나요? -->
+    <div class="wrap why-wrap">
+      <aside class="why-box" aria-labelledby="why-title">
+        <div class="why-head">
+          <span class="why-kicker" aria-hidden="true">WHY</span>
+          <h2 id="why-title">왜 지금 미리 알아보나요?</h2>
+        </div>
+        <ul class="why-list">
+          <li class="why-item why-life">
+            <p class="why-tag"><b>우리 집 큰일 대비</b><small>라이프</small></p>
+            <p class="why-text">웨딩·크루즈·마지막 배웅까지, 어차피 겪을 큰일을 <strong>미래에 오른 물가가 아니라 지금 가격으로 고정</strong>해 두기 위해서입니다.</p>
+            <span class="why-sub">(가입 후 언제든 가족·지인에게 증여·양수양도 가능)</span>
+          </li>
+          <li class="why-item why-save">
+            <p class="why-tag"><b>남는 소비 플랜</b><small>가전결합</small></p>
+            <p class="why-text">필요한 가전·헬스케어를 <strong>써서 사라지는 소비 대신, 200회 완납 조건을 채우면 돌려받는 소비</strong>로 남기기 위해서입니다.</p>
+          </li>
+        </ul>
+        <p class="why-fine">※ <strong>예·적금 상품이 아닙니다.</strong> 중도해지 시 상조 공제·가전 잔여 할부금 청구로 손실이 생기며, 신용 심사가 있습니다. 만기 환급은 상조 미이용·만기 완납 등 계약조건 충족 시 적용되고, 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 추가요금이 발생할 수 있습니다. 증여·양수·양도는 공식 약관 기준입니다.</p>
+      </aside>
+    </div>
+  </section>
+
   <!-- ═════════════ COMPARISON ═════════════ -->
   <section class="section compare" id="compare" aria-labelledby="compare-title">
     <div class="wrap">
@@ -1537,53 +1782,19 @@ details.faq .faq-a strong{color:var(--ink)}
     </div>
   </section>
 
-  <!-- ═════════════ TRACKS ═════════════ -->
-  <section class="section tracks" id="tracks" aria-labelledby="tracks-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">두 갈래 상품</p>
-        <h2 id="tracks-title">목적이 다르면<br>상품도 달라야 합니다</h2>
-        <p>장례·의전 준비와 가전 교체·목돈 준비는 섞지 않고 안내합니다. 아래 두 갈래 중 어디에 해당하는지부터 확인하세요.</p>
-      </div>
-      <div class="track-grid">
-        <article class="track reveal">
-          <span class="tag">가전결합 · 소비하며 모으다</span>
-          <h3>가전결합 S580</h3>
-          <p class="sub">제품 선지급 + 상조 준비 + 만기 환급 구조</p>
-          <p>대표 상품 S580 싱글(1구좌)은 <strong>제품 180만 원 + 상조 400만 원 = 580만 원</strong>. 월 34,500원 × 160회 + 7,000원 × 40회, 총 200회(16년 8개월) 납입입니다. 상조 서비스를 이용하지 않고 만기까지 완납하는 등 계약조건을 충족하면 만기축하금을 포함해 납입 총액 100%를 환급하는 구조입니다.</p>
-          <ul>
-            <li>등록 제품: 가전(삼성·LG — TV·냉장고·김치냉장고·세탁기·건조기·에어컨·공기청정기·청소기·스타일러 등), 비가전(헬스케어·뷰티·생활가전 — 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등)</li>
-            <li>구좌 구분(1구좌 = 가전 1대 + 상조 1구좌): 싱글 1구좌(580만 원) · 더블 2구좌(1,160만 원) · 트리플 3구좌(1,740만 원) … 1인 최대 5구좌</li>
-            <li>가입 경로: S580(일반) · B580(신한카드 48개월 할부) · BS-ON(LG헬로비전 협업) — 조건은 경로·시점에 따라 다름</li>
-            <li>이런 분께: 가전·헬스케어를 먼저 쓰면서 만기 환급과 가족 상조·전환 준비까지 챙기고 싶은 분</li>
-          </ul>
-          <p class="foot">※ 중도해지 시 상조 공제 + 가전 잔여 할부금 청구 손실. 신용 심사 있음 · 카드 할인 없음 · 예·적금 아님. 공식 약관 기준.</p>
-        </article>
-
-        <article class="track life reveal">
-          <span class="tag">라이프 · 나의 마지막 선택</span>
-          <h3>라이프 상품 마이스터</h3>
-          <p class="sub">장례·의전을 실제로 이용할 목적의 사전 준비 · 종류는 행사 시점에 선택</p>
-          <p>장례·웨딩·크루즈 같은 경조사를 미리 준비하는 상품입니다. <strong>가입할 때 장례·웨딩·크루즈를 미리 고르는 게 아니라, 실제로 행사를 치르고 싶을 때 선택</strong>합니다. 상품 가격이 올라도 <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 행사를 이용합니다. <strong>마이스터 499(마이스터 35)</strong>는 월 35,000원 × 142회 + 20,000원 구조, <strong>마이스터 599(마이스터 40)</strong>, <strong>마이스터 699(마이스터 45)</strong>가 있습니다. 그리고 <strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도가 가능</strong>합니다(공식 약관 기준).</p>
-          <ul>
-            <li>장례 의전 구성, 웨딩·크루즈·여행 등 전환 서비스, 기존 상조와의 조건 비교 상담 가능</li>
-            <li>가입 당시 가격 고정 — 상품 가격이 올라도 가입 당시 가격만 완납하고 행사(약관 기준)</li>
-            <li><strong>단, 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다</strong></li>
-            <li><strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도 가능</strong> — 가입자 외 가족·지인도 사용 가능한 구조(공식 약관 기준)</li>
-            <li>이런 분께: 장례·웨딩·크루즈를 ‘실제로 이용할 목적’으로 미리 준비하려는 분</li>
-          </ul>
-          <p class="foot">※ 장례·웨딩·크루즈는 의전 내용과 시점에 따라 달라질 수 있고, 웨딩·크루즈는 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다. 모든 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ═════════════ FAQ ═════════════ -->
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">자주 묻는 질문</p>
         <h2 id="faq-title">상담 전에 많이 묻는 것들</h2>
+      </div>
+      <!-- 60개월 후 해지하면? 표준 안내 (2026-12-23 확정 스크립트 · 금지어 회피: 납입/포함 표기) -->
+      <div class="callout-60 reveal" id="faq-60">
+        <p class="c60-tag">자주 묻는 질문 · 표준 안내</p>
+        <h3>“60개월 후 해지하면 어떻게 되나요?”</h3>
+        <p>그렇게 해지하면 회사도 고객님도 이득이 없습니다. <strong>60개월이 지나면 제품은 고객님 것이 되고</strong>, 그다음부터는 월 납입금이 전액 상조 부금으로 이어집니다. 이미 내신 가전 비용(싱글 기준 180만 원)도 해지하지 않고 <strong>만기(200회 완납·행사 미이용)</strong>까지 유지하시면, 상조 납입금 400만 원과 합쳐 <strong>총 580만 원 만기축하금</strong> 조건이 생깁니다.</p>
+        <p class="c60-fine">※ 싱글 공식 납입표: 1~160회 월 34,500원 + 161~200회 월 7,000원 = 총 580만 원. 60개월 내 중도해지 시 남은 가전 비용·위약금이 발생할 수 있고, 60개월 이후 해지 시에도 상조 부금은 공제 기준이 적용되어 납입금 전액이 환급되지 않습니다.</p>
       </div>
       <div class="faq-list reveal">
         <details class="faq">
@@ -1616,7 +1827,7 @@ details.faq .faq-a strong{color:var(--ink)}
         </details>
         <details class="faq">
           <summary>어떤 제품을 고를 수 있나요?</summary>
-          <div class="faq-a">가전(삼성·LG: TV·냉장고·김치냉장고·세탁기·건조기·에어컨·공기청정기·청소기·스타일러 등)과 비가전(헬스케어·뷰티·생활가전: 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등) 등록 상품 중에서 고르실 수 있습니다. 실제 취급 품목 목록은 위 ‘하루 금액별 내 거 만들기’ 아래 ‘전체 67종 품목 펼쳐보기’에서 확인하실 수 있습니다. 제공 가능한 모델과 색상은 등록상품 및 공급 상황에 따라 달라집니다.</div>
+          <div class="faq-a">가전(삼성·LG: TV·냉장고·김치냉장고·세탁기·건조기·에어컨·공기청정기·청소기·스타일러 등)과 비가전(헬스케어·뷰티·생활가전: 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등) 등록 상품 중에서 고르실 수 있습니다. 실제 취급 품목 목록은 아래 ‘전체 67종 품목과, 앞으로의 확장 자리’에서 확인하실 수 있습니다. 제공 가능한 모델과 색상은 등록상품 및 공급 상황에 따라 달라집니다.</div>
         </details>
         <details class="faq">
           <summary>상담 신청하면 바로 가입되나요?</summary>
@@ -1626,12 +1837,477 @@ details.faq .faq-a strong{color:var(--ink)}
     </div>
   </section>
 
+  <!-- ═════════════ TRACKS ═════════════ -->
+  <section class="section tracks" id="tracks" aria-labelledby="tracks-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">가전결합 S580</p>
+        <h2 id="tracks-title">가전·헬스케어를 먼저 쓰고<br>만기 조건을 채우는 구조</h2>
+        <p>가전 교체·목돈 준비는 이 ‘소비하며 모으다’에서, 장례·의전 준비는 <a href="#last">‘나의 마지막 선택’</a>에서 따로 안내합니다.</p>
+      </div>
+      <div class="track-grid">
+        <article class="track reveal">
+          <span class="tag">가전결합 · 소비하며 모으다</span>
+          <h3>가전결합 S580</h3>
+          <p class="sub">제품 선지급 + 상조 준비 + 만기 환급 구조</p>
+          <p>대표 상품 S580 싱글(1구좌)은 <strong>제품 180만 원 + 상조 400만 원 = 580만 원</strong>. 월 34,500원 × 160회 + 7,000원 × 40회, 총 200회(16년 8개월) 납입입니다. 상조 서비스를 이용하지 않고 만기까지 완납하는 등 계약조건을 충족하면 만기축하금을 포함해 납입 총액 100%를 환급하는 구조입니다.</p>
+          <ul>
+            <li>등록 제품: 가전(삼성·LG — TV·냉장고·김치냉장고·세탁기·건조기·에어컨·공기청정기·청소기·스타일러 등), 비가전(헬스케어·뷰티·생활가전 — 비채온 EMS·안마의자·뷰티 홈케어·로봇청소기 등)</li>
+            <li>구좌 구분(1구좌 = 가전 1대 + 상조 1구좌): 싱글 1구좌(580만 원) · 더블 2구좌(1,160만 원) · 트리플 3구좌(1,740만 원) … 1인 최대 5구좌</li>
+            <li>가입 경로: S580(일반) · B580(신한카드 48개월 할부) · BS-ON(LG헬로비전 협업) — 조건은 경로·시점에 따라 다름</li>
+            <li>이런 분께: 가전·헬스케어를 먼저 쓰면서 만기 환급과 가족 상조·전환 준비까지 챙기고 싶은 분</li>
+          </ul>
+          <p class="foot">※ 중도해지 시 상조 공제 + 가전 잔여 할부금 청구 손실. 신용 심사 있음 · 카드 할인 없음 · 예·적금 아님. 공식 약관 기준.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 전체 67종 품목 + 향후 확장 자리 ═════════════ -->
+  <section class="section catalog" id="save-catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">전체 품목 카탈로그</p>
+        <h2 id="catalog-title">전체 67종 품목과,<br>앞으로의 확장 자리</h2>
+        <p>대표 15종은 위 ‘대표 15종 비교관’에서 보셨습니다. 여기서는 현행 전자청약 카탈로그 67종 품목명을 모두 펼쳐 볼 수 있습니다.</p>
+      </div>
+<div class="items-acc" id="itemsAcc">
+              <button type="button" class="items-toggle" id="itemsToggle" aria-expanded="false" aria-controls="itemsPanel">
+              <span class="it-text">
+              <span class="it-label">전체 67종 품목 펼쳐보기</span>
+              <span class="it-sub">현행 카탈로그 67종 · 싱글 180 / 더블 360 / 트리플 540만 원 기준</span>
+              </span>
+              <span class="it-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="items-panel" id="itemsPanel" hidden>
+              <p class="items-note">현행 전자청약 카탈로그(2026-12 확인 · 67종) 기준 품목명입니다. 동일 모델의 색상·설치형(스탠드·벽걸이)은 한 줄로 묶어 표기했습니다. 품목·모델은 시점과 공급 상황에 따라 바뀔 수 있어 계약 전 전자청약 화면의 최신 목록으로 확인합니다. 금액은 가전 배정 기준(싱글 180만 · 더블 360만 · 트리플 540만 원)이며, 상조 몫(1구좌 400만 원)은 별도입니다.</p>
+
+              <section class="items-cat is-home" aria-label="가전 삼성 LG">
+              <h4><span class="cat-tag">가전</span> 삼성 · LG <small>TV · 냉장고·김치냉장고 · 세탁기·건조기 · 에어컨 · 공기청정기 · 청소기·스타일러</small></h4>
+              <div class="ig">
+              <p class="ig-head"><span class="ig-tier t-single">싱글 180만 원</span> LG</p>
+              <ul>
+              <li>LG 코드제로 A7 Core 무선청소기</li>
+              <li>LG 휘센 벽걸이 에어컨 6.8평</li>
+              <li>LG 통돌이 세탁기 18kg</li>
+              <li>LG 꼬망스 플러스 세탁기 8kg</li>
+              <li>LG 퓨리케어 360 플러스 공기청정기 18평+무빙휠</li>
+              </ul>
+              </div>
+              <div class="ig">
+              <p class="ig-head"><span class="ig-tier t-double">더블 360만 원</span> LG</p>
+              <ul>
+              <li>LG QNED AI TV 75 (스탠드·벽걸이)</li>
+              <li>LG 코드제로 A9 흡입+스팀 물걸레 (AI958WA)</li>
+              <li>LG 휘센 에어컨 — 사계절 벽걸이 13평 · AI 위너 18평 · AI 쿨 18평 · 벽걸이 13평</li>
+              <li>LG 디오스 식기세척기 빌트인 14인용</li>
+              <li>LG 스타일러 오브제컬렉션 3벌</li>
+              <li>LG 트롬 세탁기 24kg (네이처그린·네이처베이지·스페이스블랙)</li>
+              <li>LG 디오스 AI 오브제 냉장고 832L</li>
+              <li>LG 디오스 김치톡톡 327L</li>
+              <li>LG 퓨리케어 AI M5 공기청정기 19평 (네이처그린·카밍베이지)</li>
+              <li>LG 트롬 오브제 건조기 19kg (네이처베이지·네이처그린)</li>
+              <li>LG 스탠바이미 2</li>
+              </ul>
+              </div>
+              <div class="ig">
+              <p class="ig-head"><span class="ig-tier t-triple">트리플 540만 원</span> LG</p>
+              <ul>
+              <li>LG QNED AI TV 85 (스탠드·벽걸이)</li>
+              <li>LG 홈봇 AI 로니</li>
+              <li>LG 휘센 AI 위너 2in1 18+6 + 가습기</li>
+              <li>LG 휘센 AI 쿨 2in1 18+6 + 가습기</li>
+              <li>LG 휘센 오브제 쿨 사계절 16평</li>
+              <li>LG 스타일러 AI 오브제 5벌+바지</li>
+              <li>LG 트롬 세탁기 21kg + 건조기 19kg 세트</li>
+              <li>LG 디오스 AI 노크온 냉장고 870L</li>
+              <li>LG 디오스 오브제 김치톡톡 505L</li>
+              <li>LG 트롬 AI 오브제 건조기 25kg (네이처베이지·네이처그린)</li>
+              </ul>
+              </div>
+              <p class="items-subnote"><strong>삼성 가전</strong>은 현행 S580 전자청약 목록(2026-12 확인)에는 없고, <strong>B580(신한카드 48개월 할부)</strong> 경로 목록에 포함되어 있습니다 — 삼성 Q9000 AI 스탠드에어컨 17평, 그랑데 통버블 세탁기 25kg, AI 세탁기 25kg·건조기 21kg, BESPOKE AI 냉장고 852L·902L, 김치플러스 328L, BESPOKE AI 로봇청소기 스팀 플러스, Crystal UHD TV 50인치 등. 가입 경로·시점에 따라 목록이 달라지므로 상담 시 최신 목록으로 확인해 드립니다.</p>
+              </section>
+
+              <section class="items-cat is-care" aria-label="비가전 헬스케어 뷰티 생활가전">
+              <h4><span class="cat-tag">비가전</span> 헬스케어 · 뷰티 · 생활가전 <small>비채온 EMS · 안마의자 · 뷰티 홈케어 · 로봇청소기 등</small></h4>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
+              <ul>
+              <li>비채온 EMS 바디체인지</li>
+              <li>비채온 EMS 에이플러스바디</li>
+              <li>아디다스 헬스싸이클 C-21</li>
+              </ul>
+              </div>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-double">더블 360만 원</span></p>
+              <ul>
+              <li>세라젬 파우제 M6</li>
+              <li>세라젬 웰모아 W2</li>
+              <li>브람스 더블핏 안마의자</li>
+              <li>비욘드릴렉스 오라클 z60</li>
+              <li>바디프랜드 파밀레S</li>
+              <li>스포틀러 프라임 인클라인 런닝머신</li>
+              </ul>
+              </div>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">헬스케어</span> <span class="ig-tier t-triple">트리플 540만 원</span></p>
+              <ul>
+              <li>세라젬 안마배드 V5 (마스터 V5)</li>
+              <li>브람스 체인지 4D 안마의자</li>
+              <li>바디프랜드 뉴팔콘</li>
+              <li>바디프랜드 카릭스로보</li>
+              <li>바디프랜드 아제라로봇</li>
+              </ul>
+              </div>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
+              <ul>
+              <li>홈쎄라 플라닉프로+씬비</li>
+              <li>쿼드쎄라 티탄</li>
+              <li>쿼드쎄라 펄샷</li>
+              <li>다이슨 슈퍼소닉 뉴럴</li>
+              <li>다이슨 에어랩 i.d.</li>
+              <li>듀얼소닉 맥시멈 알파</li>
+              <li>듀얼소닉 맥시멈</li>
+              <li>듀얼소닉 이펙트</li>
+              <li>듀얼소닉 알토</li>
+              </ul>
+              </div>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-double">더블 360만 원</span></p>
+              <ul>
+              <li>홈쎄라 10만샷</li>
+              <li>듀얼소닉 프로페셔널</li>
+              </ul>
+              </div>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">뷰티</span> <span class="ig-tier t-triple">트리플 540만 원</span></p>
+              <ul>
+              <li>홈쎄라 10만샷+플라닉프로+씬비</li>
+              </ul>
+              </div>
+              <div class="ig is-care">
+              <p class="ig-head"><span class="sub-chip">생활가전</span> <span class="ig-tier t-single">싱글 180만 원</span></p>
+              <ul>
+              <li>로보락 아쿠아스팀청소기 F25 ULTRA</li>
+              <li>다이슨 V12 디텍트 슬림</li>
+              <li>힘펠 욕실환풍기 휴젠트3</li>
+              <li>지엘플러스 미생물음식물처리기</li>
+              <li>쿠쿠 식기세척기 6인용</li>
+              </ul>
+              </div>
+              </section>
+
+              <p class="items-foot">※ 위 목록은 현행 전자청약 카탈로그(/29) 67종을 품목 성격에 따라 나눈 참고용 정리입니다. 이관 전 목록(/10)과 온라인 최저가 비교는 담지 않았습니다. 품목 구성·배정 금액·가입 조건은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
+              </div>
+              </div>
+      <div class="expand-slot reveal" id="expand-67">
+        <p class="slot-tag">향후 확장 자리 · 준비 중</p>
+        <h3>67종 전체를 제품별 비교 카드로</h3>
+        <p>지금은 품목명 목록(위 펼쳐보기)까지입니다. 다음 단계에서 67종 전체를 <strong>제품별 비용·계약조건 비교 카드</strong>로 넓힐 자리입니다. 제품 사진·시세는 본사 사용 허가와 공식 자료 확인 후에만 반영하며, 그 전까지는 텍스트·카드형으로만 안내합니다.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="v3-zone" id="last" data-menu="last">
+  <!-- ═════════════ V3.0 메뉴 03 · 나의 마지막 선택 ═════════════ -->
+  <header class="zone-head">
+    <div class="wrap zone-head-in">
+      <span class="zone-num" aria-hidden="true">03</span>
+      <div>
+        <p class="zone-kicker">MENU 03</p>
+        <h2 class="zone-title">나의 마지막 선택</h2>
+        <p class="zone-sub">상조의 본질과 마지막 배웅의 예절 — 서로 상(相), 산골 한 마디 차이, 조문 꿀물, 차별 없는 의전.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section last-sec" id="last-story" aria-labelledby="last-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">마지막 배웅의 예절</p>
+        <h2 id="last-title">인생의 마지막은<br>가장 아름답고 영예로워야 합니다.</h2>
+        <p>그래야 내 인생 전체가 헛되지 않은 것이 됩니다. 남은 가족이 경황없는 그날, 미리 알아 두면 덜 흔들리는 이야기 네 가지를 담았습니다.</p>
+      </div>
+
+      <div class="last-grid">
+        <article class="last-card reveal">
+          <span class="last-num" aria-hidden="true">01</span>
+          <p class="last-tag">상조의 본질</p>
+          <h3>‘잃을 상(喪)’이 아니라 ‘서로 상(相)’입니다</h3>
+          <p>흔히 상조를 ‘잃을 상(喪) 도울 조(助)’로 알고 장례 때만 떠올립니다. 하지만 상조의 원래 뜻은 <strong>‘서로 상(相) 도울 조(助)’</strong> — 기업과 고객이 생애의 큰 행사(웨딩·크루즈·장례)를 <strong>미리 함께 준비하는 구조</strong>입니다.</p>
+          <p>무엇을 서로 돕는지, 왜 오래 납입하는지, 왜 제품이 비싸 보이는지 솔직하게 하나씩 알아 가는 것이 『오늘도 준비.』가 시작한 자리입니다.</p>
+        </article>
+
+        <article class="last-card reveal">
+          <span class="last-num" aria-hidden="true">02</span>
+          <p class="last-tag">꼭 알아 둘 한 마디</p>
+          <h3>‘산골’ 한 마디 차이</h3>
+          <p><strong>산골(散骨)</strong>은 화장한 유골을 자연(선산·강 등)에 뿌려 모시는 것을 뜻합니다. 그런데 화장장에서 무심코 <strong>“산골해 주세요”</strong>라고만 말씀하시면, 직원이 ‘직접 가져가 뿌리신다’가 아니라 <strong>시설 안 공동 산골장(합동 처리)</strong>으로 이해할 수 있습니다.</p>
+          <p>합동 처리가 되면 유골은 다시 찾을 수 없습니다. 선산이나 원하시는 곳에 직접 모실 계획이라면, 화장장에서 꼭 이렇게 정확히 말씀해 주세요. <strong>“봉안함(유골함)으로 수령하겠습니다.”</strong></p>
+          <p class="last-link"><a href="#insight-sangol">전문 카드로 읽기 →</a></p>
+        </article>
+
+        <article class="last-card reveal">
+          <span class="last-num" aria-hidden="true">03</span>
+          <p class="last-tag">조문 예절</p>
+          <h3>유족에겐 커피 말고 ‘꿀물’ 한 잔</h3>
+          <p>장례 첫날부터 유족은 자리 한 번 일어서기 어려울 만큼 긴 시간을 보냅니다. 커피 대신 <strong>꿀물 한 잔</strong>을 건네는 것이 우리 조문 예절입니다. 긴장과 슬픔으로 기운이 가라앉기 쉬운 유족에게 잠시 힘을 주는 배려입니다.</p>
+          <ul class="last-mini">
+            <li>첫날과 밤 10시 이후의 조문은 피합니다.</li>
+            <li>“피곤하죠?” “호상이네요”보다 <strong>“삼가 고인의 명복을 빕니다.”</strong></li>
+            <li>말로 표현하기 어려울 때는 <strong>“마음이 너무 애통합니다”</strong> — 이 한 마디면 충분합니다.</li>
+          </ul>
+        </article>
+
+        <article class="last-card reveal">
+          <span class="last-num" aria-hidden="true">04</span>
+          <p class="last-tag">보람의 의전성</p>
+          <h3>차별 없는 의전 — 부자나 가난한 사람이나</h3>
+          <p>부자나 가난한 사람이나 <strong>의전은 똑같이 합니다.</strong> 고인을 모시는 고귀한 정신으로 <strong>후회 없이 배웅해 드리는 것</strong> — 그것이 보람이 말하는 <strong>의전성(차별 없는 의전)</strong>입니다.</p>
+          <p>가격을 가장 낮게 부르는 경쟁보다, 마지막 배웅의 품격을 지키는 일이 먼저라고 생각합니다.</p>
+        </article>
+      </div>
+
+      <div class="last-insurance-line reveal" id="last-fund-note">
+        <p><strong>상조보험 vs 상조부금</strong> — 보람상조피플의 상품은 할부거래법상 <strong>선불식 할부거래업(상조부금)</strong>에 따른 계약이며, 일반 <strong>보험 상품과는 다릅니다.</strong></p>
+      </div>
+
+      <!-- 라이프 상품 (기존 track life 카드 재구성 · 모델명·미확인 금액 없이) -->
+      <article class="track life reveal last-life-track" id="life-product">
+        <span class="tag">라이프 · 나의 마지막 선택</span>
+        <h3>장례·웨딩·크루즈, 행사 때 고르고 가입 당시 가격으로</h3>
+        <p class="sub">장례·의전을 실제로 이용할 목적의 사전 준비 · 종류는 행사 시점에 선택</p>
+        <p>장례·웨딩·크루즈 같은 경조사를 미리 준비하는 상품입니다. <strong>가입할 때 미리 고르는 게 아니라, 실제로 행사를 치르고 싶을 때 선택</strong>합니다. 상품 가격이 올라도 <strong>가입 당시 가격만 완납하면</strong> 그 가격으로 행사를 이용합니다(약관 기준). <strong>가입 후 언제든 가족·지인에게 증여 및 양수·양도</strong>가 가능합니다(공식 약관 기준).</p>
+        <ul>
+          <li>장례 의전 구성, 웨딩·크루즈·여행 등 전환 서비스, 기존 상조와의 조건 비교 상담 가능</li>
+          <li>가입 당시 가격 고정 — 상품 가격이 올라도 가입 당시 가격만 완납하고 행사(약관 기준)</li>
+          <li><strong>단, 웨딩·크루즈 이용 시 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다</strong></li>
+          <li>이런 분께: 장례·웨딩·크루즈를 ‘실제로 이용할 목적’으로 미리 준비하려는 분</li>
+        </ul>
+        <p class="foot">※ 장례·웨딩·크루즈는 의전 내용과 시점에 따라 달라질 수 있고, 웨딩·크루즈는 유류세·성수기 할증 등 약관 외 현실적인 추가 요금이 발생할 수 있습니다. 모든 조건·금액은 보람상조피플 공식 약관과 계약서 기준입니다.</p>
+      </article>
+
+      <div class="last-cta reveal">
+        <a class="btn btn-primary" href="#quiz">1분 선택 가이드로 가족 준비 확인하기 <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#consult-customer">상담으로 물어보기</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="v3-zone" id="insights" data-menu="insights">
+  <!-- ═════════════ V3.0 메뉴 04 · 오늘의 인사이트 (4대 카테고리 허브) ═════════════ -->
+  <header class="zone-head">
+    <div class="wrap zone-head-in">
+      <span class="zone-num" aria-hidden="true">04</span>
+      <div>
+        <p class="zone-kicker">MENU 04</p>
+        <h2 class="zone-title">오늘의 인사이트</h2>
+        <p class="zone-sub">가족과 삶 · 건강과 생활 · 장례문화와 웰다잉 · 소비와 경제 — 궁금할 때 편하게 읽어 보세요. 출처가 분명한 것만, 현장에서 겪은 이야기만 담습니다.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section insights-sec" id="insights-hub" aria-labelledby="insights-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">4대 카테고리 허브</p>
+        <h2 id="insights-title">궁금할 때 편하게 읽어 보세요</h2>
+        <p>네 갈래의 이야기를 이 자리에 계속 쌓아 갑니다. 각 카드의 고유 주소로 SNS·오픈채팅에서 바로 연결할 수 있습니다.</p>
+      </div>
+      <ul class="ins-cats" aria-label="인사이트 4대 카테고리">
+        <li>가족과 삶</li><li>건강과 생활</li><li>장례문화와 웰다잉</li><li>소비와 경제</li>
+      </ul>
+
+      <div class="ins-grid">
+        <!-- ① 가족과 삶 -->
+        <article class="ins-card is-cat reveal" id="insight-family">
+          <p class="ins-tag"><span class="ins-cat is-family">가족과 삶</span> 카테고리 1</p>
+          <h3>K-LIFE 가족극 — 가족의 장면을 이야기로</h3>
+          <p>가족 사이의 작은 장면, 세대 사이의 대화를 이야기로 풀어 갑니다. <strong>K-LIFE 가족극</strong> 시리즈를 이 자리에서 연재할 예정입니다. 일상을 살아 내는 평범한 가족의 시선으로 씁니다.</p>
+          <ul class="ins-series-list">
+            <li><b>K-LIFE</b> 가족의 하루, 식탁의 대화, 부모님과 아이 사이</li>
+            <li><b>MUSCLE STORY</b> 우리 몸의 근육과 회복 이야기 (건강과 생활 카테고리와 함께 연재)</li>
+          </ul>
+          <p class="ins-soon">첫 편 준비 중입니다.</p>
+        </article>
+
+        <!-- ② 건강과 생활 -->
+        <article class="ins-card is-cat reveal" id="insight-health">
+          <p class="ins-tag"><span class="ins-cat">건강과 생활</span> 카테고리 2</p>
+          <h3>[당뇨편의점] · MUSCLE STORY — 근육·운동·EMS 원리·혈당 관리</h3>
+          <p><strong>근육·운동·EMS 원리</strong>와 <strong>혈당 관리 [당뇨편의점]</strong>을 다룹니다. <strong>한국당뇨협회 · 대한당뇨병학회</strong> 공개 자료를 출처로 삼아, 원문을 그대로 옮기지 않고 25년 의료기기 현장의 언어로 다시 씁니다.</p>
+          <div class="ins-series-next">
+            <span class="next-chip">첫 편 준비 중</span>
+            <p>[당뇨편의점] “혈당 잴 때 90%가 놓치는 채혈 팁 1가지” · MUSCLE STORY “시니어 근감소, 오래 걷기”</p>
+          </div>
+          <p class="ins-caution">※ 이 영역의 글은 일반 건강 정보이며 질환의 <strong>치료·진단·예방을 뜻하지 않습니다.</strong> <strong>의료 정보와 상품 효능 주장은 구분</strong>해서 적고, 비채온 EMS 등 상품의 효능·스펙은 공식 자료 기준으로만 표시합니다. 궁금한 점은 전문의와 상담하세요.</p>
+          <p class="ins-link"><a class="ins-link-btn" href="https://litt.ly/bluemensch" target="_blank" rel="noopener noreferrer">리틀리에서 혈당기·시험지 모음 보기 <span aria-hidden="true">↗</span></a></p>
+        </article>
+
+        <!-- ③ 장례문화와 웰다잉 -->
+        <article class="ins-card is-cat reveal" id="insight-culture">
+          <p class="ins-tag"><span class="ins-cat is-culture">장례문화와 웰다잉</span> 카테고리 3</p>
+          <h3>산골 · 조문 꿀물 · 서로 상(相) — 장례문화와 웰다잉</h3>
+          <p>‘잃을 상(喪)’이 아니라 <strong>‘서로 상(相)’</strong> — 전통 상례와 웰다잉의 이야기를 쉽고 담담하게 전합니다. 경황없는 그날 덜 흔들리도록, 미리 알아 두면 좋은 것들입니다.</p>
+          <ul class="ins-series-list">
+            <li><b>산골</b> 화장 후 ‘산골’ 한 마디 차이 (바로 아래 전문 카드)</li>
+            <li><b>조문 꿀물</b> 유족에겐 커피 말고 꿀물 한 잔</li>
+            <li><b>서로 상(相)</b> 상조의 원래 뜻</li>
+          </ul>
+          <p class="ins-link"><a class="ins-link-btn is-ghost" href="#last-story">나의 마지막 선택에서 보기 <span aria-hidden="true">↓</span></a></p>
+        </article>
+
+        <!-- ④ 소비와 경제 -->
+        <article class="ins-card is-cat reveal" id="insight-economy">
+          <p class="ins-tag"><span class="ins-cat is-econ">소비와 경제</span> 카테고리 4</p>
+          <h3>구매·렌탈·장기납입형 결합상품 비교와 계약 전 체크</h3>
+          <p>구매(일시불) · 렌탈 · <strong>장기납입형 결합상품</strong>을 정면으로 비교하고, <strong>계약 전에 꼭 확인할 체크리스트</strong>를 정리합니다. 생활 속 물가·숫자 이야기도 이 자리에 채워 갑니다.</p>
+          <ul class="ins-series-list">
+            <li><b>비교</b> 일시불 · 일반 렌탈 · 만기환급형 가전결합</li>
+            <li><b>체크</b> 중도해지 손실 · 60개월 후 해지 · 신용 심사 · 보험·예금 상품 아님</li>
+          </ul>
+          <p class="ins-link"><a class="ins-link-btn is-ghost" href="#compare">비교표 보기 <span aria-hidden="true">↓</span></a> <a class="ins-link-btn is-ghost" href="#cautions">계약 전 체크 보기 <span aria-hidden="true">↓</span></a></p>
+        </article>
+      </div>
+
+      <!-- 화장 후 '산골' 한 마디 차이 — 전문 카드 (2026-12-23 게시 원문) -->
+      <article class="ins-card is-culture is-full reveal" id="insight-sangol">
+        <p class="ins-tag"><span class="ins-cat is-culture">장례문화와 웰다잉</span> 전문 카드 · 2026-12-23</p>
+        <h3>화장 후 ‘산골’ 한 마디 차이, 꼭 알아 두세요</h3>
+        <div class="ins-article">
+          <p>정신없는 장례 절차 중에, 단 한 마디 표현 때문에 나중에 크게 당황하시는 경우가 있습니다.</p>
+          <p>바로 <strong>‘산골(散骨)’</strong>이라는 말입니다.</p>
+          <p>산골은 화장한 유골을 자연(선산·강 등)에 뿌려 모시는 것을 뜻합니다. 그런데 화장장에서 무심코 “산골해 주세요”라고만 말씀하시면, 직원이 ‘직접 가져가서 뿌리신다’가 아니라 <strong>‘시설 안 공동 산골장(합동 처리)’</strong>으로 이해할 수 있습니다.</p>
+          <p>합동 처리가 되면 다시 유골을 찾을 수 없습니다.</p>
+          <p>선산이나 자연 등 원하시는 곳에 직접 모실 계획이라면, 화장장에서 꼭 이렇게 정확히 말씀해 주세요.</p>
+          <p class="ins-quote">“봉안함(유골함)으로 수령하겠습니다.”</p>
+          <p>미리 알아 두면 경황없는 날에도 흔들리지 않습니다.</p>
+          <p>‘오늘도 준비.’는 가격 경쟁보다 후회 없는 배웅을 먼저 생각합니다. 궁금하실 때 편하게 읽어 보세요.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="v3-zone" id="partner" data-menu="partner">
+  <!-- ═════════════ V3.0 메뉴 05 · 비즈니스 파트너 (채용공고·수익 홍보 아님 · 협력 안내) ═════════════ -->
+  <header class="zone-head">
+    <div class="wrap zone-head-in">
+      <span class="zone-num" aria-hidden="true">05</span>
+      <div>
+        <p class="zone-kicker">MENU 05</p>
+        <h2 class="zone-title">비즈니스 파트너</h2>
+        <p class="zone-sub">경험과 네트워크가 새로운 사업의 기회가 되도록 — LC 팀원과 독립 협력 사업자의 권한·계약·수당 구조가 서로 다름을 먼저 안내합니다.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section partner-sec" id="partner-info" aria-labelledby="partner-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">비즈니스 파트너</p>
+        <h2 id="partner-title">경험과 네트워크가<br>새로운 사업의 기회가 되도록</h2>
+        <p>『오늘도 준비.』는 고객이 정보와 콘텐츠로 먼저 이해하고 스스로 상담을 신청하는 구조를 함께 만들어 갈 파트너를 찾습니다. 채용 공고나 수익을 약속하는 자리가 아니라, <strong>협력 구조를 먼저 이해하는 자리</strong>입니다.</p>
+      </div>
+
+      <div class="partner-who reveal" aria-labelledby="partner-who-title">
+        <h3 id="partner-who-title">이런 분께 맞습니다</h3>
+        <ul class="who-grid">
+          <li><b>01</b> 기존 매장 개인사업자</li>
+          <li><b>02</b> 보험·의료기기·유통 영업 경력자</li>
+          <li><b>03</b> 본업 병행 추가 사업 희망자</li>
+          <li><b>04</b> 소개 네트워크 협력자</li>
+        </ul>
+      </div>
+
+      <nav class="partner-tiles reveal" aria-label="파트너 안내 4칸">
+        <a class="ptile" href="#partner-model"><span class="pt-num">01</span><b>사업모델 소개</b><small>라이프케어·상조와 가전결합의 구조</small></a>
+        <a class="ptile" href="#partner-way"><span class="pt-num">02</span><b>협력 방식</b><small>LC 팀원 · 독립 협력 사업자 구분</small></a>
+        <a class="ptile" href="#partner-terms"><span class="pt-num">03</span><b>업무·계약·수당 안내</b><small>권한·계약·수당은 서로 다릅니다</small></a>
+        <a class="ptile is-cta" href="#consult-partner"><span class="pt-num">04</span><b>파트너 상담 신청</b><small>파트너 전용 창구로 이동 →</small></a>
+      </nav>
+
+      <div class="partner-detail-grid">
+        <article class="partner-card reveal" id="partner-model">
+          <p class="p-tag">01 · 사업모델 소개</p>
+          <h3>고객이 먼저 이해하고 스스로 신청하는 구조</h3>
+          <p>라이프케어·상조(상조부금)와 가전결합 ‘소비하며 모으다’를 고객이 정보와 콘텐츠로 먼저 이해하고, 충분히 비교한 뒤 <strong>자발적으로 상담과 공식 청약</strong>으로 이어지는 방식을 함께 만듭니다.</p>
+          <p>『오늘도 준비.』는 온라인 정보 허브와 상담 동선을 운영하며, 초기 자본·매장 없이 시작할 수 있는 방향(무자본·무점포 관리자 양성)을 안내합니다.</p>
+        </article>
+
+        <article class="partner-card reveal" id="partner-way">
+          <p class="p-tag">02 · 협력 방식</p>
+          <h3>‘LC 팀원’과 ‘독립 협력 사업자’는 다릅니다</h3>
+          <div class="way-compare">
+            <div class="way-col is-lc">
+              <span class="way-badge">LC 팀원</span>
+              <p>보람상조피플 <strong>LC 조직에 소속</strong>되어 팀·교육·관리 기준에 따라 활동합니다. <strong>권한·계약·수당 구조는 LC 팀원 기준</strong>을 따릅니다.</p>
+            </div>
+            <div class="way-col is-ind">
+              <span class="way-badge">독립 협력 사업자</span>
+              <p>조직에 소속되지 않고 <strong>독립된 사업자로서 협력 계약</strong>을 맺고 활동합니다. <strong>권한·계약·수당 구조가 LC 팀원과 서로 다릅니다.</strong></p>
+            </div>
+          </div>
+          <p class="p-fine">※ 어느 쪽이 맞는지는 조건을 함께 확인한 뒤 정합니다. 세부 내용은 상담 시 공식 자료로 안내합니다.</p>
+        </article>
+
+        <article class="partner-card reveal" id="partner-terms">
+          <p class="p-tag">03 · 업무·계약·수당 안내</p>
+          <h3>조건은 말이 아니라 서면으로 확인합니다</h3>
+          <ul class="pc-list">
+            <li><strong>업무</strong> — 고객 상담·설명, 콘텐츠·온라인 유입 운영, 팀 육성(LC 팀원)</li>
+            <li><strong>계약</strong> — 위촉·협력 계약 형태가 LC 팀원과 독립 협력 사업자에서 다릅니다</li>
+            <li><strong>수당</strong> — 구조와 금액이 서로 다르며, 확정 전 조건을 이 페이지에 적지 않습니다. 상담 시 공식 자료로 투명하게 안내합니다</li>
+          </ul>
+          <p class="p-fine">※ 부풀린 수익 보장이나 무조건적인 권유는 하지 않습니다. 채용 공고·수익 홍보가 아닌 협력 안내입니다.</p>
+        </article>
+
+        <article class="partner-card is-bson reveal" id="partner-bson">
+          <p class="p-tag">공식 BS-ON 전자청약</p>
+          <h3>전자청약은 LC·사원 로그인 전용입니다</h3>
+          <p>공식 <strong>BS-ON 전자청약</strong>은 <strong>LC·사원 로그인 전용</strong> 업무 시스템입니다. 고객 안내용 링크가 아니므로 이 페이지에는 링크를 싣지 않습니다. 고객께서는 상담 후 공식 절차로 안내드립니다.</p>
+        </article>
+      </div>
+
+      <div class="partner-cta reveal">
+        <a class="btn btn-primary" href="#consult-partner">파트너 상담 신청하기 <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#consult">상담하기 메뉴 보기</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="v3-zone" id="consult" data-menu="consult">
+  <!-- ═════════════ V3.0 메뉴 06 · 상담하기 (고객 상담 / 파트너 상담 분리) ═════════════ -->
+  <header class="zone-head">
+    <div class="wrap zone-head-in">
+      <span class="zone-num" aria-hidden="true">06</span>
+      <div>
+        <p class="zone-kicker">MENU 06</p>
+        <h2 class="zone-title">상담하기</h2>
+        <p class="zone-sub">고객 상담과 파트너 상담을 나누어 안내합니다. 상담 후 공식 BS-ON 전자청약으로 안전하게 진행됩니다.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="consult-split" aria-label="상담 대상 선택">
+      <a class="consult-tab is-customer" href="#consult-customer"><b>고객 상담</b><small>맞춤 비교표·체크표 신청 · 카톡 1:1</small></a>
+      <a class="consult-tab is-partner" href="#consult-partner"><b>파트너 상담</b><small>LC·협력 사업자 · 관리자 양성 문의</small></a>
+    </div>
+  </div>
+
+  <span id="consult-customer" class="anchor-target" aria-hidden="true"></span>
   <!-- ═════════════ APPLY ═════════════ -->
   <section class="apply" id="apply" aria-labelledby="apply-title">
     <div class="wrap">
       <div class="apply-card reveal">
         <div class="apply-inner">
-          <p class="kicker">자료 신청</p>
+          <div class="apply-badges"><span class="consult-badge">고객 상담</span></div>
+          <p class="kicker" style="margin-top:10px">고객 상담 · 자료 신청</p>
           <h2 id="apply-title">받아보실 맞춤 비교표·체크표,<br>30초면 신청합니다</h2>
           <p class="apply-lead">진단 결과가 궁금하셨거나, 온라인 시세·장례 비용·구좌 체크표가 필요하시면 아래 버튼으로 신청해 주세요. 전화 영업 먼저 하지 않습니다. 구글 폼은 약 30초면 됩니다.</p>
           <ol class="apply-steps">
@@ -1642,6 +2318,7 @@ details.faq .faq-a strong{color:var(--ink)}
           <a class="btn btn-cream" id="applyCta" href="https://docs.google.com/forms/d/1G-TJdwpF5w_l7o32NfZOZCpVY1yPKMJHNvtUKKroIdo/viewform" target="_blank" rel="noopener noreferrer">🎁 받아보실 비교표·체크표 신청하기 <span class="arr" aria-hidden="true">↗</span></a>
           <a class="btn btn-kakao" id="applyKakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span class="arr" aria-hidden="true">↗</span></a>
           <p class="kakao-line">전화번호 없이 카카오톡으로 질문만 먼저 해보셔도 됩니다. 구글 폼 신청은 30초면 됩니다.</p>
+          <p class="apply-bson">✅ 상담 후 공식 BS-ON 전자청약으로 안전하게 진행됩니다. 상담 신청만으로 가입·계약이 되지 않으며, 조건을 충분히 이해하고 자발적으로 신청하신 경우에만 공식 절차를 안내합니다.</p>
           <p class="apply-fine">
             <strong>개인정보 안내</strong> · 수집·이용 주체: 오늘도 준비 운영자 정동수 · 수집 목적: 상품 추천, 상담 및 문의사항 답변 · 수집 항목: 성함, 휴대전화 번호, 상담 신청 응답 내용 · 보유 기간: 상담 종료 후 30일까지, 이후 파기 · 동의를 거부할 수 있으며, 거부 시 상담 신청이 제한됩니다.<br>
             <strong>상담 담당</strong>: 보람상조피플 본사 팀장 정동수 · 상품 계약에 따른 판매수당을 지급받습니다. · 상조·가전 결합상품으로 예·적금 상품이 아니며, 만기 환급은 계약조건 충족 시 적용됩니다. 상담 신청만으로 가입이나 계약이 이루어지지 않습니다.
@@ -1650,23 +2327,53 @@ details.faq .faq-a strong{color:var(--ink)}
       </div>
     </div>
   </section>
+  <section class="section consult-partner" id="consult-partner-wrap" aria-labelledby="consult-partner-title">
+    <span id="consult-partner" class="anchor-target" aria-hidden="true"></span>
+    <div class="wrap">
+      <article class="partner-consult-card reveal">
+        <span class="consult-badge is-partner">파트너 상담</span>
+        <h2 id="consult-partner-title">파트너 상담은<br>이쪽으로 따로 안내합니다</h2>
+        <p class="pc-lead">LC·협력 사업자, 무자본·무점포 관리자 양성에 관심이 있으신 분을 위한 별도 창구입니다. 고객 상담과 섞이지 않도록 파트너 문의만 따로 받습니다.</p>
+        <ul class="pc-list">
+          <li>이런 분께 — 라이프케어·상조를 주업으로 길게 성장하고 싶은 분, 팀장·지점장(관리자)을 목표로 하는 분</li>
+          <li>준비된 것 — 사업 모델·협력 구조 안내, 1:1 만남에서 조건 투명 안내</li>
+          <li>아직 없는 것 — <strong>파트너 전용 신청 폼은 준비 중(2단계)</strong>입니다. 지금은 카톡 1:1 오픈채팅으로 연결합니다.</li>
+        </ul>
+        <div class="pc-actions">
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 카톡 1:1 오픈채팅 · 파트너 상담 <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="#partner">비즈니스 파트너 안내 다시 보기</a>
+        </div>
+        <p class="pc-fine">※ 오픈채팅 첫 메시지에 ‘파트너 상담’이라고 남겨 주시면 고객 상담과 구분해 안내드립니다. ※ 상담만으로 계약·가입이 되지 않습니다.</p>
+      </article>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <a class="brand" href="#top"><strong>오늘도 준비<i>.</i></strong><span>TODAY PREPARE</span></a>
+    <a class="brand" href="#home"><strong>오늘도 준비<i>.</i></strong><span>TODAY PREPARE</span></a>
     <p class="foot-tagline">오늘을 잘 살기 위해 내일을 준비합니다.</p>
     <div class="foot-operator">
       <p class="foot-operator-lead"><strong>운영</strong>오늘도 준비.는 세안메디칼(대표 정동수)이 운영하는 온라인 브랜드입니다.</p>
       <p class="foot-operator-meta">상호: 세안메디칼 · 대표자: 정동수 · 사업자등록번호: 204-27-35511</p>
     </div>
+    <nav class="foot-nav" aria-label="바닥글 메뉴">
+      <a href="#home">홈</a>
+      <a href="#save">소비하며 모으다</a>
+      <a href="#last">나의 마지막 선택</a>
+      <a href="#insights">오늘의 인사이트</a>
+      <a href="#partner">비즈니스 파트너</a>
+      <a href="#consult">상담하기</a>
+    </nav>
     <div class="foot-info">
       <p>상담 담당: 보람상조피플 본사 팀장 정동수 · 상품 계약에 따른 판매수당을 지급받습니다.</p>
       <p>본 페이지는 상품 안내와 상담 접수를 위한 자료입니다. 계약 조건·금액·환급·수수료 등 모든 내용은 보람상조피플(주) 공식 약관과 계약서가 우선합니다. 예·적금 상품이 아닙니다.</p>
       <p>© 2026 오늘도 준비. (TODAY PREPARE)</p>
     </div>
     <p class="foot-kakao-wrap"><a class="foot-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>💬 질문만 먼저 해보고 싶다면 · 카카오톡 1:1 익명 상담 <span aria-hidden="true">↗</span></a></p>
-    <a class="foot-top-link" href="#top">↑ 맨 위로</a>
+    <a class="foot-top-link" href="#home">↑ 맨 위로</a>
   </div>
 </footer>
 
@@ -1833,10 +2540,10 @@ details.faq .faq-a strong{color:var(--ink)}
     life: {
       tone: '',
       tag: '진단 결과 · 라이프 상품 우선',
-      title: '가전결합보다 라이프 상품(마이스터)을 먼저 보세요',
+      title: '가전결합보다 라이프 상품(상조)을 먼저 보세요',
       lead: '경조사 준비가 목적이라면 가전결합이 아니라 라이프 상품이 맞습니다.',
       three: {
-        situation: '장례·웨딩·크루즈 등 **가족 경조사 준비**가 목적 — 가전결합보다 라이프 상품(마이스터)이 맞아요.',
+        situation: '장례·웨딩·크루즈 등 **가족 경조사 준비**가 목적 — 가전결합보다 라이프 상품(상조)이 맞아요.',
         caution: '행사 때 종류를 고르고 가입 당시 가격으로 이용하지만, **웨딩·크루즈는 유류세·성수기 등 추가요금**이 붙을 수 있어요.',
         material: '**우리 가족 구좌·제1·2영역 총비용 체크표**와 웨딩·크루즈 추가요금 체크표를 보내드려요.'
       },
@@ -1845,7 +2552,7 @@ details.faq .faq-a strong{color:var(--ink)}
         '가입할 때 미리 고르는 게 아니라, 실제 행사 시점에 장례·웨딩·크루즈 중 선택해요.',
         '나중에 상품 가격이 올라도 가입 당시 가격만 완납하면 이용할 수 있어요. (단, 웨딩·크루즈는 유류세·성수기 등 약관 외 현실 추가 요금이 발생할 수 있어요.)',
         '장례·의전·웨딩·크루즈 같은 경조사를 “실제로 이용할 목적”으로 미리 준비하는 상품이에요.',
-        '마이스터 499(마이스터 35 · 월 35,000원 × 142회 + 20,000원) / 마이스터 599(마이스터 40) / 마이스터 699(마이스터 45) 중에서 고릅니다.',
+        '장례·웨딩·크루즈 의전 내용과 납입 조건은 상품·구좌에 따라 달라서, 내 조건에 맞는 구성은 상담 시 공식 자료로 확인합니다.',
         '가입 후 언제든 가족·지인에게 증여 및 양수·양도가 가능해요(공식 약관 기준).'
       ],
       checkTitle: '꼭 따져볼 점',
@@ -1856,8 +2563,8 @@ details.faq .faq-a strong{color:var(--ink)}
         '모든 조건·금액은 보람상조피플 공식 약관과 계약서 기준입니다.'
       ],
       stats: [
-        ['대표 상품', '마이스터 499 · 599 · 699'],
-        ['납입 예시', '마이스터 35: 월 35,000원 × 142회 + 20,000원'],
+        ['대표 상품', '라이프(상조) 상품'],
+        ['납입 조건', '상품·구좌에 따라 다름 (공식 자료 확인)'],
         ['증여 · 양수 · 양도', '가입 후 언제든 가족·지인에게 가능 (약관 기준)']
       ],
       hook: '가입 시점 가격으로 묶어두고 행사 때 고르는 구조라, **우리 가족(양가 부모님·부부·자녀) 기준 부족한 구좌가 몇 개인지**와 웨딩·크루즈 현실 추가요금 체크표를 받아보시면 바로 정리됩니다.',
@@ -2219,8 +2926,8 @@ details.faq .faq-a strong{color:var(--ink)}
   }
 
   /* ── Sticky CTA ────────────────────────────── */
-  var applySection = document.getElementById('apply');
-  var heroSection = document.getElementById('top');
+  var applySection = document.getElementById('consult') || document.getElementById('apply');
+  var heroSection = document.getElementById('home');
   var stickyVisible = false;
 
   function setStickyMode() {
@@ -2287,6 +2994,59 @@ details.faq .faq-a strong{color:var(--ink)}
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
+
+  /* ── V3.0: 모바일 햄버거 메뉴 토글 ────────────────────────────── */
+  var navToggle = document.getElementById('navToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  function setNav(open) {
+    if (!navToggle || !mobileNav) return;
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    mobileNav.hidden = !open;
+    document.body.classList.toggle('nav-open', open);
+  }
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', function () {
+      setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    Array.prototype.forEach.call(mobileNav.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () { setNav(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setNav(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (navToggle.getAttribute('aria-expanded') !== 'true') return;
+      if (mobileNav.contains(e.target) || navToggle.contains(e.target)) return;
+      setNav(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 980) setNav(false);
+    });
+  }
+
+  /* ── V3.0: 현재 메뉴 표시(스크롤 스파이) ───────────────────────── */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.head-nav a[data-nav]'));
+  var zoneIds = ['home', 'save', 'last', 'insights', 'partner', 'consult'];
+  var zoneEls = zoneIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function docTop(el) {
+    var r = el.getBoundingClientRect();
+    return r.top + (window.scrollY || window.pageYOffset || 0);
+  }
+  function updateActiveNav() {
+    if (!navLinks.length || !zoneEls.length) return;
+    var y = (window.scrollY || window.pageYOffset || 0) + 120;
+    var activeId = zoneEls[0].id;
+    zoneEls.forEach(function (z) { if (docTop(z) <= y) activeId = z.id; });
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-nav') === activeId;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('resize', updateActiveNav);
+  updateActiveNav();
 
   // 초기화
   showStep(0);
