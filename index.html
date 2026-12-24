@@ -6,17 +6,18 @@
 <title>오늘도 준비. | 돌아오는 소비, 돌아보는 삶.</title>
 <meta name="description" content="오늘을 살고, 내일을 준비하다. 돌아오는 소비(가전결합)와 인생의 큰일(라이프·상조) 중 내 상황에 맞는 문 하나만 고르세요. 가전결합은 200회 완납·행사 미이용 조건 충족 시 환급, 중도해지 시 손실이 발생합니다. 예·적금 상품이 아닙니다.">
 <meta name="theme-color" content="#16261F">
+<meta name="version" content="V3.3.3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="오늘도 준비. | 돌아오는 소비, 돌아보는 삶.">
 <meta property="og:description" content="오늘 필요한 선택부터 가족의 미래까지 — 돌아오는 소비 · 인생의 큰일, 딱 두 개의 문.">
 <meta property="og:locale" content="ko_KR">
 <!--
-  오늘도 준비. (오준) V3.3 최종판 '궁금 → 상담' (2026-12-24 · 라이브 배포)
+  오늘도 준비. (오준) V3.3.3 '궁금 → 상담' (2026-12-25 · 라이브 배포)
   ─────────────────────────────────────────────────────────────
   · 단일 파일 · 외부 의존성 없음 (외부 이미지 0장, 폰트·스크립트 핫링크 0)
   · 딱 두 개의 문(돌아오는 소비 / 인생의 큰일) + 3줄 훅 → 정직한 최소 기준 → 바로 상담
   · 상담 신청 CTA → 문 ① 가전결합 전용 폼(FORM_URL_APPLIANCE) · 문 ② 라이프 전용 폼(FORM_URL_LIFE)
-  · 모바일 하단 바 '비교표·상담' → 기본은 가전결합 폼, #life 영역을 보고 있을 때는 라이프 폼
+  · 모바일 하단 바 '비교표·상담' → 기본은 가전결합 폼, #life 영역을 보고 있을 때(/#life 해시 직행 포함)는 라이프 폼
   · 카톡 1:1 → KAKAO_URL (오늘도 준비 | 1:1 맞춤상담)
 -->
 <style>
@@ -449,6 +450,8 @@ button{font:inherit;color:inherit}
   .mb-primary:active{background:var(--accent-dark)}
   .mb-kakao{background:#FEE500;color:#191919}
   .mobile-bar .mb-btn:focus-visible{outline-offset:2px}
+  /* #life 클로징의 카톡 버튼은 바로 아래 고정 바 ‘카톡 문의’와 같은 링크라 모바일에서는 중복을 정리 (메인 CTA 버튼은 유지) */
+  .sec-life .closer .btn-kakao{display:none}
 }
 
 /* ═══════════ 넓은 화면 보정 ═══════════ */
@@ -553,10 +556,10 @@ button{font:inherit;color:inherit}
 
     <!-- 구좌별 대표 라인 -->
     <div class="own-tiers" aria-label="구좌별 대표 라인">
-      <p class="own-line"><strong>싱글 (월 34,500원 · S580 기준)</strong> — 뷰티기기 · 비채온 바디체인지<br><span class="own-sub">200회 총 580만 원 = 상조 400만 + 가전 180만</span></p>
+      <p class="own-line"><strong>싱글 (월 34,500원 · S580 기준)</strong> — 뷰티기기 · 비채온 EMS 바디체인지<br><span class="own-sub">200회 총 580만 원 = 상조 400만 + 가전 180만</span></p>
       <p class="own-line"><strong>더블 · 트리플</strong> — 안마의자(더블)<br>LG 스타일러·4도어 냉장고(트리플) 등<br><span class="own-sub">구좌·총납입액·약관 조건은 모델별 1:1 비교표로 별도 안내</span></p>
     </div>
-    <p class="own-fine">※ 비채온 바디체인지는 의료기기가 아닌 운동·건강관리 기기이며, 질환의 진단이나 치료를 위한 제품이 아닙니다. 모든 모델이 580만 원은 아니며, 위 품목은 구좌별 대표 라인 예시입니다. 모델·색상·공급 상황에 따라 달라질 수 있습니다.</p>
+    <p class="own-fine">※ 비채온 EMS 바디체인지는 의료기기가 아닌 운동·건강관리 보조 기기이며, 질환의 진단이나 치료를 위한 제품이 아닙니다. 모든 모델이 580만 원은 아니며, 위 품목은 구좌별 대표 라인 예시입니다. 모델·색상·공급 상황에 따라 달라질 수 있습니다.</p>
 
     <!-- 정직한 조건 3줄 -->
     <div class="truth" role="region" aria-labelledby="truth-title">
@@ -673,8 +676,6 @@ button{font:inherit;color:inherit}
       <p><strong>크루즈</strong> — 유류세·성수기 할증 등 약관 외 추가 요금이 발생할 수 있습니다.</p>
     </div>
 
-    <p class="xlink">관련 글 더 읽기 · <a href="#insight-kkulmul">‘조문 예절 3가지 — 커피 말고 꿀물이다’</a> · <a href="#insight-sangol">‘화장 후 산골 한 마디 차이’</a></p>
-
     <!-- 문 ② 전용 클로징 -->
     <div class="closer" role="region" aria-labelledby="life-closer-title">
       <p class="closer-kicker">문 ② 클로징 · 여기서 끝내셔도 됩니다</p>
@@ -745,7 +746,7 @@ button{font:inherit;color:inherit}
         </div>
       </details>
 
-      <!-- ② 화장 후 '산골' 한 마디 차이 (V3.1 법령 정확화 원문) -->
+      <!-- ② 화장 후 '산골' 한 마디 차이 (V3.3.3 · 장사법 시행령 제2·8조 기준) -->
       <details class="ins-card" id="insight-sangol">
         <summary>
           <span class="ins-meta"><span class="ins-cat is-culture">장례문화와 웰다잉</span><span>2026-12-23</span></span>
@@ -767,7 +768,7 @@ button{font:inherit;color:inherit}
         </div>
       </details>
 
-      <!-- ③ 가전값 다 낸 5년째, 상조까지 해지하면? (V3.2 원문) -->
+      <!-- ③ 가전값 다 낸 5년째, 상조까지 해지하면? (V3.3.3) -->
       <details class="ins-card" id="insight-60month">
         <summary>
           <span class="ins-meta"><span class="ins-cat is-econ">소비와 경제</span><span>2026-12-23</span></span>
@@ -837,7 +838,7 @@ button{font:inherit;color:inherit}
             <dd>상조 서비스를 이용하지 않고 만기까지 완납하는 등 <strong>약관 조건을 충족한 경우</strong>, <strong>상조 납입금 400만 원</strong>과 <strong>가전 만기축하금 180만 원</strong>을 합친 <strong>580만 원</strong>(싱글 1구좌 기준)을 만기축하금으로 환급하는 구조입니다. 단, 중도해지 시에는 상조 부금이 공제되어 손실이 생깁니다(예: 60회 시점 상조 부금 27만 원). <strong>예·적금 상품이 아닙니다.</strong></dd>
           </div>
           <div>
-            <dt>온라인 최저가보다 비싼 거 아닌가요?</dt>
+            <dt>온라인 판매가보다 비싼 거 아닌가요?</dt>
             <dd>맞습니다. 싱글(1구좌)의 가전 배정금액은 180만 원인데, 같은 제품의 온라인 판매가가 그보다 낮은 모델이 있어 <strong>가전 가격만 비교하면 일시불이 더 싼 경우가 많습니다.</strong> 싱글(1구좌)의 총 580만 원에는 상조 납입금 400만 원과 가전 만기축하금 180만 원이 함께 들어 있는 구조이므로, 제품 가격과 만기 조건을 나눠서 비교해 보시길 권합니다.</dd>
           </div>
           <div>
@@ -935,10 +936,49 @@ button{font:inherit;color:inherit}
     el.href = FORM_URLS[el.getAttribute('data-form')] || CONFIG.FORM_URL_APPLIANCE;
   });
 
-  /* 모바일 하단 바: 기본 가전결합 폼, #life 영역을 보고 있으면 라이프 폼 */
-  var mbForm = document.querySelector('.mobile-bar a[data-form]'), lifeSec = document.getElementById('life');
-  function syncMb() { if (lifeSec) mbForm.href = lifeSec.getBoundingClientRect().top < window.innerHeight * 0.5 ? CONFIG.FORM_URL_LIFE : CONFIG.FORM_URL_APPLIANCE; }
+  /* 모바일 하단 바 '비교표·상담'
+     · 기본은 가전결합 폼, 화면 세로 중앙이 #life 영역 안에 있을 때는 라이프 폼
+     · /#life 해시 직행 시에는 스크롤 이벤트를 기다리지 않고 즉시 라이프 폼
+     · 경계에서 깜빡이지 않도록 히스테리시스(45% / 55%) 적용 */
+  var mbForm = document.querySelector('.mobile-bar a[data-form]');
+  var lifeSec = document.getElementById('life');
+  var mbZone = '';
+  function setMbZone(zone) {
+    if (!mbForm || !zone || zone === mbZone) return;
+    mbZone = zone;
+    mbForm.href = FORM_URLS[zone];
+    mbForm.setAttribute('data-target', zone);
+  }
+  function zoneFromScroll() {
+    if (!lifeSec) return 'appliance';
+    var r = lifeSec.getBoundingClientRect(), vh = window.innerHeight || 0;
+    if (mbZone === 'life') return (r.top < vh * 0.55 && r.bottom > vh * 0.45) ? 'life' : 'appliance';
+    return (r.top < vh * 0.45 && r.bottom > vh * 0.55) ? 'life' : 'appliance';
+  }
+  var hashZone = '', hashArriving = false, hashFallback = 0;
+  function hashZoneNow() {
+    return location.hash === '#life' ? 'life' : location.hash === '#appliance' ? 'appliance' : '';
+  }
+  function applyHashZone() {
+    hashZone = hashZoneNow();
+    window.clearTimeout(hashFallback);
+    if (!hashZone) { hashArriving = false; return; }
+    hashArriving = true;
+    setMbZone(hashZone); /* 해시 직행: 스크롤 이벤트가 오기 전에 먼저 반영 */
+    hashFallback = window.setTimeout(function () { hashArriving = false; syncMb(); }, 3000);
+  }
+  function syncMb() {
+    var z = zoneFromScroll();
+    if (hashArriving) {
+      if (z === hashZone) { hashArriving = false; window.clearTimeout(hashFallback); }
+      else z = hashZone;
+    }
+    setMbZone(z);
+  }
   window.addEventListener('scroll', syncMb, { passive: true });
+  window.addEventListener('resize', syncMb);
+  window.addEventListener('hashchange', applyHashZone);
+  applyHashZone();
   syncMb();
   Array.prototype.forEach.call(document.querySelectorAll('a[data-kakao]'), function (el) {
     el.href = CONFIG.KAKAO_URL;
