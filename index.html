@@ -207,6 +207,9 @@ button{font:inherit;color:inherit}
   padding:12px 16px;font-size:.92rem;font-weight:700;color:var(--ink-2);line-height:1.6;
 }
 .own-line strong{color:var(--ink);font-weight:800}
+.own-tiers{display:grid;gap:8px;margin-top:12px}
+.own-tiers .own-line{margin-top:0}
+.own-sub{display:inline-block;margin-top:2px;font-size:.8rem;font-weight:600;color:var(--muted);line-height:1.5}
 .own-fine{margin-top:8px;font-size:.76rem;color:var(--muted);line-height:1.55}
 
 /* 정직한 조건 3줄 */
@@ -507,11 +510,11 @@ button{font:inherit;color:inherit}
     </div>
 
     <h2 class="sec-hook" id="appliance-title">사면 끝. 빌려도 끝.<br><span class="hl">하지만 모으면, 다시 돌아옵니다.</span></h2>
-    <p class="sec-lead">목돈 때문에 미뤄 둔 가전을 <strong>먼저 쓰고</strong>, 200회 완납·행사 미이용 조건을 채우면 <strong>낸 돈이 다시 돌아오는</strong> 보람상조피플 가전결합(S580)입니다.</p>
+    <p class="sec-lead">목돈 때문에 미뤄 둔 가전을 <strong>먼저 쓰고</strong>, 200회 완납·행사 미이용 조건을 모두 채우면 <strong>낸 돈이 다시 돌아오는</strong> 보람상조피플 가전결합입니다. <strong>580만 원은 싱글(1구좌) S580 기준</strong>이고, 더블·트리플은 구좌별로 금액과 품목이 달라집니다.</p>
 
     <div class="purpose">
       <span class="purpose-tag">이 문의 목적</span>
-      <p>가전결합은 200회 완납·행사 미이용 조건으로 목돈을 돌려받는 선택입니다. 실제 상조 서비스가 필요하시면 <a href="#life">‘인생의 큰일 준비(라이프)’</a>를 권합니다.</p>
+      <p>가전결합은 200회 완납·행사 미이용 조건을 모두 충족해야 목돈을 돌려받는 선택입니다. 실제 상조 서비스가 필요하시면 <a href="#life">‘인생의 큰일 준비(라이프)’</a>를 권합니다.</p>
     </div>
 
     <!-- 3초 소비 비교표 -->
@@ -539,28 +542,31 @@ button{font:inherit;color:inherit}
         <p class="cmp-name">모으면 돌아온다</p>
         <p class="cmp-way">가전결합 · 상조 + 가전</p>
         <div class="cmp-rows">
-          <p class="cmp-row"><small>처음</small><span>제품 먼저, 월 납입 시작</span></p>
+          <p class="cmp-row"><small>처음</small><span>구좌별 가전 먼저, 월 납입 시작</span></p>
           <p class="cmp-row"><small>쓰는 동안</small><span>가전은 내 물건</span></p>
-          <p class="cmp-row"><small>끝나면</small><span><strong>200회 완납·행사 미이용 조건 충족 시 580만 원 돌아옴</strong></span></p>
+          <p class="cmp-row"><small>끝나면</small><span><strong>200회 완납·행사 미이용 조건 충족 시 낸 돈 돌아옴</strong> (싱글 580만 원 기준)</span></p>
         </div>
       </article>
     </div>
-    <p class="cmp-note">※ ‘모으면 돌아온다’는 싱글(1구좌) S580 기준입니다. 580만 원 = 상조 납입금 400만 원 + 가전 만기축하금 180만 원. 예·적금 상품이 아니며, 중도해지 시 손실이 발생합니다.</p>
+    <p class="cmp-note">※ ‘모으면 돌아온다’는 200회 완납·행사 미이용 조건을 모두 충족해야 환급되는 조건부 상품입니다. 580만 원은 싱글(1구좌) S580 기준(상조 납입금 400만 원 + 가전 만기축하금 180만 원)이며, 더블(2구좌)·트리플(3구좌)은 총납입액과 가전 배정금액이 더 큽니다. 예·적금 상품이 아니며, 중도해지 시 손실이 발생합니다.</p>
 
-    <!-- 대표 라인 1~2줄 -->
-    <p class="own-line"><strong>대표 라인</strong> · LG 스타일러·안마의자·뷰티기기·바디체인지 — 모델별 조건은 1:1 비교표로 안내합니다.</p>
-    <p class="own-fine">※ 비채온 바디체인지는 의료기기가 아닌 운동·건강관리 기기이며, 질환의 진단이나 치료를 위한 제품이 아닙니다. 표시한 제품은 구좌별 대표 라인이며, 모델·색상·공급 상황에 따라 달라질 수 있습니다.</p>
+    <!-- 구좌별 대표 라인 -->
+    <div class="own-tiers" aria-label="구좌별 대표 라인">
+      <p class="own-line"><strong>싱글 (월 34,500원 · S580 기준)</strong> — 뷰티기기 · 비채온 바디체인지<br><span class="own-sub">200회 총 580만 원 = 상조 400만 + 가전 180만</span></p>
+      <p class="own-line"><strong>더블 · 트리플</strong> — 안마의자(더블)<br>LG 스타일러·4도어 냉장고(트리플) 등<br><span class="own-sub">구좌·총납입액·약관 조건은 모델별 1:1 비교표로 별도 안내</span></p>
+    </div>
+    <p class="own-fine">※ 비채온 바디체인지는 의료기기가 아닌 운동·건강관리 기기이며, 질환의 진단이나 치료를 위한 제품이 아닙니다. 모든 모델이 580만 원은 아니며, 위 품목은 구좌별 대표 라인 예시입니다. 모델·색상·공급 상황에 따라 달라질 수 있습니다.</p>
 
     <!-- 정직한 조건 3줄 -->
     <div class="truth" role="region" aria-labelledby="truth-title">
       <p class="truth-kicker">계약 전에 꼭 보실 것</p>
       <h3 id="truth-title">정직한 조건 3줄</h3>
       <ol class="truth-list">
-        <li><b aria-hidden="true">1</b><p><strong>싱글 S580 기준 160회×34,500원 + 40회×7,000원 = 580만 원</strong>(상조 400만 + 가전 180만)</p></li>
-        <li><b aria-hidden="true">2</b><p><strong>60회 중도해지 시</strong> 가전 180만 완납 / 상조 부금 27만 손실</p></li>
-        <li><b aria-hidden="true">3</b><p><strong>200회 완납·행사 미이용 조건 충족 시 환급</strong> / 중도해지 시 손실</p></li>
+        <li><b aria-hidden="true">1</b><p><strong>싱글(1구좌) S580 기준 160회×34,500원 + 40회×7,000원 = 총 580만 원</strong>(상조 400만 + 가전 180만)</p></li>
+        <li><b aria-hidden="true">2</b><p><strong>60회 납입은 가전 180만 원 완납 시점일 뿐, 끝이 아닙니다.</strong> 그때 중도해지하면 가전은 내 것이 되지만 상조 부금 27만 원은 손실입니다.</p></li>
+        <li><b aria-hidden="true">3</b><p><strong>200회 완납·행사 미이용 조건을 모두 충족해야 환급</strong>됩니다. 중도해지 시 손실이 발생합니다.</p></li>
       </ol>
-      <p class="truth-fine">※ 200회(16년 8개월) 납입 기준 · 580만 원 = 상조 납입금 400만 원 + 가전 만기축하금 180만 원 · 중도해지 시 상조 공제와 가전 잔여 할부금 청구로 손실이 발생합니다. 모든 조건·금액은 보람상조피플 S580 공식 약관과 계약서가 기준입니다.</p>
+      <p class="truth-fine">※ 200회(16년 8개월) 납입 기준 · 580만 원 = 상조 납입금 400만 원 + 가전 만기축하금 180만 원(싱글 1구좌) · ‘행사 미이용’은 장례·웨딩·크루즈 등 상조 서비스를 이용하지 않은 경우 · 중도해지 시 상조 공제와 가전 잔여 할부금 청구로 손실이 발생합니다. 모든 조건·금액은 보람상조피플 S580 공식 약관과 계약서가 기준입니다.</p>
     </div>
 
     <p class="xlink">소비문화 더 읽기 · <a href="#insight-60month">‘가전값 다 낸 5년째, 상조까지 해지하면?’</a></p>
