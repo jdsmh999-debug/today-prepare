@@ -15,7 +15,8 @@
   ─────────────────────────────────────────────────────────────
   · 단일 파일 · 외부 의존성 없음 (외부 이미지 0장, 폰트·스크립트 핫링크 0)
   · 딱 두 개의 문(돌아오는 소비 / 인생의 큰일) + 3줄 훅 → 정직한 최소 기준 → 바로 상담
-  · 상담 신청 CTA → FORM_URL (구글 폼: 오늘도 준비. | 소비하며 모으다. 맞춤 상품 상담)
+  · 상담 신청 CTA → 문 ① 가전결합 전용 폼(FORM_URL_APPLIANCE) · 문 ② 라이프 전용 폼(FORM_URL_LIFE)
+  · 모바일 하단 바 '비교표·상담' → 기본은 가전결합 폼, #life 영역을 보고 있을 때는 라이프 폼
   · 카톡 1:1 → KAKAO_URL (오늘도 준비 | 1:1 맞춤상담)
 -->
 <style>
@@ -577,7 +578,7 @@ button{font:inherit;color:inherit}
       <h3 class="closer-title" id="appliance-closer-title">내 조건에 맞는지, 3초 비교표로 확인하세요.</h3>
       <p class="closer-sub">온라인 시세와 가전결합 총비용을 나란히 놓은 비교표를 보내드립니다.</p>
       <div class="closer-btns">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSefb8t3qb2hhBP3A_nVp2PhqA4l7rq3m8UEQ6mzbyOyHblS6w/viewform" target="_blank" rel="noopener noreferrer" data-form>가전결합 비교표 받아보기 <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSejr4n5S8OjtgUKEge1AG7Ev9MYKF5nHKeh03x8EnkWq6uB9g/viewform" target="_blank" rel="noopener noreferrer" data-form="appliance">가전결합 비교표 받아보기 <span class="arr" aria-hidden="true">↗</span></a>
         <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>카톡으로 편하게 묻기 <span class="arr" aria-hidden="true">↗</span></a>
       </div>
       <p class="closer-fine">※ 신청하신 비교표·체크표는 카톡 또는 문자로 보내드립니다. 전화 상담은 원하실 때만 짧게 드립니다. 상담 신청만으로 가입·계약되지 않습니다.</p>
@@ -680,7 +681,7 @@ button{font:inherit;color:inherit}
       <h3 class="closer-title" id="life-closer-title">장례·웨딩·크루즈, 내 조건이면 어떻게 되는지 1:1로 확인하세요.</h3>
       <p class="closer-sub">상품 구성과 약관 조건을 하나씩 짚어 드립니다.</p>
       <div class="closer-btns">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSefb8t3qb2hhBP3A_nVp2PhqA4l7rq3m8UEQ6mzbyOyHblS6w/viewform" target="_blank" rel="noopener noreferrer" data-form>라이프 상품 1:1 상담 신청 <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdf7mQFj1ALJT0V7J6W_j_k5cRGV5Owu9XbPaCY0cBqNQFBZg/viewform" target="_blank" rel="noopener noreferrer" data-form="life">라이프 상품 1:1 상담 신청 <span class="arr" aria-hidden="true">↗</span></a>
         <a class="btn btn-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>카톡으로 편하게 묻기 <span class="arr" aria-hidden="true">↗</span></a>
       </div>
       <p class="closer-fine">※ 상담 신청만으로 가입·계약되지 않습니다. 상담 후 공식 BS-ON 전자청약으로 안내드립니다. 모든 조건·금액은 보람상조피플 공식 약관과 계약서가 기준입니다.</p>
@@ -912,7 +913,7 @@ button{font:inherit;color:inherit}
 <!-- 모바일 하단 고정 클로징 바 -->
 <nav class="mobile-bar" id="mobileBar" aria-label="빠른 상담">
   <div class="mb-in">
-    <a class="mb-btn mb-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSefb8t3qb2hhBP3A_nVp2PhqA4l7rq3m8UEQ6mzbyOyHblS6w/viewform" target="_blank" rel="noopener noreferrer" data-form>비교표·상담</a>
+    <a class="mb-btn mb-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSejr4n5S8OjtgUKEge1AG7Ev9MYKF5nHKeh03x8EnkWq6uB9g/viewform" target="_blank" rel="noopener noreferrer" data-form="mobile">비교표·상담</a>
     <a class="mb-btn mb-kakao" href="https://open.kakao.com/o/sBqN6JWi" target="_blank" rel="noopener" data-kakao>카톡 문의</a>
   </div>
 </nav>
@@ -924,13 +925,21 @@ button{font:inherit;color:inherit}
   /* ── 설정 ──────────────────────────────────────────────
      상담 신청 구글 폼 · 카톡 1:1 오픈채팅 (여기만 바꾸면 페이지 전체 링크가 함께 바뀝니다) */
   var CONFIG = {
-    FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSefb8t3qb2hhBP3A_nVp2PhqA4l7rq3m8UEQ6mzbyOyHblS6w/viewform',
+    FORM_URL_APPLIANCE: 'https://docs.google.com/forms/d/e/1FAIpQLSejr4n5S8OjtgUKEge1AG7Ev9MYKF5nHKeh03x8EnkWq6uB9g/viewform',
+    FORM_URL_LIFE: 'https://docs.google.com/forms/d/e/1FAIpQLSdf7mQFj1ALJT0V7J6W_j_k5cRGV5Owu9XbPaCY0cBqNQFBZg/viewform',
     KAKAO_URL: 'https://open.kakao.com/o/sBqN6JWi'
   };
+  var FORM_URLS = { appliance: CONFIG.FORM_URL_APPLIANCE, life: CONFIG.FORM_URL_LIFE };
 
   Array.prototype.forEach.call(document.querySelectorAll('a[data-form]'), function (el) {
-    el.href = CONFIG.FORM_URL;
+    el.href = FORM_URLS[el.getAttribute('data-form')] || CONFIG.FORM_URL_APPLIANCE;
   });
+
+  /* 모바일 하단 바: 기본 가전결합 폼, #life 영역을 보고 있으면 라이프 폼 */
+  var mbForm = document.querySelector('.mobile-bar a[data-form]'), lifeSec = document.getElementById('life');
+  function syncMb() { if (lifeSec) mbForm.href = lifeSec.getBoundingClientRect().top < window.innerHeight * 0.5 ? CONFIG.FORM_URL_LIFE : CONFIG.FORM_URL_APPLIANCE; }
+  window.addEventListener('scroll', syncMb, { passive: true });
+  syncMb();
   Array.prototype.forEach.call(document.querySelectorAll('a[data-kakao]'), function (el) {
     el.href = CONFIG.KAKAO_URL;
   });
